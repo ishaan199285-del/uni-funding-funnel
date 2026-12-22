@@ -160,7 +160,7 @@ function renderWeek(m){
 }
 function cardEl(e){
  var c=document.createElement('div');c.className='card st-'+e.st;c.draggable=true;c.dataset.id=e.id;
- c.innerHTML='<div class="thumb" style="background-image:url(\''+e.img+'\')"><span class="pf" style="background:'+PCOL[e.platform]||'#666'+'">'+e.platform+'</span></div><div class="cb"><div class="ct">'+fmtT(e.time)+' · <span class="stbadge">'+e.st+'</span></div><div class="ch">'+e.hook+'</div></div><div class="stripe"></div>';
+ c.innerHTML='<div class="thumb" style="background-image:url(\''+e.img+'\')"><span class="pf" style="background:'+(PCOL[e.platform]||'#666')+'">'+e.platform+'</span></div><div class="cb"><div class="ct">'+fmtT(e.time)+' · <span class="stbadge">'+e.st+'</span></div><div class="ch">'+e.hook+'</div></div><div class="stripe"></div>';
  c.addEventListener('dragstart',function(){dragId=e.id;c.classList.add('dragging');});
  c.addEventListener('dragend',function(){c.classList.remove('dragging');dragId=null;});
  c.addEventListener('click',function(){openDrawer(e.id);});
