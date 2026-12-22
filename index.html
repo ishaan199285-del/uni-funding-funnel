@@ -130,6 +130,40 @@ html{scroll-behavior:smooth;}
   </div>
 </div>
 
+  <section id="showcase" style="background:var(--cream);padding:44px 0;border-bottom:1px solid #e8ddca;">
+    <div class="wrap">
+      <h2>One Prospectus, Four Established Institutions</h2>
+      <p class="sub">Your degree is awarded by a recognised UK university — here's who stands behind each route.</p>
+      <div class="slideshow" id="showsl" style="position:relative;max-width:520px;margin:22px auto 0;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(35,26,20,.18);">
+        <div class="slide active"><img src="assets/flyer.jpg" alt="Funded degree programmes flyer" style="width:100%;display:block;"><div class="sband"><span class="uni">Canterbury Christ Church University</span><span class="route">BA &amp; BSc (Hons) · 4-year routes</span></div></div>
+        <div class="slide"><img src="assets/flyer.jpg" alt="Funded degree programmes flyer" style="width:100%;display:block;"><div class="sband"><span class="uni">Bath Spa University</span><span class="route">Foundation-year degrees · MSc routes</span></div></div>
+        <div class="slide"><img src="assets/flyer.jpg" alt="Funded HND routes flyer" style="width:100%;display:block;"><div class="sband"><span class="uni">Pearson</span><span class="route">BTEC HND · 2-year routes</span></div></div>
+        <div class="slide"><img src="assets/flyer.jpg" alt="Global Business flyer" style="width:100%;display:block;"><div class="sband"><span class="uni">University of Suffolk</span><span class="route">BA (Hons) Global Business</span></div></div>
+        <button class="sprev" aria-label="Previous slide">&lsaquo;</button>
+        <button class="snext" aria-label="Next slide">&rsaquo;</button>
+        <div class="sdots"></div>
+      </div>
+      <p style="text-align:center;font-size:12px;color:#8a7a66;margin-top:10px;">Awarding institutions shown on our current prospectus · February intake closing soon</p>
+    </div>
+  </section>
+  <style>
+  .slideshow .slide{position:absolute;inset:0;opacity:0;transform:translateX(28px);transition:opacity .8s ease,transform .8s ease;pointer-events:none;}
+  .slideshow .slide.active{position:relative;opacity:1;transform:translateX(0);pointer-events:auto;}
+  .sband{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(90deg,rgba(107,18,32,.96),rgba(138,28,45,.96));padding:12px 16px 14px;display:flex;flex-direction:column;gap:2px;}
+  .sband .uni{font-family:Georgia,'Times New Roman',serif;font-size:17px;letter-spacing:.5px;color:#f7e8b0;}
+  .sband .route{font-size:12px;color:rgba(255,255,255,.85);letter-spacing:1px;text-transform:uppercase;}
+  .slideshow .sprev,.slideshow .snext{position:absolute;top:42%;background:rgba(107,18,32,.85);color:#fff;border:none;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:15px;z-index:3;opacity:.9;}
+  .slideshow .sprev{left:8px;}.slideshow .snext{right:8px;}
+  .sdots{position:absolute;bottom:74px;left:0;right:0;display:flex;gap:6px;justify-content:center;z-index:3;}
+  .sdots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.55);cursor:pointer;}
+  .sdots i.on{background:#c9a227;}
+  .unimq{background:linear-gradient(90deg,var(--maroon),var(--maroon2));overflow:hidden;padding:14px 0;white-space:nowrap;}
+  .unimq .track{display:inline-flex;align-items:center;gap:34px;animation:mq 26s linear infinite;will-change:transform;}
+  .unimq span{font-family:Georgia,'Times New Roman',serif;font-size:17px;letter-spacing:2.5px;color:#f7e8b0;text-transform:uppercase;}
+  .unimq span.sep{color:rgba(247,232,176,.45);font-size:12px;}
+  @keyframes mq{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+  @media(prefers-reduced-motion:reduce){.unimq .track{animation:none;}.slideshow .slide{transition:none;}}
+  </style>
 <section class="alt" id="courses">
   <div class="wrap">
     <h2>Our Programmes</h2>
@@ -310,6 +344,7 @@ html{scroll-behavior:smooth;}
   </div>
 </section>
 
+  <div class="unimq" aria-hidden="true"><div class="track"><span>Canterbury Christ Church University</span><span class="sep">&#9670;</span><span>Bath Spa University</span><span class="sep">&#9670;</span><span>Pearson BTEC</span><span class="sep">&#9670;</span><span>University of Suffolk</span><span class="sep">&#9670;</span><span>Canterbury Christ Church University</span><span class="sep">&#9670;</span><span>Bath Spa University</span><span class="sep">&#9670;</span><span>Pearson BTEC</span><span class="sep">&#9670;</span><span>University of Suffolk</span><span class="sep">&#9670;</span></div></div>
 <section id="campuslife">
   <div class="wrap">
     <h2>Life on Campus</h2>
@@ -472,4 +507,9 @@ document.getElementById('fox').addEventListener('click',function(){panel.classLi
 })();</script>
 </body>
 </html><p style="font-size:12.5px;color:#a08c72;margin:10px 0 0;"><a href="funded-degrees-manchester.html" style="color:#8a1c2d;">Funded degrees in Manchester — guide</a> · <a href="hnd-without-gcses.html" style="color:#8a1c2d;">HND without GCSEs</a> · <a href="courses-and-fees.html" style="color:#8a1c2d;">Courses &amp; funding</a></p>
-    
+    <meta property="og:title" content="Study a Degree Fully or Partially Funded — February & Summer 2027 Intakes">
+<meta property="og:description" content="Funded undergraduate degrees near Manchester. No qualifications needed for HND routes with 2+ years' work experience. Funding up to £11,000 single, £15,000 with children or as a couple. Apply in 2 minutes.">
+<meta property="og:image" content="https://funded-degrees-manchester.vercel.app/assets/flyer.jpg">
+<meta property="og:url" content="https://funded-degrees-manchester.vercel.app">
+<meta property="og:type" content="website">
+
