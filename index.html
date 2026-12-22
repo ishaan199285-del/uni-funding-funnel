@@ -195,12 +195,12 @@ html{scroll-behavior:smooth;}
   <div class="wrap">
     <h2>Apply in 2 Minutes</h2>
     <p class="sub">Fill this in and we'll phone you back to talk through your course, funding and a start date.</p>
-    <form class="formcard" action="https://formsubmit.co/f37b5b76766261de77c327beab5e6836" method="POST">
-      <input type="hidden" name="_subject" value="New degree funding enquiry — call them back">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_autoresponse" value="Thank you — we've received your application. We'll call you shortly to talk through your course, funding and the February intake or Summer 2027.">
-      <input type="text" name="_honey" style="display:none">
+    <form class="formcard" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="f89e032a-2799-4616-a9dd-41bf5c662c25">
+      <input type="hidden" name="subject" value="New degree funding enquiry — call them back">
+      <input type="hidden" name="from_name" value="Uni Funding Funnel">
+      <input type="hidden" name="redirect" value="https://funded-degrees-manchester.vercel.app/?thanks=1">
+      <input type="checkbox" name="botcheck" style="display:none">
       <div class="row2">
         <div><label>Full name *</label><input type="text" name="name" required></div>
         <div><label>Phone number *</label><input type="tel" name="phone" required></div>
