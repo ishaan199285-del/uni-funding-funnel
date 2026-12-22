@@ -94,5 +94,18 @@ fetch('needs.json?v=2').then(function(r){return r.json()}).then(function(items){
   });
 }).catch(function(){document.getElementById('ws').innerHTML='<div class="ws"><h4>Workstreams feed unavailable right now.</h4></div>'});
 </script>
+
+<script>
+document.querySelectorAll('.move .run').forEach(function(b){
+  b.addEventListener('click',function(){
+    if(b.dataset.done) return;
+    b.dataset.done='1'; b.textContent='Pinging Fo...';
+    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'75bbe911-c069-4055-869a-28157db90eff',subject:'GO: '+b.dataset.title+' — Zillion approved from Mission Control',from_name:'Mission Control',message:b.dataset.msg})})
+    .then(function(r){return r.json();})
+    .then(function(j){ if(j.success){b.outerHTML='<span class="sent">Pinged Fo &check; — watch for the report back in chat</span>';} else {b.textContent='Tap again'; b.dataset.done='';} })
+    .catch(function(){ b.textContent='Tap again'; b.dataset.done=''; });
+  });
+});
+</script>
 </body>
 </html>
