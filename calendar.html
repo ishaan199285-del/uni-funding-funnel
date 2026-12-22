@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Post Calendar — Uni Funding Funnel</title>
+<style>
+:root{--maroon:#6b1220;--maroon2:#8a1c2d;--cream:#f7f1e6;--gold:#c9a227;--ink:#231a14;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,'Times New Roman',serif;background:var(--cream);color:var(--ink);padding:24px 16px 80px}
+header{text-align:center;margin-bottom:22px}
+header h1{color:var(--maroon);font-size:30px}
+header p{color:#6d5a4a;margin-top:6px;font-size:15px}
+.weekbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 26px}
+.weekbar span{background:#fff;border:1px solid #e3d7c4;border-radius:20px;padding:6px 14px;font-size:13px}
+.weekbar span.today{background:var(--maroon);color:#fff;border-color:var(--maroon)}
+.day{max-width:1200px;margin:0 auto 26px;background:#fff;border:1px solid #e8ddca;border-radius:14px;overflow:hidden;box-shadow:0 2px 8px rgba(35,26,20,.05)}
+.dayhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:linear-gradient(90deg,var(--maroon),var(--maroon2));color:#fff;padding:12px 18px}
+.dayhead h2{font-size:18px}
+.dayhead .angle{background:rgba(255,255,255,.15);border-radius:12px;padding:3px 12px;font-size:12.5px}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;padding:14px}
+.slot{border:1px solid #e8ddca;border-radius:10px;display:flex;flex-direction:column;background:#fdfaf3}
+.slot .top{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-bottom:1px solid #f0e6d4}
+.chip{font-size:11px;font-weight:bold;letter-spacing:.5px;text-transform:uppercase;color:#fff;background:var(--maroon2);border-radius:6px;padding:3px 8px}
+.slot .time{font-size:11px;color:#8a7a66}
+.slot .prev{padding:10px 12px 6px;flex:1}
+.slot .prev b{display:block;font-size:14px;color:var(--maroon);margin-bottom:5px;line-height:1.3}
+.slot .prev p{font-size:12.5px;line-height:1.45;color:#4a3d31;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.slot .tags{font-size:11px;color:#9b7a2a;padding:0 12px 8px;word-break:break-word}
+.slot .acts{display:flex;gap:6px;padding:8px 10px;border-top:1px solid #f0e6d4}
+.slot .acts button{flex:1;border:none;border-radius:8px;padding:8px 4px;font-size:12.5px;cursor:pointer;font-weight:bold}
+.appr{background:#1e6b3a;color:#fff}
+.appr:hover{background:#175431}
+.redo{background:#fff;color:var(--maroon2);border:1px solid var(--maroon2)!important}
+.redo:hover{background:#f9e8ea}
+button:disabled{opacity:.55;cursor:default}
+.empty{border:1px dashed #d8c9ae;border-radius:10px;padding:18px 12px;text-align:center;color:#a08c72;font-size:12.5px;min-height:120px;display:flex;align-items:center;justify-content:center}
+.badge{font-size:10.5px;border-radius:6px;padding:2px 7px;font-weight:bold}
+.b-approved{background:#e2f2e7;color:#1e6b3a}
+.b-redone{background:#fdeaea;color:#a03030}
+.foot{text-align:center;color:#a08c72;font-size:12.5px;margin-top:30px;max-width:700px;margin-left:auto;margin-right:auto}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 20px;border-radius:24px;font-size:13px;display:none;z-index:9}
+</style>
+</head>
+<body>
+<header>
+<h1>Post Calendar</h1>
+<p>Every day's posts across all 7 platforms. Approve one to greenlight it as written, or send it back and I'll redraw it before the 4pm posting slot.</p>
+</header>
+<div class="weekbar" id="weekbar"></div>
+<div id="calendar"></div>
+<p class="foot">Approve and Redo buttons message me directly, so I see your decision and act on it the same day. New days appear here automatically as each day's drafts are written at 4pm.</p>
+<div class="toast" id="toast"></div>
+<script src="posts.js"></script>
+<script>
+const KEY='75bbe911-c069-4055-869a-28157db90eff';
+const today=new Date().toISOString().slice(0,10);
+document.getElementById('weekbar').innerHTML=WEEK.map(w=>`<span class="${w.date===today?'today':''}">${w.dow}</span>`).join('');
+const byId={};POSTS.forEach(p=>byId[p.id]=p);
+const cal=document.getElementById('calendar');
+WEEK.forEach(w=>{
+  const sec=document.createElement('div');sec.className='day';
+  sec.innerHTML=`<div class="dayhead"><h2>${w.dow}</h2><span class="angle">${w.angle}</span></div>`;
+  const grid=document.createElement('div');grid.className='slots';
+  PLATFORMS.forEach(pf=>{
+    const p=POSTS.find(x=>x.date===w.date&&x.platform===pf);
+    const cell=document.createElement('div');
+    if(!p){cell.className='empty';cell.innerHTML='Drafting at 4pm';grid.appendChild(cell);return;}
+    const badge=p.status==='approved'?'<span class="badge b-approved">Approved</span>':(p.status==='redone'?'<span class="badge b-redone">Redrawn</span>':'');
+    cell.className='slot';
+    cell.innerHTML=`<div class="top"><span class="chip">${pf}</span><span class="time">4:00 pm slot</span></div>
+      <div class="prev"><b>${p.hook}</b><p>${p.body}</p></div>
+      <div class="tags">${p.tags||''}</div>
+      <div class="acts">
+        <button class="appr" data-id="${p.id}" data-d="${p.decision||''}">${(p.decision==='approved')?'Approved ✓':'Approve'}</button>
+        <button class="redo" data-id="${p.id}">${(p.decision==='redo')?'Sent back ↻':'Redo'}</button>
+      </div>`;
+    grid.appendChild(cell);
+  });
+  sec.appendChild(grid);cal.appendChild(sec);
+});
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2600);}
+function send(id,decision,btn,other){
+  const p=byId[id];btn.disabled=true;other.disabled=true;btn.textContent='Sending…';
+  fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({access_key:KEY,subject:'Post feedback: '+id+' — '+decision.toUpperCase(),from_name:'Post Calendar',
+      name:'Calendar decision',message:'Post '+id+' ('+p.platform+', '+p.date+') was marked '+decision.toUpperCase()+' by Zillion on the post calendar.'})})
+  .then(r=>r.json()).then(j=>{
+    if(j.success){btn.textContent=decision==='approve'?'Approved ✓':'Sent back ↻';toast(decision==='approve'?'Sent to Fo: approved':'Sent to Fo: back to the drawing board');}
+    else{btn.disabled=false;other.disabled=false;btn.textContent=decision==='approve'?'Approve':'Redo';toast('Could not send — try again');}
+  }).catch(()=>{btn.disabled=false;other.disabled=false;btn.textContent=decision==='approve'?'Approve':'Redo';toast('Could not send — try again');});
+}
+cal.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b||b.disabled)return;
+  const id=b.dataset.id;const isA=b.classList.contains('appr');
+  const row=b.parentElement;const other=isA?row.querySelector('.redo'):row.querySelector('.appr');
+  send(id,isA?'approve':'redo',b,other);
+});
+</script>
+</body>
+</html>
