@@ -97,6 +97,14 @@ html{scroll-behavior:smooth;}
 @media(max-width:699px){.vcard{width:220px;}}
 @media(prefers-reduced-motion:reduce){.cartrack{animation:none;}}
 </style>
+
+/* WhatsApp button */
+#wabtn{position:fixed;bottom:22px;left:22px;width:60px;height:60px;border-radius:50%;background:#25D366;border:none;cursor:pointer;z-index:9999;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(37,211,102,.5);transition:transform .15s ease;animation:waglow 1.8s ease-in-out infinite;}
+#wabtn:hover{transform:scale(1.08);}
+#wabtn:active{transform:scale(.94);}
+#wabtn svg{width:32px;height:32px;fill:#fff;display:block;}
+@keyframes waglow{0%,100%{box-shadow:0 0 0 0 rgba(37,211,102,.55),0 6px 18px rgba(37,211,102,.45);}50%{box-shadow:0 0 0 12px rgba(37,211,102,0),0 6px 18px rgba(37,211,102,.6);}}
+@media(max-width:640px){#wabtn{width:54px;height:54px;left:16px;bottom:16px;}#wabtn svg{width:28px;height:28px;}}
 </head>
 <body>
 <div class="urgt">February intake — admission closing soon. Summer 2027 applications open.</div>
@@ -341,6 +349,7 @@ if("IntersectionObserver" in window){
 @keyframes fomup{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
 </style>
 <div id="fobubble">Hey there ask me anything you want il get you answers!</div>
+<a id="wabtn" href="https://wa.me/447933858186?text=Hi%2C%20I%27d%20like%20to%20know%20more%20about%20the%20funded%20courses" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.004 3C9.376 3 4 8.376 4 15c0 2.117.554 4.182 1.606 6.004L4 29l8.166-1.568A11.94 11.94 0 0 0 16 27c6.624 0 12-5.376 12-12S22.628 3 16.004 3Zm0 21.846a9.82 9.82 0 0 1-5.004-1.37l-.358-.212-4.846.93.936-4.726-.232-.38A9.802 9.802 0 0 1 6.158 15c0-5.43 4.416-9.846 9.848-9.846A9.85 9.85 0 0 1 25.846 15c-.002 5.43-4.418 9.846-9.842 9.846Zm5.402-7.37c-.296-.148-1.75-.864-2.022-.962-.27-.098-.468-.148-.664.148-.198.296-.764.962-.936 1.16-.172.198-.344.222-.64.074-.296-.148-1.25-.46-2.38-1.468-.88-.784-1.474-1.752-1.646-2.048-.172-.296-.018-.456.13-.604.134-.132.296-.344.444-.516.148-.172.198-.296.296-.494.098-.198.05-.37-.05-.518-.098-.148-.664-1.6-.91-2.19-.24-.574-.484-.496-.664-.504h-.566c-.198 0-.518.074-.79.37-.27.296-1.034 1.012-1.034 2.464 0 1.452 1.058 2.856 1.206 3.052.148.198 2.082 3.18 5.044 4.458.705.304 1.254.486 1.684.622.708.226 1.352.194 1.862.118.568-.086 1.75-.716 1.996-1.406.246-.692.246-1.284.172-1.408-.072-.124-.268-.198-.564-.346Z"/></svg></a>
 <button id="fobtn" aria-label="Ask us anything"><span id="foface">👋</span></button>
 <div id="fopanel" role="dialog" aria-label="Chat with us">
   <div class="fohead"><span class="foh-face" id="fohface">🙂</span><span><b>Ask us anything</b><small>We reply instantly, anytime</small></span><button class="fox" id="fox" aria-label="Close chat">×</button></div>
