@@ -224,7 +224,7 @@ $('#bVoice').addEventListener('click',function(){
   r.onresult=function(ev){var t='';for(var i=0;i<ev.results.length;i++)t+=ev.results[i][0].transcript;var ta=$('#dcap');ta.value=(ta.value?ta.value.trim()+' ':'')+t.trim();$('#dtoast').textContent='Added: “'+t.trim().slice(0,40)+'…”';};
   r.onerror=function(){$('#dtoast').textContent='Mic blocked or nothing heard.';};
   r.start();$('#dtoast').textContent='Listening…';}catch(e){$('#dtoast').textContent='Could not start mic.';}});
-render();
+if(typeof POSTS==='undefined'||typeof WEEK==='undefined'){var mg=document.querySelector('#main');mg.innerHTML='<div style="text-align:center;padding:70px 24px;color:var(--mut);font-size:14px;line-height:1.6">The posts didn\'t finish loading on this device.<br><button id="reloadPosts" style="margin-top:16px;padding:12px 26px;border-radius:10px;border:0;background:var(--gold);color:#231a14;font-weight:700;cursor:pointer">Tap to reload</button></div>';var rb=document.querySelector('#reloadPosts');if(rb)rb.addEventListener('click',function(){location.reload();});}else{render();}
 </script>
 </body>
 </html>
