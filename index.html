@@ -89,12 +89,12 @@ html{scroll-behavior:smooth;}
 
 /* campus life carousel */
 .carwrap{overflow:hidden;margin-top:24px;}
-.cartrack{display:flex;gap:14px;width:max-content;animation:carmove 48s linear infinite;}
+.cartrack{display:flex;gap:14px;width:max-content;animation:carmove 66s linear infinite;}
 .carwrap:hover .cartrack,.carwrap:active .cartrack{animation-play-state:paused;}
-.vcard{flex:0 0 auto;width:300px;}
+.vcard{flex:0 0 auto;width:400px;}
 .vcard video{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;border:2px solid var(--gold);display:block;background:#2a1014;}
 @keyframes carmove{from{transform:translateX(0);}to{transform:translateX(-50%);}}
-@media(max-width:699px){.vcard{width:220px;}}
+@media(max-width:699px){.vcard{width:300px;}}
 @media(prefers-reduced-motion:reduce){.cartrack{animation:none;}}
 </style>
 
@@ -309,7 +309,8 @@ var tr=document.getElementById("carTrack");
 if(!tr)return;
 tr.innerHTML+=tr.innerHTML;
 var vs=tr.querySelectorAll("video");
-function play(v){v.play().catch(function(){});}
+function play(v){try{v.playbackRate=1;}catch(e){}v.play().catch(function(){});}
+vs.forEach(function(v){v.addEventListener("loadedmetadata",function(){try{v.playbackRate=1;}catch(e){}});v.addEventListener("ratechange",function(){if(Math.abs(v.playbackRate-1)>0.01){try{v.playbackRate=1;}catch(e){}}});});
 if("IntersectionObserver" in window){
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){play(e.target);}else{e.target.pause();}});},{threshold:.15});
   vs.forEach(function(v){io.observe(v);});
