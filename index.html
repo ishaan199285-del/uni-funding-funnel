@@ -505,6 +505,21 @@ document.getElementById('fox').addEventListener('click',function(){panel.classLi
   var f=document.querySelector("form.formcard");
   if(f&&!f.querySelector("[name=Source]")){var i=document.createElement("input");i.type="hidden";i.name="Source";i.value=src;f.appendChild(i);}
 })();</script>
+<script>
+(function(){
+  var sh=document.getElementById('showsl'); if(!sh) return;
+  var slides=sh.querySelectorAll('.slide'), i=0, timer=null, dots=sh.querySelector('.sdots');
+  slides.forEach(function(s,n){ var d=document.createElement('i'); if(n===0)d.className='on'; d.addEventListener('click',function(){go(n);restart();}); dots.appendChild(d); });
+  var ds=dots.querySelectorAll('i');
+  function go(n){ slides[i].classList.remove('active'); ds[i].classList.remove('on'); i=(n+slides.length)%slides.length; slides[i].classList.add('active'); ds[i].classList.add('on'); }
+  function restart(){ if(timer)clearInterval(timer); timer=setInterval(function(){go(i+1);},4000); }
+  sh.querySelector('.snext').addEventListener('click',function(){go(i+1);restart();});
+  sh.querySelector('.sprev').addEventListener('click',function(){go(i-1);restart();});
+  sh.addEventListener('mouseenter',function(){ if(timer)clearInterval(timer); });
+  sh.addEventListener('mouseleave',restart);
+  restart();
+})();
+</script>
 </body>
 </html><p style="font-size:12.5px;color:#a08c72;margin:10px 0 0;"><a href="funded-degrees-manchester.html" style="color:#8a1c2d;">Funded degrees in Manchester — guide</a> · <a href="hnd-without-gcses.html" style="color:#8a1c2d;">HND without GCSEs</a> · <a href="courses-and-fees.html" style="color:#8a1c2d;">Courses &amp; funding</a></p>
     <meta property="og:title" content="Study a Degree Fully or Partially Funded — February & Summer 2027 Intakes">
