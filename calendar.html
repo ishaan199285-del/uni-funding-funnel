@@ -8,9 +8,10 @@
 :root{--maroon:#6b1220;--maroon2:#8a1c2d;--cream:#f7f1e6;--gold:#c9a227;--ink:#231a14;}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,'Times New Roman',serif;background:var(--cream);color:var(--ink);padding:24px 16px 80px}
-header{text-align:center;margin-bottom:22px}
+header{text-align:center;margin-bottom:18px}
 header h1{color:var(--maroon);font-size:30px}
-header p{color:#6d5a4a;margin-top:6px;font-size:15px}
+header p{color:#6d5a4a;margin-top:6px;font-size:14.5px}
+.hint{color:#9b7a2a;font-size:12.5px;margin-top:4px}
 .weekbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 26px}
 .weekbar span{background:#fff;border:1px solid #e3d7c4;border-radius:20px;padding:6px 14px;font-size:13px}
 .weekbar span.today{background:var(--maroon);color:#fff;border-color:var(--maroon)}
@@ -18,15 +19,33 @@ header p{color:#6d5a4a;margin-top:6px;font-size:15px}
 .dayhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:linear-gradient(90deg,var(--maroon),var(--maroon2));color:#fff;padding:12px 18px}
 .dayhead h2{font-size:18px}
 .dayhead .angle{background:rgba(255,255,255,.15);border-radius:12px;padding:3px 12px;font-size:12.5px}
-.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;padding:14px}
-.slot{border:1px solid #e8ddca;border-radius:10px;display:flex;flex-direction:column;background:#fdfaf3}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;padding:14px}
+.slot{border:1px solid #e8ddca;border-radius:10px;display:flex;flex-direction:column;background:#fdfaf3;position:relative;overflow:hidden}
 .slot .top{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-bottom:1px solid #f0e6d4}
 .chip{font-size:11px;font-weight:bold;letter-spacing:.5px;text-transform:uppercase;color:#fff;background:var(--maroon2);border-radius:6px;padding:3px 8px}
 .slot .time{font-size:11px;color:#8a7a66}
-.slot .prev{padding:10px 12px 6px;flex:1}
+.slot .prev{padding:10px 12px 6px;flex:1;touch-action:pan-y;user-select:none;cursor:grab}
+.slot .prev.swiping{cursor:grabbing}
 .slot .prev b{display:block;font-size:14px;color:var(--maroon);margin-bottom:5px;line-height:1.3}
 .slot .prev p{font-size:12.5px;line-height:1.45;color:#4a3d31;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .slot .tags{font-size:11px;color:#9b7a2a;padding:0 12px 8px;word-break:break-word}
+.imgwrap{margin:2px 12px 10px;border-radius:12px;padding:3px;animation:glowflow 3.2s ease-in-out infinite;background:rgba(255,255,255,0)}
+.imgwrap img{width:100%;display:block;border-radius:10px}
+@keyframes glowflow{0%,100%{box-shadow:0 0 10px 1px rgba(107,18,32,.45),0 0 2px 1px rgba(201,162,39,.15)}50%{box-shadow:0 0 22px 5px rgba(201,162,39,.55),0 0 4px 2px rgba(138,28,45,.35)}}
+.vdots{display:flex;gap:4px;justify-content:center;padding:2px 0 6px}
+.vdots i{width:6px;height:6px;border-radius:50%;background:#d8c9ae}
+.vdots i.on{background:var(--maroon)}
+.arrows{position:absolute;top:44%;width:100%;display:flex;justify-content:space-between;padding:0 4px;pointer-events:none;opacity:0;transition:opacity .15s}
+.slot:hover .arrows{opacity:1}
+.arrows button{pointer-events:auto;border:none;background:rgba(107,18,32,.85);color:#fff;width:26px;height:26px;border-radius:50%;cursor:pointer;font-size:13px;line-height:1}
+.micfloat{position:absolute;top:38%;left:50%;transform:translate(-50%,-50%);z-index:5;display:none;flex-direction:column;align-items:center;gap:6px}
+.micfloat.show{display:flex}
+.micbtn{width:48px;height:48px;border-radius:50%;background:#22c55e;border:2px solid #0f3d20;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 0 16px rgba(34,197,94,.8);animation:micpulse 1.4s ease-in-out infinite}
+@keyframes micpulse{0%,100%{box-shadow:0 0 10px rgba(34,197,94,.6)}50%{box-shadow:0 0 24px rgba(34,197,94,.95)}}
+.micbtn svg{width:22px;height:22px;fill:#111}
+.michint{background:#111;color:#fff;font-size:11px;border-radius:8px;padding:4px 8px;white-space:nowrap}
+.mictext{display:none;width:90%;font-size:12px;padding:6px;border-radius:8px;border:1px solid var(--maroon2)}
+.micfloat.typing .mictext{display:block}
 .slot .acts{display:flex;gap:6px;padding:8px 10px;border-top:1px solid #f0e6d4}
 .slot .acts button{flex:1;border:none;border-radius:8px;padding:8px 4px;font-size:12.5px;cursor:pointer;font-weight:bold}
 .appr{background:#1e6b3a;color:#fff}
@@ -45,19 +64,21 @@ button:disabled{opacity:.55;cursor:default}
 <body>
 <header>
 <h1>Post Calendar</h1>
-<p>Every day's posts across all 7 platforms. Approve one to greenlight it as written, or send it back and I'll redraw it before the 4pm posting slot.</p>
+<p>Every day's posts across all 7 platforms. Swipe a preview to flip through versions, hold it for the voice mic, then approve the one you love.</p>
+<p class="hint">swipe or use the arrows to flip versions &nbsp;·&nbsp; press and hold a preview for the mic &nbsp;·&nbsp; speak your tweak, release, and I'll rewrite it</p>
 </header>
 <div class="weekbar" id="weekbar"></div>
 <div id="calendar"></div>
-<p class="foot">Approve and Redo buttons message me directly, so I see your decision and act on it the same day. New days appear here automatically as each day's drafts are written at 4pm.</p>
+<p class="foot">Approve, Redo and voice notes all message me directly, so I see your decision and act on it the same day. New days appear automatically as each day's drafts are written at 4pm.</p>
 <div class="toast" id="toast"></div>
-<script src="posts.js"></script>
+<script src="posts.js?v=2"></script>
 <script>
 const KEY='75bbe911-c069-4055-869a-28157db90eff';
+const MICSVG='<svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12h-2z"/></svg>';
 const today=new Date().toISOString().slice(0,10);
 document.getElementById('weekbar').innerHTML=WEEK.map(w=>`<span class="${w.date===today?'today':''}">${w.dow}</span>`).join('');
-const byId={};POSTS.forEach(p=>byId[p.id]=p);
 const cal=document.getElementById('calendar');
+function cycles(p){const base={hook:p.hook,body:p.body,tags:p.tags,img:p.img};return [base].concat(p.variants||[]);}
 WEEK.forEach(w=>{
   const sec=document.createElement('div');sec.className='day';
   sec.innerHTML=`<div class="dayhead"><h2>${w.dow}</h2><span class="angle">${w.angle}</span></div>`;
@@ -66,36 +87,82 @@ WEEK.forEach(w=>{
     const p=POSTS.find(x=>x.date===w.date&&x.platform===pf);
     const cell=document.createElement('div');
     if(!p){cell.className='empty';cell.innerHTML='Drafting at 4pm';grid.appendChild(cell);return;}
+    cell.className='slot';cell.dataset.id=p.id;cell.dataset.vi=0;
     const badge=p.status==='approved'?'<span class="badge b-approved">Approved</span>':(p.status==='redone'?'<span class="badge b-redone">Redrawn</span>':'');
-    cell.className='slot';
-    cell.innerHTML=`<div class="top"><span class="chip">${pf}</span><span class="time">4:00 pm slot</span></div>
-      <div class="prev"><b>${p.hook}</b><p>${p.body}</p></div>
-      <div class="tags">${p.tags||''}</div>
+    cell.innerHTML=`<div class="top"><span class="chip">${pf}</span><span class="time">${badge||'4:00 pm slot'}</span></div>
+      <div class="prev"><b class="h"></b><p class="b"></p></div>
+      <div class="imgwrap" style="display:none"><img class="im" alt="post image"></div>
+      <div class="vdots"></div>
+      <div class="arrows"><button class="pv">&lsaquo;</button><button class="nx">&rsaquo;</button></div>
+      <div class="micfloat"><button class="micbtn" title="hold to speak your tweak">${MICSVG}</button><span class="michint">hold to speak</span><input class="mictext" placeholder="or type your tweak here, press Enter"></div>
       <div class="acts">
-        <button class="appr" data-id="${p.id}" data-d="${p.decision||''}">${(p.decision==='approved')?'Approved ✓':'Approve'}</button>
-        <button class="redo" data-id="${p.id}">${(p.decision==='redo')?'Sent back ↻':'Redo'}</button>
+        <button class="appr">Approve</button>
+        <button class="redo">Redo</button>
       </div>`;
     grid.appendChild(cell);
+    renderVariant(cell,p,0);
+    const prev=cell.querySelector('.prev');let sx=null,vi=0,holdTimer=null;
+    prev.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;},{passive:true});
+    prev.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;
+      if(Math.abs(dx)>40){vi=parseInt(cell.dataset.vi);const cs=cycles(p);vi=(vi+(dx<0?1:cs.length-1))%cs.length;renderVariant(cell,p,vi);}sx=null;});
+    prev.addEventListener('pointerdown',()=>{holdTimer=setTimeout(()=>{cell.querySelector('.micfloat').classList.add('show');},450);});
+    ['pointerup','pointerleave','pointercancel'].forEach(ev=>prev.addEventListener(ev,()=>{clearTimeout(holdTimer);}));
+    cell.querySelector('.pv').onclick=()=>{vi=(parseInt(cell.dataset.vi)+cycles(p).length-1)%cycles(p).length;renderVariant(cell,p,vi);};
+    cell.querySelector('.nx').onclick=()=>{vi=(parseInt(cell.dataset.vi)+1)%cycles(p).length;renderVariant(cell,p,vi);};
+    cell.querySelector('.appr').onclick=e=>sendDecision(p,'approve',parseInt(cell.dataset.vi),e.target);
+    cell.querySelector('.redo').onclick=e=>sendDecision(p,'redo',parseInt(cell.dataset.vi),e.target);
+    setupMic(cell,p);
   });
   sec.appendChild(grid);cal.appendChild(sec);
 });
-function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2600);}
-function send(id,decision,btn,other){
-  const p=byId[id];btn.disabled=true;other.disabled=true;btn.textContent='Sending…';
-  fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
-    body:JSON.stringify({access_key:KEY,subject:'Post feedback: '+id+' — '+decision.toUpperCase(),from_name:'Post Calendar',
-      name:'Calendar decision',message:'Post '+id+' ('+p.platform+', '+p.date+') was marked '+decision.toUpperCase()+' by Zillion on the post calendar.'})})
-  .then(r=>r.json()).then(j=>{
-    if(j.success){btn.textContent=decision==='approve'?'Approved ✓':'Sent back ↻';toast(decision==='approve'?'Sent to Fo: approved':'Sent to Fo: back to the drawing board');}
-    else{btn.disabled=false;other.disabled=false;btn.textContent=decision==='approve'?'Approve':'Redo';toast('Could not send — try again');}
-  }).catch(()=>{btn.disabled=false;other.disabled=false;btn.textContent=decision==='approve'?'Approve':'Redo';toast('Could not send — try again');});
+function renderVariant(cell,p,vi){
+  const c=cycles(p);const v=c[vi% c.length];
+  cell.dataset.vi=vi%c.length;
+  cell.querySelector('.h').textContent=v.hook;
+  cell.querySelector('.b').textContent=v.body;
+  const iw=cell.querySelector('.imgwrap');
+  if(v.img){iw.style.display='block';cell.querySelector('.im').src=v.img+(v.img.includes('?')?'&':'?')+'v='+vi;}
+  else{iw.style.display='none';cell.querySelector('.im').removeAttribute('src');}
+  const vd=cell.querySelector('.vdots');vd.innerHTML=c.map((_,i)=>`<i class="${i===vi%c.length?'on':''}"></i>`).join('');
 }
-cal.addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b||b.disabled)return;
-  const id=b.dataset.id;const isA=b.classList.contains('appr');
-  const row=b.parentElement;const other=isA?row.querySelector('.redo'):row.querySelector('.appr');
-  send(id,isA?'approve':'redo',b,other);
-});
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2600);}
+function postFeedback(subject,msg,done,fail){
+  fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify({access_key:KEY,subject:subject,from_name:'Post Calendar',name:'Calendar decision',message:msg})})
+  .then(r=>r.json()).then(j=>j.success?done():fail()).catch(fail);
+}
+function sendDecision(p,kind,vi,btn){
+  const row=btn.parentElement;const other=kind==='approve'?row.querySelector('.redo'):row.querySelector('.appr');
+  btn.disabled=true;other.disabled=true;btn.textContent='Sending…';
+  const viReal=parseInt(document.querySelector('.slot[data-id="'+p.id+'"]').dataset.vi);
+  postFeedback('Post feedback: '+p.id+' — '+kind.toUpperCase()+' v'+(viReal+1),
+    'Post '+p.id+' ('+p.platform+', '+p.date+') version '+(viReal+1)+' marked '+kind.toUpperCase()+' by Zillion on the post calendar.',
+    ()=>{btn.textContent=kind==='approve'?'Approved ✓':'Sent back ↻';toast(kind==='approve'?'Sent to Fo: approved':'Sent to Fo: back to the drawing board');},
+    ()=>{btn.disabled=false;other.disabled=false;btn.textContent=kind==='approve'?'Approve':'Redo';toast('Could not send — try again');});
+}
+function setupMic(cell,p){
+  const mic=cell.querySelector('.micbtn'),mf=cell.querySelector('.micfloat'),inp=cell.querySelector('.mictext');
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,finalTxt='',holding=false;
+  function sendAdjust(txt){
+    if(!txt||!txt.trim()){mf.classList.remove('show');return;}
+    mic.style.animation='none';mic.style.background='#facc15';
+    postFeedback('Post feedback: '+p.id+' — ADJUST: '+txt.trim().slice(0,180),'Voice tweak for '+p.id+' ('+p.platform+'): "'+txt.trim()+'"',
+      ()=>{mic.style.background='#22c55e';mf.classList.remove('show');toast('Tweak sent to Fo — I\u2019ll rewrite and republish it');},
+      ()=>{mic.style.background='#22c55e';toast('Could not send — try again');});
+  }
+  mic.addEventListener('pointerdown',e=>{
+    e.stopPropagation();holding=true;finalTxt='';mic.style.animation='micpulse .6s ease-in-out infinite';
+    if(SR){rec=new SR();rec.lang='en-GB';rec.continuous=true;rec.interimResults=true;
+      rec.onresult=ev=>{let interim='';for(let i=ev.resultIndex;i<ev.results.length;i++){if(ev.results[i].isFinal)finalTxt+=ev.results[i][0].transcript+' ';else interim+=ev.results[i][0].transcript;}mf.querySelector('.michint').textContent=(finalTxt+interim).slice(0,60)||'listening…';};
+      rec.onerror=()=>{};try{rec.start();}catch(err){}
+    } else {mf.classList.add('typing');inp.focus();}
+  });
+  const stop=e=>{if(e&&e.stopPropagation)e.stopPropagation();if(!holding)return;holding=false;
+    if(rec){try{rec.stop();}catch(err){}const t=finalTxt.trim();rec=null;sendAdjust(t);}
+    else{const t=inp.value;inp.value='';mf.classList.remove('typing');mf.classList.remove('show');sendAdjust(t);}};
+  mic.addEventListener('pointerup',stop);mic.addEventListener('pointerleave',e=>{if(holding)stop(e);});
+  inp.addEventListener('keydown',e=>{if(e.key==='Enter'){sendAdjust(inp.value);}});
+}
 </script>
 </body>
 </html>

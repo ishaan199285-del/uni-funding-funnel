@@ -1,0 +1,66 @@
+[
+ {
+  "id": "pitchname",
+  "title": "Pick the name for provider pitch emails",
+  "detail": "The outreach to Bath Spa, Christ Church, Pearson and Suffolk needs a signature: a business name or your own. Approve to use Zillion, rethink to tell me otherwise, or say it by voice.",
+  "owner": "Fo",
+  "role": "chief of staff",
+  "status": "waiting on you"
+ },
+ {
+  "id": "sitev2",
+  "title": "Build site v2: eligibility checker + Bangla/Urdu pages + SEO pages",
+  "detail": "Three upgrades: funding eligibility quiz on the homepage, Bengali and Urdu versions of the key sections, and SEO content pages for Google traffic.",
+  "owner": "Builder",
+  "role": "builds the sites",
+  "status": "queued — approve to start"
+ },
+ {
+  "id": "pitches",
+  "title": "Provider pitch batch (~£2,000/student target)",
+  "detail": "Pitch the funnel to Bath Spa, Canterbury Christ Church, Pearson and Suffolk/GBS partnership teams, seeking direct contact and higher per-student commission.",
+  "owner": "Scout",
+  "role": "hunts partnerships",
+  "status": "waiting on the pitch name"
+ },
+ {
+  "id": "postengine",
+  "title": "Daily posts engine — 7 platforms at 4pm",
+  "detail": "Today's 7 posts are on the post calendar awaiting your approval; new days appear automatically.",
+  "owner": "Spark",
+  "role": "runs the content engine",
+  "status": "running"
+ },
+ {
+  "id": "enquiries",
+  "title": "Enquiry tracker",
+  "detail": "2 enquiries so far (both live tests). Every real enquiry lands in your inbox and the Google Sheet automatically.",
+  "owner": "Ledger",
+  "role": "watches the money",
+  "status": "monitoring"
+ },
+ {
+  "id": "motorbrieffix",
+  "title": "MotorBrief build-cycle fix — check tonight 8pm",
+  "detail": "The CI fix pushed this morning gets verified against tonight's workflow run.",
+  "owner": "Sentry",
+  "role": "keeps watch",
+  "status": "scheduled tonight"
+ },
+ {
+  "id": "stripecheck",
+  "title": "Stripe payouts check — tonight 11:45pm",
+  "detail": "Verify the MotorBrief payment link and payouts once the 2FA reset lands.",
+  "owner": "Sentry",
+  "role": "keeps watch",
+  "status": "scheduled tonight"
+ },
+ {
+  "id": "hidol",
+  "title": "Hidol daily post — 2pm daily",
+  "detail": "Drafted daily and emailed to you.",
+  "owner": "Spark",
+  "role": "runs the content engine",
+  "status": "running"
+ }
+]
