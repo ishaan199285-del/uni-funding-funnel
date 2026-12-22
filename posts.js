@@ -13,7 +13,7 @@ const POSTS = [
    "#HND",
    "#NoQualificationsNeeded"
   ],
-  "img": "assets/day1.jpg"
+  "img": "assets/tik1.jpg"
  },
  {
   "id": "tue-instagram",
@@ -42,7 +42,7 @@ const POSTS = [
    "#HND",
    "#CareerChange"
   ],
-  "img": "assets/day1.jpg"
+  "img": "assets/yt1.jpg"
  },
  {
   "id": "tue-facebook",
@@ -69,7 +69,7 @@ const POSTS = [
    "#FundedCourses",
    "#HND"
   ],
-  "img": "assets/day1.jpg"
+  "img": "assets/yt1.jpg"
  },
  {
   "id": "tue-linkedin",
@@ -106,7 +106,7 @@ const POSTS = [
    "#FundedCourses",
    "#HND"
   ],
-  "img": "assets/day2.jpg"
+  "img": "assets/tik2.jpg"
  },
  {
   "id": "wed-instagram",
@@ -133,7 +133,7 @@ const POSTS = [
    "#FundedCourses",
    "#StudyWhileWorking"
   ],
-  "img": "assets/day2.jpg"
+  "img": "assets/yt2.jpg"
  },
  {
   "id": "wed-facebook",
@@ -158,7 +158,7 @@ const POSTS = [
    "#Manchester",
    "#FundedCourses"
   ],
-  "img": "assets/day2.jpg"
+  "img": "assets/yt2.jpg"
  },
  {
   "id": "wed-linkedin",
@@ -193,7 +193,7 @@ const POSTS = [
    "#CareerChange",
    "#FundedCourses"
   ],
-  "img": "assets/day3.jpg"
+  "img": "assets/tik3.jpg"
  },
  {
   "id": "thu-instagram",
@@ -219,7 +219,7 @@ const POSTS = [
    "#Manchester",
    "#CareerChange"
   ],
-  "img": "assets/day3.jpg"
+  "img": "assets/yt3.jpg"
  },
  {
   "id": "thu-facebook",
@@ -244,7 +244,7 @@ const POSTS = [
    "#Manchester",
    "#CareerChange"
   ],
-  "img": "assets/day3.jpg"
+  "img": "assets/yt3.jpg"
  },
  {
   "id": "thu-linkedin",
@@ -279,7 +279,7 @@ const POSTS = [
    "#FundingSupport",
    "#FundedCourses"
   ],
-  "img": "assets/day4.jpg"
+  "img": "assets/tik4.jpg"
  },
  {
   "id": "fri-instagram",
@@ -305,7 +305,7 @@ const POSTS = [
    "#Manchester",
    "#FundingSupport"
   ],
-  "img": "assets/day4.jpg"
+  "img": "assets/yt4.jpg"
  },
  {
   "id": "fri-facebook",
@@ -330,7 +330,7 @@ const POSTS = [
    "#Manchester",
    "#FundingSupport"
   ],
-  "img": "assets/day4.jpg"
+  "img": "assets/yt4.jpg"
  },
  {
   "id": "fri-linkedin",
@@ -365,7 +365,7 @@ const POSTS = [
    "#ApplyNow",
    "#FundedCourses"
   ],
-  "img": "assets/day5.jpg"
+  "img": "assets/tik5.jpg"
  },
  {
   "id": "sat-instagram",
@@ -390,7 +390,7 @@ const POSTS = [
    "#Manchester",
    "#ApplyNow"
   ],
-  "img": "assets/day5.jpg"
+  "img": "assets/yt5.jpg"
  },
  {
   "id": "sat-facebook",
@@ -415,7 +415,7 @@ const POSTS = [
    "#Manchester",
    "#ApplyNow"
   ],
-  "img": "assets/day5.jpg"
+  "img": "assets/yt5.jpg"
  },
  {
   "id": "sat-linkedin",
@@ -450,7 +450,7 @@ const POSTS = [
    "#Courses",
    "#FundedDegrees"
   ],
-  "img": "assets/day6.jpg"
+  "img": "assets/tik6.jpg"
  },
  {
   "id": "sun-instagram",
@@ -475,7 +475,7 @@ const POSTS = [
    "#Manchester",
    "#Courses"
   ],
-  "img": "assets/day6.jpg"
+  "img": "assets/yt6.jpg"
  },
  {
   "id": "sun-facebook",
@@ -500,7 +500,7 @@ const POSTS = [
    "#Manchester",
    "#Courses"
   ],
-  "img": "assets/day6.jpg"
+  "img": "assets/yt6.jpg"
  },
  {
   "id": "sun-linkedin",
@@ -534,7 +534,7 @@ const POSTS = [
    "#Funding",
    "#FundedDegrees"
   ],
-  "img": "assets/day7.jpg"
+  "img": "assets/tik7.jpg"
  },
  {
   "id": "mon-instagram",
@@ -560,7 +560,7 @@ const POSTS = [
    "#Manchester",
    "#Funding"
   ],
-  "img": "assets/day7.jpg"
+  "img": "assets/yt7.jpg"
  },
  {
   "id": "mon-facebook",
@@ -585,7 +585,7 @@ const POSTS = [
    "#Manchester",
    "#Funding"
   ],
-  "img": "assets/day7.jpg"
+  "img": "assets/yt7.jpg"
  },
  {
   "id": "mon-linkedin",
