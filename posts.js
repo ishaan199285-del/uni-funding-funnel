@@ -5,8 +5,10 @@ const POSTS = [
   "id": "tue-tiktok",
   "date": "2026-12-22",
   "platform": "TikTok",
-  "hook": "No GCSEs? No problem.",
-  "body": "If you've got 2 years of work experience, that counts instead of qualifications on our 2-year HND routes. Funding up to £11,000. February intake closing soon.",
+  "status": "redone",
+  "decision": "redo",
+  "hook": "GCSEs? We don’t need them.",
+  "body": "2 years of work experience is your way in. Our funded 2-year HND routes accept work experience instead of qualifications, with up to £11,000 funding and classes just 2 days a week. February intake is closing soon. Duet us with your job title and we’ll tell you if it counts.",
   "tags": "#Manchester #Oldham #Bolton #FundedCourses #HND #NoQualificationsNeeded #StudyManchester #Rochdale"
  },
  {
