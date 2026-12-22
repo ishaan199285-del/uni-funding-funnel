@@ -62,6 +62,30 @@ html{scroll-behavior:smooth;}
 .hero h1 em{color:#f3d979;}
 .hero p{color:#f3e9da;text-shadow:0 1px 8px rgba(0,0,0,.45);}
 .hero .pill{background:rgba(255,255,255,.93);}
+
+/* class-times timetable widget */
+.ttcard{background:#fff;border:2px solid var(--gold);border-radius:16px;padding:20px 18px;max-width:900px;margin:0 auto;box-shadow:0 10px 30px rgba(0,0,0,.08);}
+.ttcard select{max-width:100%;}
+.ttcampus{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 16px;}
+.cchip{border:1px solid #d8c9ab;background:#fdfaf3;border-radius:30px;padding:8px 14px;font-family:Georgia,serif;font-size:.85rem;color:var(--ink);cursor:pointer;transition:background .15s,color .15s;}
+.cchip.on{background:var(--maroon);color:#fff;border-color:var(--maroon);}
+.cchip:disabled{opacity:.35;cursor:not-allowed;}
+.ttscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #eee2cd;border-radius:12px;}
+.ttgrid{display:grid;grid-template-columns:44px repeat(7,minmax(86px,1fr));min-width:660px;--rowh:34px;}
+.tthd{font-size:.68rem;letter-spacing:.05em;text-transform:uppercase;color:#7a6a55;text-align:center;padding:8px 2px 6px;border-bottom:2px solid var(--gold);background:#fdfaf3;}
+.ttaxis{position:relative;height:calc(12 * var(--rowh));}
+.tthour{position:absolute;right:6px;font-size:.58rem;color:#b3a289;transform:translateY(-50%);}
+.ttday{position:relative;height:calc(12 * var(--rowh));border-left:1px dashed #eee2cd;background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--rowh) - 1px),#f3ead8 calc(var(--rowh) - 1px),#f3ead8 var(--rowh));}
+.slot{position:absolute;left:3px;right:3px;border-radius:5px;padding:3px 5px;font-size:.66rem;line-height:1.25;color:#fff;background:#43a047;border:1px solid #2e7d32;box-shadow:0 2px 6px rgba(46,125,50,.35);animation:slotpop .3s cubic-bezier(.2,.9,.3,1.25) both;overflow:hidden;}
+.slot.eve{background:#1b5e20;border-color:#0d3d12;}
+@keyframes slotpop{from{opacity:0;transform:scale(.55);}to{opacity:1;transform:scale(1);}}
+.ttlegend{font-size:.8rem;color:#7a6a55;margin-top:12px;}
+.lg{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px;}
+.lgday{background:#43a047;}
+.lgeve{background:#1b5e20;}
+.ttnote{font-size:.72rem;color:#a4917a;font-style:italic;margin-top:6px;}
+@media(min-width:720px){.ttgrid{--rowh:40px;grid-template-columns:52px repeat(7,1fr);min-width:0;}.slot{font-size:.74rem;}}
+@media(prefers-reduced-motion:reduce){.slot{animation:none;}}
 </style>
 </head>
 <body>
@@ -132,6 +156,20 @@ html{scroll-behavior:smooth;}
   </div>
 </section>
 
+<section id="times">
+  <div class="wrap">
+    <h2>Class Times at a Glance</h2>
+    <p class="sub">Pick a course and a campus — the week fills in with your green teaching blocks.</p>
+    <div class="ttcard">
+      <select id="ttCourse" aria-label="Choose a course"></select>
+      <div class="ttcampus" id="ttCampus" aria-label="Choose a campus"></div>
+      <div class="ttscroll"><div class="ttgrid" id="ttGrid"></div></div>
+      <p class="ttlegend"><span class="lg lgday"></span>Daytime sessions&nbsp;&nbsp;<span class="lg lgeve"></span>Evening sessions</p>
+      <p class="ttnote">Times shown for guidance only: groups can change up to enrolment week, and your final timetable is confirmed when you enrol.</p>
+    </div>
+  </div>
+</section>
+
 <section class="alt" id="apply">
   <div class="wrap">
     <h2>Apply in 2 Minutes</h2>
@@ -187,5 +225,50 @@ html{scroll-behavior:smooth;}
 </section>
 
 <footer><div class="wrap">Undergraduate degree &amp; funding enquiries · February & Summer 2027 intakes · Classes Mon–Sat</div></footer>
-</body>
+<script>
+(function(){
+var L={A:[["Mon",585,915,"day"],["Tue",585,915,"day"]],B:[["Wed",585,915,"day"],["Thu",585,915,"day"]],C:[["Mon",1080,1260,"eve"],["Tue",1080,1260,"eve"],["Wed",1080,1260,"eve"]],E:[["Fri",585,855,"day"],["Sat",585,855,"day"]],G:[["Fri",960,1260,"eve"],["Sat",585,915,"day"]],K:[["Thu",990,1260,"eve"],["Fri",990,1260,"eve"]],N:[["Mon",900,1080,"day"],["Sun",600,960,"day"]]};
+var DAYS=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+var CK={el:"East London",gr:"Greenford",bh:"Birmingham",mc:"Manchester",ld:"Leeds"};
+var C=[["Canterbury Christ Church University",[["BSc (Hons) Business and Tourism Management",{el:"ACEK",gr:"ABCEK",bh:"ACEK",mc:"ACEK",ld:"AC"}],["BSc (Hons) Accounting and Financial Management",{el:"B",gr:"K",bh:"K",mc:"AK",ld:"C"}],["BSc (Hons) Business and Digital Transformation",{el:"B",gr:"B",bh:"A",mc:"B",ld:"B"}]]],["Bath Spa University",[["BSc (Hons) Construction Management with Foundation Year",{el:"BCEK",gr:"BCK",bh:"ACK",mc:"BCEK",ld:"CK"}],["BSc (Hons) Project Management with Foundation Year",{el:"K",gr:"",bh:"",mc:"K",ld:""}],["BSc (Hons) Computing with Foundation Year",{el:"AC",gr:"AC",bh:"AC",mc:"AC",ld:"A"}],["BSc (Hons) Psychology with Counselling with Integrated Foundation Year",{el:"BC",gr:"A",bh:"ACE",mc:"BCE",ld:"B"}],["MSc Global Business",{el:"A",gr:"A",bh:"B",mc:"A",ld:"B"}],["MSc Project Management",{el:"C",gr:"C",bh:"C",mc:"C",ld:"C"}]]],["Pearson",[["HND in Business",{el:"A",gr:"B",bh:"B",mc:"B",ld:"B"}],["HND in Digital Technologies for England (Cyber Security)",{el:"B",gr:"B",bh:"B",mc:"B",ld:"A"}],["BTEC HND in Health and Social Care Practice",{el:"AB",gr:"AB",bh:"AB",mc:"A",ld:"B"}],["HND in Construction Management for England (Construction Design and Build Technician)",{el:"G",gr:"G",bh:"G",mc:"G",ld:""}]]],["University of Suffolk",[["BA (Hons)/CertHE Global Business (Business Management) with Foundation Year",{el:"BCEK",gr:"ACEK",bh:"BECK",mc:"ACEK",ld:"ACE"}],["BA (Hons) Global Business (Business Management) (Level 4 Direct Entry)",{el:"BKN",gr:"BCN",bh:"AKN",mc:"ACN",ld:"AC"}]]]];
+var sel=document.getElementById("ttCourse"),camp=document.getElementById("ttCampus"),grid=document.getElementById("ttGrid");
+var flat=[];
+C.forEach(function(p){p[1].forEach(function(c){flat.push({prov:p[0],name:c[0],map:c[1]});});});
+flat.forEach(function(c,i){var o=document.createElement("option");o.value=i;o.textContent=c.name+" \u2014 "+c.prov;sel.appendChild(o);});
+var curC=0,curK="mc";
+function fmt(m){var h=Math.floor(m/60),mm=m%60;return h+":"+(mm<10?"0":"")+mm;}
+function buildChips(){camp.innerHTML="";Object.keys(CK).forEach(function(k){var b=document.createElement("button");b.type="button";b.className="cchip"+(k===curK?" on":"");var has=(flat[curC].map[k]||"").length>0;b.disabled=!has;b.textContent=CK[k];b.setAttribute("aria-pressed",k===curK?"true":"false");b.onclick=function(){if(b.disabled)return;curK=k;buildChips();draw();};camp.appendChild(b);});}
+function draw(){
+ grid.innerHTML="";
+ var hd=document.createElement("div");hd.className="tthd";grid.appendChild(hd);
+ DAYS.forEach(function(d){var h=document.createElement("div");h.className="tthd";h.textContent=d;grid.appendChild(h);});
+ var ax=document.createElement("div");ax.className="ttaxis";
+ for(var h=9;h<=21;h++){var t=document.createElement("div");t.className="tthour";t.style.top="calc("+h-9+" * var(--rowh))";t.textContent=h+":00";ax.appendChild(t);}
+ grid.appendChild(ax);
+ var letters=(flat[curC].map[curK]||"");
+ var uniq=letters.split("").filter(function(v,i2,a){return a.indexOf(v)===i2;});
+ var blocks=[];
+ uniq.forEach(function(lc){(L[lc]||[]).forEach(function(x){blocks.push({d:x[0],s:x[1],e:x[2],k:x[3],g:lc});});});
+ var byDay={};DAYS.forEach(function(d){byDay[d]=[];});
+ blocks.forEach(function(b){byDay[b.d].push(b);});
+ var i=0;
+ DAYS.forEach(function(d){
+  var col=document.createElement("div");col.className="ttday";
+  byDay[d].forEach(function(b){
+   var el=document.createElement("div");el.className="slot"+(b.k==="eve"?" eve":"");
+   el.style.top="calc("+((b.s-540)/60)+" * var(--rowh))";
+   el.style.height="calc("+((b.e-b.s)/60)+" * var(--rowh) - 4px)";
+   el.textContent=fmt(b.s)+" \u2013 "+fmt(b.e);
+   el.title="Group "+b.g+" \u00b7 "+fmt(b.s)+" \u2013 "+fmt(b.e);
+   el.style.animationDelay=(i*45)+"ms";i++;
+   col.appendChild(el);
+  });
+  grid.appendChild(col);
+ });
+ if(!blocks.length){grid.innerHTML='<p style="padding:18px;font-size:.9rem;color:#7a6a55">No published groups for this course at this campus yet. Apply and we will confirm your times.</p>';}
+}
+sel.onchange=function(){curC=+sel.value;var m=flat[curC].map;if(!(m[curK]||"").length){var ks=Object.keys(m).filter(function(k){return (m[k]||"").length;});curK=ks[0]||"el";}buildChips();draw();};
+buildChips();draw();
+})();
+</script></body>
 </html>
