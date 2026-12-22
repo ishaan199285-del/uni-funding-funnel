@@ -52,6 +52,16 @@ textarea{min-height:90px;resize:vertical;}
 .urgt{background:var(--maroon);color:#f3d979;text-align:center;padding:8px;font-size:.9rem;letter-spacing:.08em;}
 footer{text-align:center;padding:28px 0;color:#7a6a55;font-size:.8rem;}
 html{scroll-behavior:smooth;}
+
+/* hero video overrides */
+.hero{position:relative;overflow:hidden;background:#2a1014;padding:70px 0 46px;}
+.herovid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;}
+.herotint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,16,20,.50),rgba(42,16,20,.68));z-index:1;}
+.hero .wrap{position:relative;z-index:2;}
+.hero h1{color:#fff;}
+.hero h1 em{color:#f3d979;}
+.hero p{color:#f3e9da;text-shadow:0 1px 8px rgba(0,0,0,.45);}
+.hero .pill{background:rgba(255,255,255,.93);}
 </style>
 </head>
 <body>
@@ -59,6 +69,8 @@ html{scroll-behavior:smooth;}
 <header><span>Undergraduate Programmes</span></header>
 
 <div class="hero">
+  <video class="herovid" autoplay muted loop playsinline preload="auto" poster="assets/campus_poster.jpg"><source src="assets/campus.mp4" type="video/mp4"></video>
+  <div class="herotint"></div>
   <div class="wrap">
     <h1>Study a Degree<br><em>Fully or Partially Funded</em></h1>
     <p>BA &amp; BSc (Hons) &nbsp;|&nbsp; HND &nbsp;|&nbsp; HNC<br>A range of undergraduate programmes with flexible study options, designed to support your ambitions and career goals.</p>
