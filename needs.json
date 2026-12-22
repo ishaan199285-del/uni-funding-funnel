@@ -2,26 +2,26 @@
  {
   "id": "pitchname",
   "title": "Pick the name for provider pitch emails",
-  "detail": "The outreach to Bath Spa, Christ Church, Pearson and Suffolk needs a signature: a business name or your own. Approve to use Zillion, rethink to tell me otherwise, or say it by voice.",
+  "detail": "Pitch identity locked: Student Hub, signed by Shaheen Ali.",
   "owner": "Fo",
   "role": "chief of staff",
-  "status": "waiting on you"
+  "status": "resolved — Student Hub"
  },
  {
   "id": "sitev2",
   "title": "Build site v2: eligibility checker + Bangla/Urdu pages + SEO pages",
-  "detail": "Three upgrades: funding eligibility quiz on the homepage, Bengali and Urdu versions of the key sections, and SEO content pages for Google traffic.",
+  "detail": "Funding eligibility checker, Bangla/Urdu community section and 3 SEO content pages are live on the site.",
   "owner": "Builder",
   "role": "builds the sites",
-  "status": "queued — approve to start"
+  "status": "shipped — live now"
  },
  {
   "id": "pitches",
   "title": "Provider pitch batch (~£2,000/student target)",
-  "detail": "Pitch the funnel to Bath Spa, Canterbury Christ Church, Pearson and Suffolk/GBS partnership teams, seeking direct contact and higher per-student commission.",
+  "detail": "Pitches to Bath Spa, Christ Church, Suffolk and GBS are drafted with verified contact emails, waiting on how you want them sent.",
   "owner": "Scout",
   "role": "hunts partnerships",
-  "status": "waiting on the pitch name"
+  "status": "written — one send-mode choice needed"
  },
  {
   "id": "postengine",
