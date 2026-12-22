@@ -161,7 +161,7 @@ html{scroll-behavior:smooth;}
 <section>
   <div class="wrap">
     <h2>Flexible Study Options</h2>
-    <p class="sub">1 day a week / 4 hours &nbsp;or&nbsp; 2 days a week / 2 hours each — classes run Monday to Saturday, so study fits around work and family.</p>
+    <p class="sub">1 day a week / 4 hours — classes run Monday to Saturday, so study fits around work and family.</p>
     <img class="flyer" src="assets/flyer.jpg" alt="Funded undergraduate degree programmes flyer: BA and BSc Hons 4-year courses, GBS HND 2-year courses, funding up to £11,000 single or £15,000 with children or as a couple, flexible study, January intake">
   </div>
 </section>
@@ -307,5 +307,82 @@ if("IntersectionObserver" in window){
   vs.forEach(function(v){io.observe(v);});
 }else{vs.forEach(play);}
 })();
-</script></body>
+</script><style>
+#fobtn{position:fixed;bottom:22px;right:22px;width:62px;height:62px;border-radius:50%;background:linear-gradient(145deg,#8a1c2d,#6b1220);border:2.5px solid #c9a227;box-shadow:0 8px 24px rgba(107,18,32,.45);cursor:pointer;z-index:9999;display:flex;align-items:center;justify-content:center;font-size:30px;line-height:1;padding:0;animation:fobob 3s ease-in-out infinite;}
+#fobtn:active{transform:scale(.94);}
+#foface{display:inline-block;transform-origin:72% 78%;}
+#foface.fowave{animation:fowave .48s ease-in-out infinite alternate;}
+#fobubble{position:fixed;right:96px;bottom:30px;background:#fff;color:#231a14;border:2px solid #c9a227;border-radius:16px 16px 16px 4px;padding:12px 15px;max-width:250px;font-size:14px;line-height:1.35;font-weight:600;box-shadow:0 8px 24px rgba(35,26,20,.22);z-index:9998;opacity:0;transform:scale(.6);pointer-events:none;animation:fopop .5s cubic-bezier(.34,1.56,.64,1) forwards,fobob2 2.4s ease-in-out 1s infinite alternate;}
+#fobubble::after{content:"";position:absolute;right:-9px;bottom:14px;border:6px solid transparent;border-left-color:#c9a227;}
+#fopanel{position:fixed;right:16px;bottom:96px;width:min(360px,calc(100vw - 24px));height:min(520px,calc(100vh - 130px));background:#fff;border-radius:18px;box-shadow:0 20px 60px rgba(35,26,20,.35);z-index:10000;display:flex;flex-direction:column;overflow:hidden;transform:scale(.7);opacity:0;pointer-events:none;transition:transform .22s cubic-bezier(.34,1.4,.64,1),opacity .2s;}
+#fopanel.open{transform:scale(1);opacity:1;pointer-events:auto;}
+.fohead{background:linear-gradient(145deg,#8a1c2d,#6b1220);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;flex:none;}
+.fohead .foh-face{font-size:26px;}
+.fohead b{font-size:15.5px;display:block;}
+.fohead small{opacity:.85;font-size:12px;}
+.fohead .fox{margin-left:auto;background:none;border:none;color:#fff;font-size:22px;cursor:pointer;opacity:.8;line-height:1;}
+.fomsgs{flex:1;overflow-y:auto;padding:14px 12px 8px;background:#f7f1e6;display:flex;flex-direction:column;gap:8px;}
+.fom{max-width:82%;padding:9px 13px;border-radius:14px;font-size:13.8px;line-height:1.45;animation:fomup .25s ease;}
+.fom.user{align-self:flex-end;background:#6b1220;color:#fff;border-bottom-right-radius:4px;}
+.fom.bot{align-self:flex-start;background:#fff;border:1.5px solid #e8d9a0;color:#231a14;border-bottom-left-radius:4px;}
+.fom.bot button.fo-apply{display:inline-block;margin-top:8px;background:#6b1220;color:#fff;border:2px solid #c9a227;border-radius:20px;padding:7px 18px;font-size:13px;font-weight:700;cursor:pointer;}
+.fochips{display:flex;gap:6px;flex-wrap:wrap;padding:4px 12px 8px;flex:none;}
+.fochip{background:#fff;border:1.5px solid #c9a227;color:#6b1220;border-radius:16px;padding:5px 11px;font-size:12px;font-weight:600;cursor:pointer;}
+.fochip:hover{background:#c9a227;color:#fff;}
+.foinput{display:flex;gap:8px;padding:10px;border-top:1px solid #e8d9a0;flex:none;background:#fff;}
+.foinput input{flex:1;border:1.5px solid #d8c9ab;border-radius:22px;padding:10px 14px;font-size:13.5px;outline:none;font-family:inherit;}
+.foinput input:focus{border-color:#c9a227;}
+.foinput button{background:#6b1220;border:2px solid #c9a227;color:#fff;border-radius:22px;padding:8px 16px;font-size:13.5px;font-weight:700;cursor:pointer;}
+@media(max-width:600px){#fopanel{right:8px;bottom:92px;width:calc(100vw - 16px);height:min(480px,72vh);}#fobubble{max-width:200px;font-size:13px;right:88px;}}
+@keyframes fowave{from{transform:rotate(-16deg);}to{transform:rotate(14deg);}}
+@keyframes fobob{0%,100%{transform:translateY(0);}6%{transform:translateY(-7px) rotate(-3deg);}12%{transform:translateY(0);}18%{transform:translateY(-4px) rotate(2deg);}24%{transform:translateY(0);}40%,96%{transform:translateY(0);}}
+@keyframes fobob2{from{transform:translateY(0);}to{transform:translateY(-5px);}}
+@keyframes fopop{to{opacity:1;transform:scale(1);}}
+@keyframes fomup{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+</style>
+<div id="fobubble">Hey there ask me anything you want il get you answers!</div>
+<button id="fobtn" aria-label="Ask us anything"><span id="foface">👋</span></button>
+<div id="fopanel" role="dialog" aria-label="Chat with us">
+  <div class="fohead"><span class="foh-face" id="fohface">🙂</span><span><b>Ask us anything</b><small>We reply instantly, anytime</small></span><button class="fox" id="fox" aria-label="Close chat">×</button></div>
+  <div class="fomsgs" id="fomsgs"></div>
+  <div class="fochips" id="fochips"></div>
+  <form class="foinput" id="foform"><input id="foq" type="text" placeholder="Type your question…" autocomplete="off"><button type="submit">Send</button></form>
+</div>
+<script>
+(function(){
+var btn=document.getElementById('fobtn'),face=document.getElementById('foface'),bub=document.getElementById('fobubble'),panel=document.getElementById('fopanel'),msgs=document.getElementById('fomsgs'),chips=document.getElementById('fochips'),form=document.getElementById('foform'),inp=document.getElementById('foq'),hface=document.getElementById('fohface');
+setTimeout(function(){face.classList.add('fowave');},1200);
+setTimeout(function(){face.classList.remove('fowave');face.textContent='🙂';hface.textContent='🙂';},4000);
+setTimeout(function(){if(!panel.classList.contains('open')){bub.style.transition='opacity .4s';bub.style.opacity='0';}},14000);
+function add(t,who,html){var d=document.createElement('div');d.className='fom '+who;if(html){d.innerHTML=t;}else{d.textContent=t;}msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;}
+function applyBtn(){return '<button class="fo-apply">Apply now — it takes 2 minutes</button>';}
+function bot(html){var t=add('•••','bot');setTimeout(function(){t.innerHTML=html;msgs.scrollTop=msgs.scrollHeight;},550);}
+var APPLY='#apply';
+document.addEventListener('click',function(e){if(e.target.classList&&e.target.classList.contains('fo-apply')){panel.classList.remove('open');bub.style.display='none';var el=document.querySelector(APPLY);if(el){el.scrollIntoView({behavior:'smooth'});}}});
+var CHIPS=['What funding can I get?','Do I need qualifications?','When are classes?','How do I apply?'];
+CHIPS.forEach(function(c){var b=document.createElement('button');b.type='button';b.className='fochip';b.textContent=c;b.onclick=function(){ask(c);};chips.appendChild(b);});
+var KB=[
+{k:['hi','hello','hey','good morning','good afternoon','good evening'],a:'Hey! Ask me anything about our courses, funding, class times or how to apply.'},
+{k:['apply','application','sign up','enrol','enroll','join','apply now','get started','start'],a:'Tap the button below and fill in the short form, it takes 2 minutes. Once you send it, the team will call you back to talk through everything.'+applyBtn()},
+{k:['fund','£','money','grant','loan','11,000','15,000','bursary','how much can i get'],a:'Funding covers up to <b>£11,000</b> for a single applicant, or up to <b>£15,000</b> if you\'re applying with children or as a couple. Tap Apply and the team will check exactly what you qualify for and call you back.'+applyBtn()},
+{k:['fee','cost','price','expensive','free','pay','tuition'],a:'Your course can be funded, so you don\'t pay upfront: funding covers up to £11,000 for a single applicant or up to £15,000 with children or as a couple. Send an application and the team will confirm your funding.'+applyBtn()},
+{k:['qualif','gcse','a level','no degree','experience','without qualification'],a:'Good news: for our HND routes you don\'t need formal qualifications if you have qualifying work experience. Send an application and the team will confirm what you\'re eligible for.'+applyBtn()},
+{k:['course','degree','hnd','hnc','study','business','psychology','computing','tourism','accounting','construction','project management','what can i do'],a:'We run 4-year BA &amp; BSc (Hons) degrees like Accounting &amp; Financial Management, Construction Management, AI in Business, Business and Tourism, Global Business, Computing, Project Management, Applied Business Psychology and Psychology with Counselling — plus 2-year GBS HND/HNC courses in Business, Healthcare Practice, Digital Technologies and Construction.'},
+{k:['class time','timetable','when are class','what time','schedule','which day','monday','saturday','hours a week','how many days'],a:'Classes run Monday to Saturday and you only study <b>1 day a week for 4 hours</b>, so it fits around work and family. Scroll up to Class Times at a Glance to see the full timetable, or apply and we\'ll match you to the best group.'+applyBtn()},
+{k:['campus','where','location','london','birmingham','manchester','leeds','greenford','address'],a:'We run classes at East London, Greenford, Birmingham, Manchester and Leeds. Apply with your details and we\'ll match you to the nearest campus.'+applyBtn()},
+{k:['intake','february','summer','january','when does it start','start date','when can i start','closing'],a:'The <b>February intake is closing soon</b>, and Summer 2027 applications are already open. Get your application in now to secure your place.'+applyBtn()},
+{k:['age','how old','international','visa','eligib','can i do it','am i eligible'],a:'Eligibility depends on your circumstances, so the quickest way to know for sure is to send an application. It\'s free, takes 2 minutes, and the team will call you back with an answer.'+applyBtn()},
+{k:['call','phone','contact','speak','talk to someone','email'],a:'Once you send the Apply form with your number, the team will call you back to walk through your options. That\'s the fastest way to speak to someone.'+applyBtn()},
+{k:['thank','cheers','great','perfect','nice one'],a:'Anytime! When you\'re ready, tap Apply and the team will call you back.'+applyBtn()}
+];
+function reply(q){var s=q.toLowerCase();for(var i=0;i<KB.length;i++){var ks=KB[i].k;for(var j=0;j<ks.length;j++){if(s.indexOf(ks[j])!==-1){return KB[i].a;}}}return 'Great question! I can help with anything about our <b>courses</b>, <b>funding</b>, <b>class times</b>, <b>campuses</b> or <b>how to apply</b> — which one shall we start with? Or tap below and the team will call you back with the full picture.'+applyBtn();}
+function ask(q){if(!q.trim()){return;}add(q,'user');inp.value='';bot(reply(q));}
+form.addEventListener('submit',function(e){e.preventDefault();ask(inp.value);});
+function openChat(){panel.classList.add('open');bub.style.display='none';if(!msgs.children.length){bot('Hey there ask me anything you want il get you answers!');}}
+btn.addEventListener('click',function(){if(panel.classList.contains('open')){panel.classList.remove('open');}else{openChat();}});
+document.getElementById('fox').addEventListener('click',function(){panel.classList.remove('open');});
+})();
+</script>
+
+</body>
 </html>
