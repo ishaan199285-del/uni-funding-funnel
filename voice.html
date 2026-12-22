@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Voice Enquiry Tracker — Uni Funding Funnel</title>
+<style>
+:root{--maroon:#6b1220;--maroon2:#8a1c2d;--cream:#f7f1e6;--gold:#c9a227;--ink:#231a14;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:linear-gradient(160deg,var(--maroon) 0%,var(--maroon2) 55%,#4d0e18 100%);min-height:100vh;color:var(--cream);padding:18px 14px 40px;}
+.wrap{max-width:640px;margin:0 auto;}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+.top a{color:var(--gold);text-decoration:none;font-size:14px;}
+h1{font-family:Georgia,'Times New Roman',serif;font-size:24px;letter-spacing:.5px;}
+.sub{font-size:13px;opacity:.8;margin-top:4px;}
+.card{background:rgba(255,255,255,.08);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:18px;margin-top:14px;}
+.microw{display:flex;flex-direction:column;align-items:center;gap:10px;}
+#micbtn{width:92px;height:92px;border-radius:50%;border:none;background:radial-gradient(circle at 30% 30%,#fff,var(--cream));color:var(--maroon);font-size:38px;cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.35);}
+#micbtn.on{background:radial-gradient(circle at 30% 30%,#ffd9d9,#e53935);color:#fff;animation:pulse 1.2s infinite;}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(229,57,53,.5);}70%{box-shadow:0 0 0 22px rgba(229,57,53,0);}100%{box-shadow:0 0 0 0 rgba(229,57,53,0);}}
+#micstat{font-size:13px;opacity:.85;text-align:center;min-height:18px;}
+#interim{font-size:13px;color:var(--gold);text-align:center;min-height:16px;font-style:italic;}
+label{font-size:12px;text-transform:uppercase;letter-spacing:1px;opacity:.75;display:block;margin:12px 0 6px;}
+textarea,input[type=text]{width:100%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:10px;color:var(--cream);padding:12px;font-size:15px;font-family:inherit;}
+textarea{min-height:110px;resize:vertical;}
+input::placeholder,textarea::placeholder{color:rgba(247,241,230,.5);}
+.chips{display:flex;flex-wrap:wrap;gap:8px;}
+.chip{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:var(--cream);border-radius:999px;padding:8px 14px;font-size:13px;cursor:pointer;}
+.chip.on{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:600;}
+.two{display:flex;gap:10px;}
+.two>div{flex:1;}
+#savebtn{width:100%;margin-top:16px;background:var(--gold);color:var(--ink);border:none;border-radius:12px;padding:14px;font-size:16px;font-weight:700;cursor:pointer;}
+#savebtn:active{transform:scale(.98);}
+#toast{font-size:13px;text-align:center;margin-top:10px;min-height:16px;color:#b9f6ca;}
+h2{font-family:Georgia,serif;font-size:18px;margin-bottom:8px;}
+.counts{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;}
+.counts span{background:rgba(255,255,255,.1);border-radius:8px;padding:4px 9px;font-size:12px;}
+.entry{background:rgba(255,255,255,.08);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:14px;}
+.entry .meta{font-size:12px;color:var(--gold);margin-bottom:3px;}
+.entry .txt{opacity:.9;}
+.entry .del{float:right;cursor:pointer;opacity:.6;font-size:15px;}
+.empty{font-size:13px;opacity:.65;margin-top:8px;}
+.actions{display:flex;gap:10px;margin-top:14px;}
+.actions a,.actions button{flex:1;text-align:center;text-decoration:none;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:var(--cream);border-radius:10px;padding:10px;font-size:13px;}
+.footnote{font-size:11px;opacity:.6;margin-top:14px;text-align:center;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><span style="font-size:13px;opacity:.7">Zillion · Uni funnel</span><a href="dashboard.html">← Command dashboard</a></div>
+  <h1>Voice Enquiry Tracker</h1>
+  <div class="sub">Speak the enquiry, fix any word, tap the source, save. It emails you a copy and lands in the tracker.</div>
+
+  <div class="card">
+    <div class="microw">
+      <button id="micbtn" aria-label="Start voice capture">🎤</button>
+      <div id="micstat">Tap the mic and speak</div>
+      <div id="interim"></div>
+    </div>
+    <label for="transcript">Enquiry (edit any word)</label>
+    <textarea id="transcript" placeholder="e.g. Just spoken to Ayesha, 07xxx, asking about HND business, February intake"></textarea>
+    <label>Source</label>
+    <div class="chips" id="chips"></div>
+    <div class="two">
+      <div><label for="name">Name</label><input type="text" id="name" placeholder="optional"></div>
+      <div><label for="phone">Phone</label><input type="text" id="phone" placeholder="auto-detected"></div>
+    </div>
+    <button id="savebtn">Save entry</button>
+    <div id="toast"></div>
+  </div>
+
+  <div class="card">
+    <h2>Enquiries logged</h2>
+    <div class="counts" id="counts"></div>
+    <div id="list"></div>
+    <div class="empty" id="empty">No entries yet — your first voice note goes right here.</div>
+    <div class="actions">
+      <button id="csvbtn">Export CSV</button>
+      <a href="https://docs.google.com/spreadsheets/d/1ypWhuch7O_ORt7qOqT7HVBvOTY11z4N6xvA7p_Wh45s/edit" target="_blank">Backup sheet</a>
+    </div>
+  </div>
+  <div class="footnote">Voice uses your browser's speech engine. Entries also email you automatically so nothing is lost if you switch phones.</div>
+</div>
+<script>
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+var listening=false,rec=null;
+var micbtn=document.getElementById('micbtn'),stat=document.getElementById('micstat'),interim=document.getElementById('interim');
+function setStat(s){stat.textContent=s;}
+micbtn.addEventListener('click',function(){
+  if(!SR){setStat('Speech not supported in this browser — type below instead.');return;}
+  if(listening){listening=false;try{rec.stop();}catch(e){}micbtn.classList.remove('on');setStat('Stopped. Edit the text, then save.');return;}
+  rec=new SR();rec.lang='en-GB';rec.continuous=true;rec.interimResults=true;
+  rec.onresult=function(e){var fin='',intm='';for(var i=e.resultIndex;i<e.results.length;i++){var r=e.results[i];if(r.isFinal){fin+=r[0].transcript;}else{intm+=r[0].transcript;}}
+    if(fin){var t=document.getElementById('transcript');t.value=(t.value?t.value.trim()+' ':'')+fin.trim();detectPhone(t.value);}
+    interim.textContent=intm;};
+  rec.onerror=function(e){if(e.error==='not-allowed'||e.error==='service-not-allowed'){listening=false;micbtn.classList.remove('on');setStat('Mic permission blocked — allow microphone access, or type below.');}else if(e.error==='no-speech'){setStat('Heard nothing yet — speak a little louder.');}};
+  rec.onend=function(){if(listening){try{rec.start();}catch(e){}}else{micbtn.classList.remove('on');}};
+  try{rec.start();listening=true;micbtn.classList.add('on');setStat('Listening… tap again to stop');}catch(e){setStat('Could not start the mic.');}
+});
+function detectPhone(v){var t=v.replace(/[\s\-().]/g,'');var m=t.match(/(?:\+44\d{10}|0\d{10,11})/);if(m&&!document.getElementById('phone').value){document.getElementById('phone').value=m[0];}}
+var SOURCES=[['tiktok','TikTok'],['ig','Instagram'],['fbgroups','FB groups'],['fbpage','FB page'],['yt','YouTube Shorts'],['x','X / Twitter'],['li','LinkedIn'],['whatsapp','WhatsApp'],['direct','Direct / other']];
+var chosen='direct';
+var chipsEl=document.getElementById('chips');
+SOURCES.forEach(function(s){var b=document.createElement('button');b.className='chip'+(s[0]===chosen?' on':'');b.textContent=s[1];b.dataset.src=s[0];b.addEventListener('click',function(){chosen=s[0];chipsEl.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on');});b.classList.add('on');});chipsEl.appendChild(b);});
+function localEntries(){try{return JSON.parse(localStorage.getItem('fo_voice_entries')||'[]');}catch(e){return[];}}
+var shared=[];
+try{fetch('entries.json?v='+Date.now()).then(function(r){return r.ok?r.json():[];}).then(function(j){shared=j||[];render();}).catch(function(){render();});}catch(e){render();}
+function allEntries(){return localEntries().concat(shared).sort(function(a,b){return b.t-a.t;});}
+function render(){
+  var list=document.getElementById('list'),counts=document.getElementById('counts');
+  var es=allEntries();
+  document.getElementById('empty').style.display=es.length?'none':'block';
+  counts.innerHTML='';
+  var agg={};es.forEach(function(e){agg[e.src]=(agg[e.src]||0)+1;});
+  SOURCES.forEach(function(s){if(agg[s[0]]){var sp=document.createElement('span');sp.textContent=s[1]+' · '+agg[s[0]];counts.appendChild(sp);}});
+  list.innerHTML='';
+  es.forEach(function(e,ix){
+    var d=document.createElement('div');d.className='entry';
+    var label='';SOURCES.forEach(function(s){if(s[0]===e.src)label=s[1];});
+    d.innerHTML='<span class="del" data-ix="'+ix+'">✕</span><div class="meta">'+new Date(e.t).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' · '+label+(e.device?' · this device':'')+'</div><div class="txt">'+(e.name?'<b>'+e.name+'</b> · ':'')+(e.phone||'')+'<br>'+e.text+'</div>';
+    list.appendChild(d);
+  });
+  list.querySelectorAll('.del').forEach(function(x){x.addEventListener('click',function(){var arr=localEntries();arr.splice(parseInt(x.dataset.ix),1);localStorage.setItem('fo_voice_entries',JSON.stringify(arr));render();});});
+}
+document.getElementById('savebtn').addEventListener('click',function(){
+  var text=document.getElementById('transcript').value.trim();
+  if(!text){document.getElementById('toast').textContent='Say or type the enquiry first.';return;}
+  var label='';SOURCES.forEach(function(s){if(s[0]===chosen)label=s[1];});
+  var e={t:Date.now(),src:chosen,name:document.getElementById('name').value.trim(),phone:document.getElementById('phone').value.trim(),text:text,device:true};
+  var arr=localEntries();arr.unshift(e);localStorage.setItem('fo_voice_entries',JSON.stringify(arr));render();
+  document.getElementById('toast').textContent='Saving…';
+  fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:'75bbe911-c069-4055-869a-28157db90eff',subject:'Voice tracker entry — '+label+(e.name?' — '+e.name:''),from_name:'Voice Enquiry Tracker',message:e.text+'\n\nSource: '+label+'\nPhone: '+(e.phone||'not given')+'\nName: '+(e.name||'not given')+'\nLogged: '+new Date(e.t).toLocaleString('en-GB')})}).then(function(r){return r.json();}).then(function(j){document.getElementById('toast').textContent=j.success?'Saved ✓ and emailed to you':'Saved on this phone (email copy failed)';}).catch(function(){document.getElementById('toast').textContent='Saved on this phone (email copy failed)';});
+  document.getElementById('transcript').value='';document.getElementById('phone').value='';document.getElementById('name').value='';
+});
+document.getElementById('csvbtn').addEventListener('click',function(){
+  var rows=[['Date','Time','Name','Phone','Source','Message']].concat(allEntries().map(function(e){var d=new Date(e.t);return[d.toLocaleDateString('en-GB'),d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),e.name||'',e.phone||'',e.src,e.text.replace(/"/g,"'")];}));
+  var csv=rows.map(function(r){return r.map(function(c){return '"'+c+'"';}).join(',');}).join('\n');
+  var a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);a.download='enquiries.csv';a.click();
+});
+</script>
+</body>
+</html>
