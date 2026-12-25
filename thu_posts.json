@@ -1,0 +1,88 @@
+[
+ {
+  "id": "thu-tiktok",
+  "date": "2026-12-24",
+  "platform": "TikTok",
+  "hook": "18 or 40: the funded route does not ask your age. It asks your goal.",
+  "body": "Whether you are 18 and planning ahead or 40 and resetting, funded degree and HND routes exist for exactly this. Classes two days a week, tuition funding up to £11,000, February intake closing soon. Message us your goal and we will map the route to it.",
+  "tags": [
+   "#Manchester",
+   "#CareerChange",
+   "#FundedCourses"
+  ],
+  "img": "assets/tik3.jpg"
+ },
+ {
+  "id": "thu-instagram",
+  "date": "2026-12-24",
+  "platform": "Instagram",
+  "hook": "It is not too late. It is February.",
+  "body": "Aged 18 to 40 and ready for something different? Funded degrees and HNDs, tuition funding up to £11,000, classes two days a week. February intake closing soon; Summer 2027 open. Link in bio.",
+  "tags": [
+   "#Manchester",
+   "#CareerChange",
+   "#AdultEducation",
+   "#FundedDegrees"
+  ],
+  "img": "assets/day3.jpg"
+ },
+ {
+  "id": "thu-youtube",
+  "date": "2026-12-24",
+  "platform": "YouTube",
+  "hook": "Changing career with a funded degree: what it actually takes.",
+  "body": "For 18 to 40 year olds across Greater Manchester: funded degrees and HNDs, classes two days a week, tuition funding up to £11,000. February intake closing soon. Apply at funded-degrees-manchester.vercel.app",
+  "tags": [
+   "#Manchester",
+   "#CareerChange"
+  ],
+  "img": "assets/yt3.jpg"
+ },
+ {
+  "id": "thu-facebook",
+  "date": "2026-12-24",
+  "platform": "Facebook",
+  "hook": "The career you want is not behind you. It is two days a week away.",
+  "body": "Whether you are starting out at 18 or changing direction at 40, our funded degree and HND routes are built for adults across Greater Manchester. Tuition funding of up to £11,000 (up to £15,000 for couples or parents), classes two days a week, Monday to Saturday. February intake closing soon; Summer 2027 also open. Apply at https://funded-degrees-manchester.vercel.app",
+  "tags": [
+   "#Manchester",
+   "#CareerChange",
+   "#FundedDegrees"
+  ],
+  "img": "assets/day3.jpg"
+ },
+ {
+  "id": "thu-x",
+  "date": "2026-12-24",
+  "platform": "X",
+  "hook": "Career change, funded. Degrees and HNDs for ages 18 to 40.",
+  "body": "Tuition funding up to £11,000. February intake closes soon. Apply: funded-degrees-manchester.vercel.app",
+  "tags": [
+   "#Manchester",
+   "#CareerChange"
+  ],
+  "img": "assets/yt3.jpg"
+ },
+ {
+  "id": "thu-linkedin",
+  "date": "2026-12-24",
+  "platform": "LinkedIn",
+  "hook": "Career change has a wider age window than most people believe.",
+  "body": "Our funded degree and HND routes serve 18 to 40 year olds across Greater Manchester, with tuition funding of up to £11,000 and classes two days a week to fit around existing employment. A planned change of direction at 40 is not a risk; drifting without a plan is. February intake closing soon; Summer 2027 open. Apply: https://funded-degrees-manchester.vercel.app",
+  "tags": [
+   "#Manchester",
+   "#CareerDevelopment",
+   "#AdultEducation"
+  ],
+  "img": "assets/day3.jpg"
+ },
+ {
+  "id": "thu-whatsapp",
+  "date": "2026-12-24",
+  "platform": "WhatsApp",
+  "hook": "Career change? Ages 18-40, funded, 2 days a week.",
+  "body": "Tuition funding up to £11,000. February intake closing soon. Apply: funded-degrees-manchester.vercel.app",
+  "tags": [],
+  "img": "assets/day3.jpg"
+ }
+]

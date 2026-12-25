@@ -1,0 +1,90 @@
+[
+ {
+  "id": "wed-tiktok",
+  "date": "2026-12-23",
+  "platform": "TikTok",
+  "hook": "A degree you can hold down a job at the same time.",
+  "body": "Classes run just two days a week, Monday to Saturday, on every funded degree and HND route we offer, with tuition funding of up to £11,000. February intake closing soon. If you have been putting study off because of work, this timetable was designed for exactly that problem.",
+  "tags": [
+   "#Manchester",
+   "#StudyWhileWorking",
+   "#FundedCourses",
+   "#HND"
+  ],
+  "img": "assets/tik2.jpg"
+ },
+ {
+  "id": "wed-instagram",
+  "date": "2026-12-23",
+  "platform": "Instagram",
+  "hook": "Two days a week. That is the whole commitment.",
+  "body": "Funded degrees and HNDs with classes two days a week, Monday to Saturday, and up to £11,000 towards tuition. Keep the job, keep the income, add the qualification. February intake closing soon; apply via the link in bio.",
+  "tags": [
+   "#Manchester",
+   "#FundedDegrees",
+   "#StudyAndWork",
+   "#AdultEducation"
+  ],
+  "img": "assets/day2.jpg"
+ },
+ {
+  "id": "wed-youtube",
+  "date": "2026-12-23",
+  "platform": "YouTube",
+  "hook": "How people with full-time jobs study for a degree in 2 days a week.",
+  "body": "Every funded degree and HND route runs classes just two days a week, Monday to Saturday, so study fits around employment and family. Tuition funding up to £11,000. February intake closing soon. Full course list and application at funded-degrees-manchester.vercel.app",
+  "tags": [
+   "#Manchester",
+   "#FundedCourses",
+   "#StudyWhileWorking"
+  ],
+  "img": "assets/yt2.jpg"
+ },
+ {
+  "id": "wed-facebook",
+  "date": "2026-12-23",
+  "platform": "Facebook",
+  "hook": "Working full time is not a reason to delay a degree. It is the reason this timetable exists.",
+  "body": "Our funded degree and HND courses run two days a week, Monday to Saturday, so your job, your income and your family keep their space. Tuition funding of up to £11,000, and up to £15,000 for couples or parents. February intake closing soon; Summer 2027 open. Apply at https://funded-degrees-manchester.vercel.app",
+  "tags": [
+   "#Manchester",
+   "#FundedDegrees",
+   "#StudyWhileWorking"
+  ],
+  "img": "assets/day2.jpg"
+ },
+ {
+  "id": "wed-x",
+  "date": "2026-12-23",
+  "platform": "X",
+  "hook": "A funded degree in two days a week. February intake closes soon.",
+  "body": "Funded degrees and HNDs, tuition funding up to £11,000. Apply: funded-degrees-manchester.vercel.app",
+  "tags": [
+   "#Manchester",
+   "#FundedCourses"
+  ],
+  "img": "assets/yt2.jpg"
+ },
+ {
+  "id": "wed-linkedin",
+  "date": "2026-12-23",
+  "platform": "LinkedIn",
+  "hook": "Flexibility in higher education is a design decision. Here is what it looks like.",
+  "body": "Our funded degree and HND programmes run two days a week, Monday to Saturday, deliberately built around full-time employment and family commitments, with tuition funding of up to £11,000. Adult learners should not have to choose between income and qualification; this timetable exists so they do not have to. February intake closing soon; Summer 2027 open. Apply: https://funded-degrees-manchester.vercel.app",
+  "tags": [
+   "#Manchester",
+   "#LifelongLearning",
+   "#HigherEducation"
+  ],
+  "img": "assets/day2.jpg"
+ },
+ {
+  "id": "wed-whatsapp",
+  "date": "2026-12-23",
+  "platform": "WhatsApp",
+  "hook": "Degree in 2 days a week. Your job stays on.",
+  "body": "Funded degrees and HNDs, tuition funding up to £11,000. February intake closing soon. Apply: funded-degrees-manchester.vercel.app",
+  "tags": [],
+  "img": "assets/day2.jpg"
+ }
+]

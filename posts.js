@@ -1,627 +1,654 @@
 const PLATFORMS = ["TikTok", "Instagram", "YouTube", "Facebook", "X", "LinkedIn", "WhatsApp"];
-const WEEK = [{"date": "2026-12-22", "dow": "Tue 22 Dec", "angle": "No qualifications needed"}, {"date": "2026-12-23", "dow": "Wed 23 Dec", "angle": "2 days a week / 4 hours"}, {"date": "2026-12-24", "dow": "Thu 24 Dec", "angle": "Career change at 18-40"}, {"date": "2026-12-25", "dow": "Fri 25 Dec", "angle": "Parents & couples funding"}, {"date": "2026-12-26", "dow": "Sat 26 Dec", "angle": "Deadline urgency"}, {"date": "2026-12-27", "dow": "Sun 27 Dec", "angle": "Course showcase"}, {"date": "2026-12-28", "dow": "Mon 28 Dec", "angle": "Funding up to £11,000"}];
+const WEEK = [{"date": "2026-12-22", "dow": "Tue 22 Dec", "angle": "No qualifications needed"}, {"date": "2026-12-23", "dow": "Wed 23 Dec", "angle": "2 days a week"}, {"date": "2026-12-24", "dow": "Thu 24 Dec", "angle": "Career change at 18-40"}, {"date": "2026-12-25", "dow": "Fri 25 Dec", "angle": "Parents & couples funding"}, {"date": "2026-12-26", "dow": "Sat 26 Dec", "angle": "Deadline urgency"}, {"date": "2026-12-27", "dow": "Sun 27 Dec", "angle": "Course showcase"}, {"date": "2026-12-28", "dow": "Mon 28 Dec", "angle": "Funding up to \u00a311,000"}];
 const POSTS = [
  {
   "id": "tue-tiktok",
   "date": "2026-12-22",
   "platform": "TikTok",
-  "hook": "Two years of work beats three A-Levels. Here.",
-  "body": "We take adults whose school years didn't go to plan. Two years of relevant work experience stands in for GCSEs and A-Levels on our funded two-year HND routes. Up to £11,000 towards tuition.\n\nTell us your job title in the comments and we'll tell you if it counts.",
+  "hook": "No A-Levels? Good. You're exactly who this route was built for.",
+  "body": "Two years in any real job can stand in for GCSEs and A-Levels on the adult entry route to a funded degree. It isn't a loophole, it's the official pathway universities built for experienced adults, and it comes with up to £11,000 towards tuition.\n\nYour job title might already qualify you. Drop it in the comments and we'll tell you straight.",
   "tags": [
-   "#Manchester",
-   "#HND",
-   "#NoGCSEsNeeded",
-   "#AdultEducation"
+   "#NoALevelsNeeded",
+   "#AdultEntry",
+   "#ManchesterDegrees",
+   "#FundedDegrees",
+   "#WorkExperience"
   ],
-  "img": "assets/tik1.jpg"
+  "img": "assets/tue-tiktok.jpg"
  },
  {
   "id": "tue-instagram",
   "date": "2026-12-22",
   "platform": "Instagram",
-  "hook": "The route your school never mentioned.",
-  "body": "If you left school without the paperwork, you were taught to believe the door was closed.\n\nIt isn't. On our funded two-year HND routes, two years of work experience carries the same weight as formal qualifications. £11,000 towards tuition, classes two days a week, February intake enrolling now.\n\nTell us your job title in the comments and we'll tell you whether it counts.",
+  "hook": "You didn't fail school. School just measured the wrong thing.",
+  "body": "Two years of real work experience replaces GCSEs and A-Levels on the adult entry route. Degrees and HNDs in Manchester, with up to £11,000 towards tuition and classes just two days a week.\n\nThe door you thought was closed was never locked.",
   "tags": [
    "#Manchester",
-   "#FundedDegrees",
    "#AdultEducation",
-   "#HND"
+   "#DegreeRoute",
+   "#FundedDegrees",
+   "#CareerGrowth"
   ],
-  "img": "assets/day1.jpg"
+  "img": "assets/tue-instagram.jpg"
  },
  {
   "id": "tue-youtube",
   "date": "2026-12-22",
   "platform": "YouTube",
-  "hook": "No GCSEs? The funded degree route explained (2027 entry)",
-  "body": "A clear walkthrough of how adults enter a funded degree without GCSEs or A-Levels. We cover: how two years of relevant work experience replaces Level 3 qualifications on our two-year HND routes, what the £11,000 tuition funding covers, and the weekly time commitment.\n\nApplications for February 2027 are open now; apply in two minutes at funded-degrees-manchester.vercel.app. Summer 2027 entry is also open.",
+  "hook": "The degree route schools never mentioned (and why that matters at 25, 32 or 40)",
+  "body": "Most people believe the only road to a degree runs through A-Levels. For adults there is a second road: two years of work experience counts as your entry qualification on funded HND and degree routes in Manchester.\n\nUp to £11,000 towards tuition. Classes two days a week so the job stays. February intake closing soon; Summer 2027 still open.\n\nCheck if your work history qualifies in two minutes: funded-degrees-manchester.vercel.app",
   "tags": [
-   "#AdultEducation",
+   "#AdultLearner",
+   "#DegreeWithoutALevels",
    "#Manchester",
-   "#HND",
-   "#NoQualifications"
+   "#FundedDegrees"
   ],
-  "img": "assets/yt1.jpg"
+  "img": "assets/tue-youtube.jpg"
  },
  {
   "id": "tue-facebook",
   "date": "2026-12-22",
   "platform": "Facebook",
-  "hook": "Did anyone ever explain this option to you?",
-  "body": "Most people we speak to were never told there's a route into a degree without GCSEs or A-Levels. On our funded two-year HND programmes, two years of relevant work experience does the job instead. Tuition funding up to £11,000, classes two days a week.\n\nIf that's you, or someone you know, tell us your job title below and we'll confirm whether it qualifies.",
+  "hook": "Quick question. How long have you actually worked?",
+  "body": "If the answer is two years or more, that can replace GCSEs and A-Levels on the adult entry route to a funded degree. It's an official pathway, not a favour: universities built it for people whose experience outweighs their paperwork.\n\nTuition funding up to £11,000. Classes two days a week so the job stays. February intake closing, applications reviewed the same day.\n\nCheck your eligibility in two minutes: funded-degrees-manchester.vercel.app",
   "tags": [
+   "#NoGCSEsNeeded",
    "#Manchester",
-   "#FundedCourses",
-   "#AdultEducation"
+   "#AdultEducation",
+   "#FundedDegree",
+   "#WorkExperience"
   ],
-  "img": "assets/day1.jpg"
+  "img": "assets/tue-facebook.jpg"
  },
  {
   "id": "tue-x",
   "date": "2026-12-22",
   "platform": "X",
-  "hook": "A-Levels are one door. Not the only door.",
-  "body": "Two years of relevant work experience replaces GCSEs and A-Levels on our funded two-year HND routes. £11,000 tuition funding. February 2027 intake enrolling.\n\nfunded-degrees-manchester.vercel.app",
+  "hook": "A-Levels are one door. Two years of work is the other.",
+  "body": "Both open onto the same funded degrees. Up to £11,000 towards tuition, classes two days a week, February intake closing.\n\nfunded-degrees-manchester.vercel.app",
   "tags": [
-   "#Manchester",
-   "#HND",
-   "#AdultEducation"
+   "#AdultLearner",
+   "#DegreeRoute",
+   "#Manchester"
   ],
-  "img": "assets/yt1.jpg"
+  "img": "assets/tue-x.jpg"
  },
  {
   "id": "tue-linkedin",
   "date": "2026-12-22",
   "platform": "LinkedIn",
-  "hook": "The most overlooked entry route into UK higher education",
-  "body": "Many capable professionals assume a missing Level 3 qualification locks them out of a degree permanently. It doesn't.\n\nOur funded two-year HND routes treat two years of relevant work experience as the qualifying entry route, with up to £11,000 tuition funding and a two-day-a-week delivery model built around full-time employment.\n\nApplications for February 2027 are open. funded-degrees-manchester.vercel.app",
+  "hook": "The most undervalued qualification in UK admissions is work experience.",
+  "body": "Two years of sustained employment can stand in for GCSEs and A-Levels on adult entry routes to funded HND and degree programmes. For employers, this is how capable team members — warehouse leads, care seniors, site supervisors, salon managers — become degree-qualified without stepping out of work.\n\nUp to £11,000 towards tuition. Two contact days a week. February intake closing, same-day application review.\n\nfunded-degrees-manchester.vercel.app",
   "tags": [
-   "#HigherEducation",
    "#WorkforceDevelopment",
    "#AdultEducation",
-   "#Manchester"
+   "#Manchester",
+   "#EmployeeDevelopment"
   ],
-  "img": "assets/day1.jpg"
+  "img": "assets/tue-linkedin.jpg"
  },
  {
   "id": "tue-whatsapp",
   "date": "2026-12-22",
   "platform": "WhatsApp",
-  "hook": "Quick one about your job",
-  "body": "Hi! Two years of work experience can replace GCSEs and A-Levels on our funded two-year HND courses — up to £11,000 towards tuition, classes two days a week. What's your current job title? We'll tell you straight away whether it qualifies. Feb 2027 intake is enrolling now.",
-  "tags": [
-   "#FundedCourses",
-   "#Manchester",
-   "#HND"
-  ],
-  "img": "assets/day1.jpg"
+  "hook": "Two minutes, and this might change the maths:",
+  "body": "Two years of work experience counts as your entry route to a funded degree. No GCSEs, no A-Levels, no retakes. Up to £11,000 towards tuition, classes just two days a week.\n\nCheck it here: funded-degrees-manchester.vercel.app",
+  "tags": [],
+  "img": "assets/tue-whatsapp.jpg"
  },
  {
   "id": "wed-tiktok",
   "date": "2026-12-23",
   "platform": "TikTok",
-  "hook": "You only need two free days a week.",
-  "body": "Monday to Saturday, pick the two days that fit around your job. Funded degrees and HND routes, up to £11,000 towards tuition. Your job keeps its hours; you get the qualification. February intake is closing soon.",
+  "hook": "Two days a week. That's the entire commitment.",
+  "body": "Monday to Saturday, you pick your two. The job stays, the wage stays, the degree still happens. Up to £11,000 towards tuition on funded routes in Manchester.\n\nFebruary intake is closing. Two-minute application, same-day review.",
   "tags": [
-   "#Manchester",
-   "#StudyWhileWorking",
-   "#FundedCourses"
+   "#TwoDaysAWeek",
+   "#ManchesterDegrees",
+   "#WorkAndStudy",
+   "#FundedDegrees"
   ],
-  "img": "assets/tik2.jpg"
+  "img": "assets/wed-tiktok.jpg"
  },
  {
   "id": "wed-instagram",
   "date": "2026-12-23",
   "platform": "Instagram",
-  "hook": "Two days a week. That's the whole commitment.",
-  "body": "Every funded degree and HND route we offer runs classes on just two days a week, Monday to Saturday, so a full-time job and a degree can actually coexist.\n\nUp to £11,000 towards tuition. February 2027 intake closing soon, Summer 2027 open.\n\nSave this one for when you're ready to look at the timetable.",
+  "hook": "Tuesday and Saturday. That's the whole trade.",
+  "body": "A degree on two contact days a week — Monday to Saturday, whatever fits your rota. The job stays. The wage stays. Tuition funding up to £11,000.\n\nFebruary intake closing soon: funded-degrees-manchester.vercel.app",
   "tags": [
+   "#WorkAndStudy",
    "#Manchester",
-   "#StudyAndWork",
    "#FundedDegrees",
-   "#TwoDaysAWeek"
+   "#PartTimeDegree"
   ],
-  "img": "assets/day2.jpg"
+  "img": "assets/wed-instagram.jpg"
  },
  {
   "id": "wed-youtube",
   "date": "2026-12-23",
   "platform": "YouTube",
-  "hook": "How full-time workers fit a degree into 2 days a week",
-  "body": "A realistic look at the weekly commitment. Our funded degree and HND routes run two days a week, Monday to Saturday, so study fits around employment rather than replacing it. We also cover what the £11,000 tuition funding covers and how the February 2027 intake timeline works.\n\nApply in two minutes at funded-degrees-manchester.vercel.app.",
+  "hook": "How a full-time worker fits a degree into two days a week",
+  "body": "The honest version: classes run Monday to Saturday and you attend two of those days. The route was designed that way on purpose, so nobody has to choose between a wage and a qualification.\n\nUp to £11,000 towards tuition. February intake closing, Summer 2027 open.\n\nfunded-degrees-manchester.vercel.app",
   "tags": [
-   "#AdultLearners",
+   "#WorkAndStudy",
+   "#AdultLearner",
    "#Manchester",
-   "#Degree"
+   "#FundedDegrees"
   ],
-  "img": "assets/yt2.jpg"
+  "img": "assets/wed-youtube.jpg"
  },
  {
   "id": "wed-facebook",
   "date": "2026-12-23",
   "platform": "Facebook",
-  "hook": "Could you free up two days a week?",
-  "body": "That's genuinely all our funded degree and HND timetable asks. Two days a week, Monday to Saturday, around full-time work. Tuition funding up to £11,000.\n\nWhat days would actually work for you? Tell us in the comments and we'll check which routes run them.",
+  "hook": "You don't need to quit the job. You need two days.",
+  "body": "Funded degrees in Manchester run on two contact days a week, Monday to Saturday. Most applicants keep the job they have while they study — that's the design, not a compromise.\n\nUp to £11,000 towards tuition. February intake closing, applications reviewed the same day.\n\nfunded-degrees-manchester.vercel.app",
   "tags": [
+   "#PartTimeStudy",
    "#Manchester",
-   "#FundedDegrees",
-   "#AdultLearners"
+   "#WorkAndStudy",
+   "#FundedDegrees"
   ],
-  "img": "assets/day2.jpg"
+  "img": "assets/wed-facebook.jpg"
  },
  {
   "id": "wed-x",
   "date": "2026-12-23",
   "platform": "X",
-  "hook": "A degree in two days a week. The job stays.",
-  "body": "Funded degrees and HNDs, classes two days a week Mon–Sat, up to £11,000 tuition funding. February intake closes soon.\n\nfunded-degrees-manchester.vercel.app",
+  "hook": "The real maths: five days earning, two days studying.",
+  "body": "Nobody should have to pick between the two. Up to £11,000 towards tuition, February intake closing.\n\nfunded-degrees-manchester.vercel.app",
   "tags": [
-   "#Manchester",
-   "#FundedDegrees"
+   "#WorkAndStudy",
+   "#FundedDegrees",
+   "#Manchester"
   ],
-  "img": "assets/yt2.jpg"
+  "img": "assets/wed-x.jpg"
  },
  {
   "id": "wed-linkedin",
   "date": "2026-12-23",
   "platform": "LinkedIn",
-  "hook": "Flexibility in higher education is a design decision",
-  "body": "Adult learners don't drop out because the content is hard. They drop out when the timetable fights the job that pays the bills.\n\nOur funded degree and HND routes are built the other way round: two days a week, Monday to Saturday, with up to £11,000 tuition funding. February 2027 entry is open.\n\nfunded-degrees-manchester.vercel.app",
+  "hook": "Degrees that fit working patterns keep people in work.",
+  "body": "Adult routes built around two contact days a week exist because the alternative — study or job, pick one — pushes exactly the people employers need most out of education. Funded HND and degree routes in Manchester run Monday to Saturday, two days per week, with up to £11,000 towards tuition.\n\nIf you lead a team, this is worth forwarding. February intake closing.",
   "tags": [
-   "#HigherEducation",
-   "#AdultLearning",
-   "#WorkforceSkills"
+   "#WorkforcePlanning",
+   "#AdultEducation",
+   "#Manchester",
+   "#Upskilling"
   ],
-  "img": "assets/day2.jpg"
+  "img": "assets/wed-linkedin.jpg"
  },
  {
   "id": "wed-whatsapp",
   "date": "2026-12-23",
   "platform": "WhatsApp",
-  "hook": "The two-day timetable",
-  "body": "Quick one: our funded degrees and HNDs run classes just two days a week (Mon–Sat), so your job carries on as normal. Tuition funding up to £11,000. February intake is filling up — want me to check which days are still free?",
-  "tags": [
-   "#FundedDegrees",
-   "#Manchester"
-  ],
-  "img": "assets/day2.jpg"
+  "hook": "If your week is already full, this is the part that matters:",
+  "body": "Funded degrees here run two days a week, Monday to Saturday — you pick which two. The job stays. Funding up to £11,000.\n\nFebruary is nearly closed: funded-degrees-manchester.vercel.app",
+  "tags": [],
+  "img": "assets/wed-whatsapp.jpg"
  },
  {
   "id": "thu-tiktok",
   "date": "2026-12-24",
   "platform": "TikTok",
-  "hook": "18 or 38: the route doesn't care.",
-  "body": "Whether you're planning your first career or resetting at 38, funded degree and HND routes exist for exactly this. Two days a week, up to £11,000 funding, February enrolling. Age isn't the barrier. Waiting is.",
+  "hook": "18 or 38. The entry route doesn't care.",
+  "body": "Career change isn't a young person's game. Two years of work experience counts as your qualification, funding goes up to £11,000, and classes run two days a week while you keep the current job until the new one starts.\n\nFebruary intake closing. Two-minute application.",
   "tags": [
    "#CareerChange",
-   "#Manchester",
-   "#FundedCourses"
+   "#ManchesterDegrees",
+   "#AdultLearner",
+   "#NewChapter"
   ],
-  "img": "assets/tik3.jpg"
+  "img": "assets/thu-tiktok.jpg"
  },
  {
   "id": "thu-instagram",
   "date": "2026-12-24",
   "platform": "Instagram",
-  "hook": "It's not too late. It's February.",
-  "body": "Every year thousands of adults in their late twenties, thirties and forties start degrees they once assumed they'd missed.\n\nOur funded routes are built for exactly that: ages 18 to 40 across Greater Manchester, classes two days a week, tuition funding up to £11,000.\n\nFebruary intake closes soon. Summer 2027 is open if you need a later start.",
+  "hook": "The career you'd have chosen. You can still start it.",
+  "body": "Two years of work experience replaces GCSEs and A-Levels. Funding up to £11,000. Classes two days a week while the job you have pays the bills until the new career begins.\n\nFebruary intake closing: funded-degrees-manchester.vercel.app",
   "tags": [
    "#CareerChange",
    "#Manchester",
-   "#AdultEducation",
-   "#FundedDegrees"
+   "#FundedDegrees",
+   "#AdultLearner"
   ],
-  "img": "assets/day3.jpg"
+  "img": "assets/thu-instagram.jpg"
  },
  {
   "id": "thu-youtube",
   "date": "2026-12-24",
   "platform": "YouTube",
-  "hook": "Changing career with a funded degree: what it actually takes",
-  "body": "For 18 to 40 year olds across Greater Manchester considering a restart: what a funded degree or HND route involves, how two years of work experience can be your entry qualification, and why the two-day-a-week timetable exists.\n\nFebruary 2027 intake closing soon. Apply at funded-degrees-manchester.vercel.app.",
+  "hook": "From the job you fell into, to the career you'd have chosen",
+  "body": "Most careers happen by accident — a vacancy, a paycheque, a decade. The honest way out isn't dramatic either: pick a subject, apply through the adult entry route, and study two days a week while the old job pays until the new one replaces it.\n\nUp to £11,000 towards tuition. February intake closing, Summer 2027 open.\n\nfunded-degrees-manchester.vercel.app",
   "tags": [
    "#CareerChange",
+   "#AdultEducation",
    "#Manchester",
-   "#AdultEducation"
+   "#FundedDegrees"
   ],
-  "img": "assets/yt3.jpg"
+  "img": "assets/thu-youtube.jpg"
  },
  {
   "id": "thu-facebook",
   "date": "2026-12-24",
   "platform": "Facebook",
-  "hook": "The career you want isn't behind you.",
-  "body": "Whether you're starting out at 18 or changing direction at 40, our funded degree and HND routes are built for adults across Greater Manchester — two days a week, tuition funding up to £11,000.\n\nWhat would you retrain as? Say it below; we'll tell you which route covers it.",
+  "hook": "Ten years for someone else's business plan. Two years for yours.",
+  "body": "A funded degree in Manchester runs two days a week, with up to £11,000 towards tuition — and two years of work experience stands in for the qualifications you think you're missing.\n\nFebruary intake is closing. Applications reviewed the same day.\n\nfunded-degrees-manchester.vercel.app",
   "tags": [
    "#CareerChange",
    "#Manchester",
-   "#FundedCourses"
+   "#FundedDegrees",
+   "#SecondCareer"
   ],
-  "img": "assets/day3.jpg"
+  "img": "assets/thu-facebook.jpg"
  },
  {
   "id": "thu-x",
   "date": "2026-12-24",
   "platform": "X",
-  "hook": "Career change, funded.",
-  "body": "Funded degrees and HNDs for ages 18 to 40 across Greater Manchester. Two years of work experience can be your entry qualification. February intake closing.\n\nfunded-degrees-manchester.vercel.app",
+  "hook": "A career change needs one thing most people never book: a start date.",
+  "body": "February intake, closing now. £11,000 funding. Two days a week.\n\nfunded-degrees-manchester.vercel.app",
   "tags": [
    "#CareerChange",
+   "#FundedDegrees",
    "#Manchester"
   ],
-  "img": "assets/yt3.jpg"
+  "img": "assets/thu-x.jpg"
  },
  {
   "id": "thu-linkedin",
   "date": "2026-12-24",
   "platform": "LinkedIn",
-  "hook": "Career change has a wider age window than most people believe",
-  "body": "The assumption that retraining belongs to the young costs the UK economy capable people every year.\n\nOur funded degree and HND routes serve 18 to 40 year olds across Greater Manchester, with tuition funding of up to £11,000 and a two-day-a-week model that keeps employment intact.\n\nFebruary 2027 applications are reviewed the same day they arrive.",
+  "hook": "Second careers are now the norm, not the exception.",
+  "body": "The average working adult changes direction several times. The barrier is rarely ambition — it's the belief that they lack the entry qualifications. Two years of work experience replaces GCSEs and A-Levels on funded adult routes, with up to £11,000 towards tuition and two contact days a week.\n\nManchester. February intake closing. Same-day review.",
   "tags": [
    "#CareerDevelopment",
+   "#AdultEducation",
    "#LifelongLearning",
    "#Manchester"
   ],
-  "img": "assets/day3.jpg"
+  "img": "assets/thu-linkedin.jpg"
  },
  {
   "id": "thu-whatsapp",
   "date": "2026-12-24",
   "platform": "WhatsApp",
-  "hook": "Thinking about a change?",
-  "body": "If you've been thinking about a career change, this is a good moment: funded degrees and HNDs for 18–40s, two days a week, tuition funding up to £11,000. February intake is closing soon. What field were you considering?",
-  "tags": [
-   "#CareerChange",
-   "#Manchester"
-  ],
-  "img": "assets/day3.jpg"
+  "hook": "Thinking about a change? Here's the honest version:",
+  "body": "Two years of work experience counts as your entry route. Funding up to £11,000. Two days a week of classes, so the current job carries you until the new one starts.\n\nFebruary is closing: funded-degrees-manchester.vercel.app",
+  "tags": [],
+  "img": "assets/thu-whatsapp.jpg"
  },
  {
   "id": "fri-tiktok",
   "date": "2026-12-25",
   "platform": "TikTok",
-  "hook": "Studying as a couple changes the number: £15,000.",
-  "body": "Couples studying together and parents with children can access tuition funding of up to £15,000 on our funded degree and HND routes. Two days a week, February enrolling now. Family is not a reason to wait.",
+  "hook": "Tag the person you'd actually study with.",
+  "body": "Couples and parents get a bigger funding band: up to £15,000, not £11,000. Same degrees, same two-day week — the number changes because family does.\n\nFebruary intake closing. Two-minute application.",
   "tags": [
-   "#Parents",
-   "#FundedCourses",
-   "#Manchester"
+   "#ParentsWhoStudy",
+   "#FundedDegrees",
+   "#Manchester",
+   "#StudyTogether",
+   "#FamilyFirst"
   ],
-  "img": "assets/tik4.jpg"
+  "img": "assets/fri-tiktok.jpg"
  },
  {
   "id": "fri-instagram",
   "date": "2026-12-25",
   "platform": "Instagram",
-  "hook": "The funding goes up when family is involved.",
-  "body": "Couples studying together and parents with children can access tuition funding of up to £15,000 on our funded degree and HND routes.\n\nClasses two days a week around school runs and shifts. February 2027 intake enrolling; Summer 2027 open.\n\nSend this to the person you'd do it with.",
+  "hook": "Studying as a couple changes the number: £15,000.",
+  "body": "Funding for parents and couples runs to £15,000. Two days a week of classes. Degrees and HNDs in Manchester.\n\nFebruary intake closing: funded-degrees-manchester.vercel.app",
   "tags": [
-   "#ParentsCanStudy",
+   "#StudyTogether",
+   "#ParentsWhoStudy",
    "#Manchester",
-   "#FundedDegrees",
-   "#Family"
+   "#FundedDegrees"
   ],
-  "img": "assets/day4.jpg"
+  "img": "assets/fri-instagram.jpg"
  },
  {
   "id": "fri-youtube",
   "date": "2026-12-25",
   "platform": "YouTube",
-  "hook": "Funding for parents and couples: up to £15,000 explained",
-  "body": "How tuition funding of up to £15,000 works for couples studying together and parents with children on our funded degree and HND routes, including the two-day-a-week timetable and the February 2027 application window.\n\nApply in two minutes at funded-degrees-manchester.vercel.app.",
+  "hook": "Funding for parents and couples: how the £15,000 actually works",
+  "body": "The plain version: single applicants can access up to £11,000 towards tuition, and the band rises to £15,000 where a partner or children are involved — because the cost of studying as a family is genuinely higher, and the funding recognises it.\n\nClasses run two days a week. February intake closing, Summer 2027 open.\n\nfunded-degrees-manchester.vercel.app",
   "tags": [
-   "#StudentFunding",
-   "#Parents",
-   "#Manchester"
+   "#ParentsWhoStudy",
+   "#FundingExplained",
+   "#Manchester",
+   "#FundedDegrees"
   ],
-  "img": "assets/yt4.jpg"
+  "img": "assets/fri-youtube.jpg"
  },
  {
   "id": "fri-facebook",
   "date": "2026-12-25",
   "platform": "Facebook",
-  "hook": "Tag the person you'd study with.",
-  "body": "Couples and parents qualify for tuition funding of up to £15,000 on our funded degree and HND routes — two days a week, built around family life.\n\nTag them below and we'll send you both the details.",
+  "hook": "Do it together. The funding is bigger for two.",
+  "body": "Couples and parents qualify for up to £15,000 towards tuition — above the standard £11,000 — on funded degree and HND routes in Manchester. Classes run two days a week, and both of you can study on the same pattern.\n\nFebruary intake closing, same-day review.\n\nfunded-degrees-manchester.vercel.app",
   "tags": [
-   "#Family",
-   "#FundedDegrees",
-   "#Manchester"
+   "#FamilyFunding",
+   "#ParentsWhoStudy",
+   "#Manchester",
+   "#FundedDegrees"
   ],
-  "img": "assets/day4.jpg"
+  "img": "assets/fri-facebook.jpg"
  },
  {
   "id": "fri-x",
   "date": "2026-12-25",
   "platform": "X",
-  "hook": "Couples and parents: funding goes up to £15,000.",
-  "body": "Tuition funding up to £15,000 for couples and parents on funded degree and HND routes. Two days a week. February enrolling.\n\nfunded-degrees-manchester.vercel.app",
+  "hook": "Couples and parents: the funding band is £15,000, not £11,000.",
+  "body": "Nobody tells you that, because most university marketing assumes you're 18. February intake closing.\n\nfunded-degrees-manchester.vercel.app",
   "tags": [
-   "#Parents",
-   "#Funding"
+   "#ParentsWhoStudy",
+   "#FundedDegrees",
+   "#Manchester"
   ],
-  "img": "assets/yt4.jpg"
+  "img": "assets/fri-x.jpg"
  },
  {
   "id": "fri-linkedin",
   "date": "2026-12-25",
   "platform": "LinkedIn",
   "hook": "Why family status belongs in the funding conversation",
-  "body": "Funding design that ignores family circumstances excludes precisely the people most motivated to retrain.\n\nOn our funded degree and HND routes, couples studying together and parents with children can access tuition funding of up to £15,000, delivered around a two-day-a-week timetable. February 2027 entry is open.",
+  "body": "Adult provision that ignores household reality loses the exact applicants it was built for. Where a partner or children are involved, the tuition funding band rises to £15,000 (from £11,000), reflecting the true cost of studying as a family — with two contact days a week preserving earning capacity.\n\nManchester. February intake closing.",
   "tags": [
-   "#SocialMobility",
-   "#HigherEducation",
-   "#FamilyPolicy"
+   "#AccessToEducation",
+   "#AdultEducation",
+   "#Manchester",
+   "#FundedDegrees"
   ],
-  "img": "assets/day4.jpg"
+  "img": "assets/fri-linkedin.jpg"
  },
  {
   "id": "fri-whatsapp",
   "date": "2026-12-25",
   "platform": "WhatsApp",
-  "hook": "Good news for you two",
-  "body": "If you and your partner (or you as a parent) have been putting study off: couples and parents can access tuition funding of up to £15,000 on our funded routes. Classes two days a week. February intake is enrolling — want me to check what you'd both qualify for?",
-  "tags": [
-   "#Family",
-   "#FundedCourses"
-  ],
-  "img": "assets/day4.jpg"
+  "hook": "Good news for you two:",
+  "body": "Couples and parents get the bigger funding band — up to £15,000, not £11,000. Same degrees, same two-day week.\n\nFebruary is nearly closed: funded-degrees-manchester.vercel.app",
+  "tags": [],
+  "img": "assets/fri-whatsapp.jpg"
  },
  {
   "id": "sat-tiktok",
   "date": "2026-12-26",
   "platform": "TikTok",
-  "hook": "The February intake doesn't wait.",
-  "body": "Applications for February 2027 are being reviewed the same day they arrive. Two minutes to apply, and two years of work experience can be your entry qualification. Summer 2027 stays open if February passes you by — but why would it?",
+  "hook": "The February intake doesn't wait for a New Year's resolution.",
+  "body": "February places are closing now. Two years of work experience counts as your entry route, funding runs to £11,000 (£15,000 for couples and parents), and classes are two days a week.\n\nTwo-minute application. Same-day review. funded-degrees-manchester.vercel.app",
   "tags": [
-   "#ApplyNow",
-   "#Manchester",
+   "#FebruaryIntake",
+   "#Deadline",
+   "#ManchesterDegrees",
    "#FundedDegrees"
   ],
-  "img": "assets/tik5.jpg"
+  "img": "assets/sat-tiktok.jpg"
  },
  {
   "id": "sat-instagram",
   "date": "2026-12-26",
   "platform": "Instagram",
-  "hook": "Two minutes today beats a whole year of waiting.",
-  "body": "The February 2027 intake is closing. Applying takes about two minutes, applications are reviewed the same day, and the sooner you're in, the sooner two days a week becomes your normal.\n\nSummer 2027 remains open, but February people finish first.\n\nLink in bio.",
+  "hook": "There's a version of you that starts in February.",
+  "body": "And one that starts 'eventually'. The February intake is closing; Summer 2027 opens next. Two years of work experience counts, funding up to £11,000, classes two days a week.\n\nfunded-degrees-manchester.vercel.app",
   "tags": [
-   "#Deadline",
+   "#FebruaryIntake",
    "#Manchester",
    "#FundedDegrees",
-   "#ApplyNow"
+   "#DecisionTime"
   ],
-  "img": "assets/day5.jpg"
+  "img": "assets/sat-instagram.jpg"
  },
  {
   "id": "sat-youtube",
   "date": "2026-12-26",
   "platform": "YouTube",
-  "hook": "February 2027 intake: what to know before it closes",
-  "body": "A short guide to the February 2027 application window: eligibility for 18–40s across Greater Manchester, how two years of work experience can replace formal qualifications, the same-day application review, and what Summer 2027 entry means if February doesn't fit.\n\nApply at funded-degrees-manchester.vercel.app.",
+  "hook": "What missing the February intake actually costs (and what it doesn't)",
+  "body": "It doesn't cost you the degree — Summer 2027 is open. What it costs you is time: roughly six months between a February start and a Summer start, on a route where two years of work experience already counts as your qualification.\n\nFebruary is closing now. Two-minute application, same-day review, funding up to £11,000.\n\nfunded-degrees-manchester.vercel.app",
   "tags": [
-   "#Applications",
+   "#FebruaryIntake",
+   "#AdultLearner",
    "#Manchester",
-   "#AdultEducation"
+   "#FundedDegrees"
   ],
-  "img": "assets/yt5.jpg"
+  "img": "assets/sat-youtube.jpg"
  },
  {
   "id": "sat-facebook",
   "date": "2026-12-26",
   "platform": "Facebook",
-  "hook": "One weekend, one application.",
-  "body": "It takes about two minutes. Applications are reviewed the same day. February 2027 is closing and Summer 2027 is open if you need more time.\n\nWhich would you rather be doing next February: applying, or already studying?",
+  "hook": "You've thought about this for years. February gives it a deadline.",
+  "body": "And a deadline is the only thing that has ever moved it. The February intake is closing: two years of work experience counts as your entry route, funding up to £11,000 (£15,000 for couples and parents), classes two days a week.\n\nApplications reviewed the same day — apply today, know today.\n\nfunded-degrees-manchester.vercel.app",
   "tags": [
-   "#ApplyNow",
+   "#FebruaryIntake",
    "#Manchester",
-   "#FundedCourses"
+   "#FundedDegrees",
+   "#NoMoreWaiting"
   ],
-  "img": "assets/day5.jpg"
+  "img": "assets/sat-facebook.jpg"
  },
  {
   "id": "sat-x",
   "date": "2026-12-26",
   "platform": "X",
-  "hook": "February closes. Summer waits.",
-  "body": "Applications reviewed the same day. Apply in two minutes: funded-degrees-manchester.vercel.app\n\nFebruary 2027 intake closing; Summer 2027 open.",
+  "hook": "New Year's resolutions get cancelled. Enrolments don't.",
+  "body": "February intake closing: £11,000 funding, two days a week, two-minute application.\n\nfunded-degrees-manchester.vercel.app",
   "tags": [
-   "#ApplyNow"
+   "#FebruaryIntake",
+   "#FundedDegrees",
+   "#Manchester"
   ],
-  "img": "assets/yt5.jpg"
+  "img": "assets/sat-x.jpg"
  },
  {
   "id": "sat-linkedin",
   "date": "2026-12-26",
   "platform": "LinkedIn",
-  "hook": "Same-day application review, and why it matters",
-  "body": "Waiting weeks for an admissions decision is one of the quietest reasons adults abandon a return to education.\n\nOur February 2027 applications are reviewed the same day they arrive, with funded degree and HND places available across Greater Manchester. Summer 2027 entry remains open for those who need a later start.",
+  "hook": "Intake planning: why February starters finish before the January starters catch up",
+  "body": "Adult learners who wait for 'the right time' typically lose six months per postponement. The February intake is closing now; the next opens for Summer 2027. Two years of work experience replaces GCSEs and A-Levels, funding runs to £11,000, and two contact days a week preserve earning capacity.\n\nSame-day application review for February applicants.",
   "tags": [
-   "#Admissions",
-   "#HigherEducation"
+   "#FebruaryIntake",
+   "#AdultEducation",
+   "#Manchester",
+   "#LifelongLearning"
   ],
-  "img": "assets/day5.jpg"
+  "img": "assets/sat-linkedin.jpg"
  },
  {
   "id": "sat-whatsapp",
   "date": "2026-12-26",
   "platform": "WhatsApp",
-  "hook": "Before February closes",
-  "body": "Heads up: the February 2027 intake is closing and applications are reviewed the same day. It takes about two minutes. If you'd rather start in Summer 2027 instead, that's open too — but shall I get your February application started?",
-  "tags": [
-   "#ApplyNow"
-  ],
-  "img": "assets/day5.jpg"
+  "hook": "Straight one: February is closing, Summer 2027 is next.",
+  "body": "Same person, same degree — six months later. Two years of work counts, funding up to £11,000, two days a week. Two-minute application, reviewed same day.\n\nfunded-degrees-manchester.vercel.app",
+  "tags": [],
+  "img": "assets/sat-whatsapp.jpg"
  },
  {
   "id": "sun-tiktok",
   "date": "2026-12-27",
   "platform": "TikTok",
-  "hook": "Ten degrees. Four HNDs. Pick your field.",
-  "body": "Business. Computing. Health and social care. Engineering. Ten BA/BSc (Hons) routes and four HNDs across four institutions — Manchester, Birmingham, Leeds and London. All funded, all two days a week.\n\nComment the field you'd pick.",
+  "hook": "Which one would you actually finish? Start that one.",
+  "body": "Fourteen funded routes: BA (Hons) Global Business Management, BSc (Hons) Computing, BSc (Hons) Accounting & Financial Management, BA (Hons) Psychology with Counselling, BSc (Hons) Construction Management — plus HND and HNC pathways.\n\nFunding up to £11,000. February intake closing. funded-degrees-manchester.vercel.app",
   "tags": [
-   "#Courses",
-   "#Manchester",
-   "#Degrees"
+   "#CourseGuide",
+   "#ManchesterDegrees",
+   "#FundedDegrees",
+   "#BusinessManagement",
+   "#Computing"
   ],
-  "img": "assets/tik6.jpg"
+  "img": "assets/sun-tiktok.jpg"
  },
  {
   "id": "sun-instagram",
   "date": "2026-12-27",
   "platform": "Instagram",
-  "hook": "The full list, in one post.",
-  "body": "Ten BA/BSc (Hons) degrees and four HND routes across four institutions — Manchester, Birmingham, Leeds and London.\n\nBusiness and management. Computing. Health and social care. Engineering and more. All funded, all delivered two days a week.\n\nComment your field and we'll send the route that fits.",
+  "hook": "Ten degrees. Four HNDs. One decision.",
+  "body": "Business Management, Computing, Accounting & Financial Management, Psychology with Counselling, Construction Management, Project Management and more — all funded routes with up to £11,000 towards tuition, two days a week in Manchester.\n\nFebruary intake closing: funded-degrees-manchester.vercel.app",
   "tags": [
-   "#CourseList",
-   "#Manchester",
-   "#FundedDegrees"
+   "#CourseShowcase",
+   "#ManchesterDegrees",
+   "#FundedDegrees",
+   "#Psychology",
+   "#Computing"
   ],
-  "img": "assets/day6.jpg"
+  "img": "assets/sun-instagram.jpg"
  },
  {
   "id": "sun-youtube",
   "date": "2026-12-27",
   "platform": "YouTube",
-  "hook": "Every funded course we offer: degrees and HNDs for 2027",
-  "body": "The complete list: ten BA/BSc (Hons) routes and four HND programmes across four institutions in Manchester, Birmingham, Leeds and London. Each one funded, each delivered two days a week for adults aged 18 to 40.\n\nFebruary 2027 intake closing soon. Full course list at funded-degrees-manchester.vercel.app.",
+  "hook": "The funded routes in Manchester, in plain terms",
+  "body": "Fourteen ways in: BA and BSc (Hons) degrees including Global Business Management, Computing, Accounting & Financial Management, Psychology with Counselling, Construction Management, Project Management and Business & Tourism — plus HND and HNC pathways for people who want the fastest credible route.\n\nTwo days a week. Up to £11,000 towards tuition. February intake closing, Summer 2027 open.\n\nFull course list: funded-degrees-manchester.vercel.app",
   "tags": [
    "#CourseGuide",
-   "#HigherEducation"
+   "#HND",
+   "#ManchesterDegrees",
+   "#FundedDegrees"
   ],
-  "img": "assets/yt6.jpg"
+  "img": "assets/sun-youtube.jpg"
  },
  {
   "id": "sun-facebook",
   "date": "2026-12-27",
   "platform": "Facebook",
-  "hook": "Which of these would you actually study?",
-  "body": "Ten BA/BSc (Hons) degrees and four HND routes across four institutions — Manchester, Birmingham, Leeds, London. Business, computing, health and social care, engineering and more, all funded, all two days a week.\n\nComment the one you'd pick and we'll send the details.",
+  "hook": "Not sure which course? Answer this instead: which job do you want in three years?",
+  "body": "The course follows the job. Business Management for the management ladder. Computing for tech. Accounting & Financial Management for the numbers. Psychology with Counselling for the people work. Construction Management for the sites. Fourteen funded routes, two days a week, up to £11,000 towards tuition.\n\nFebruary intake closing — we'll help you match the course to the job.\n\nfunded-degrees-manchester.vercel.app",
   "tags": [
-   "#Courses",
-   "#Manchester"
+   "#CareerCourses",
+   "#ManchesterDegrees",
+   "#FundedDegrees",
+   "#CourseGuide"
   ],
-  "img": "assets/day6.jpg"
+  "img": "assets/sun-facebook.jpg"
  },
  {
   "id": "sun-x",
   "date": "2026-12-27",
   "platform": "X",
-  "hook": "Ten degrees, four HNDs, four cities.",
-  "body": "Manchester, Birmingham, Leeds, London. Business, computing, health and social care, engineering and more. All funded, two days a week.\n\nfunded-degrees-manchester.vercel.app",
+  "hook": "Fourteen funded routes. The right one is the one you'd finish.",
+  "body": "Computing. Business Management. Accounting & Finance. Psychology with Counselling. Construction Management. HNDs too. £11,000 funding.\n\nfunded-degrees-manchester.vercel.app",
   "tags": [
-   "#Courses",
-   "#HigherEducation"
+   "#CourseShowcase",
+   "#FundedDegrees",
+   "#Manchester"
   ],
-  "img": "assets/yt6.jpg"
+  "img": "assets/sun-x.jpg"
  },
  {
   "id": "sun-linkedin",
   "date": "2026-12-27",
   "platform": "LinkedIn",
-  "hook": "A course portfolio built around the region's skills gaps",
-  "body": "Our ten BA/BSc (Hons) routes and four HND programmes span business, computing, health and social care and engineering, delivered across four institutions in Manchester, Birmingham, Leeds and London.\n\nEvery route is funded and scheduled two days a week for working adults. February 2027 entry is open.",
+  "hook": "Choosing a course is a hiring decision, not a personality test.",
+  "body": "Start from the destination role and work backwards: management ladders point to BA (Hons) Global Business Management; technical careers to BSc (Hons) Computing; finance to Accounting & Financial Management; people-focused work to Psychology with Counselling; site careers to Construction Management. Fourteen funded routes across BA/BSc (Hons), HND and HNC, two contact days a week, up to £11,000 towards tuition.\n\nFebruary intake closing.",
   "tags": [
-   "#SkillsGap",
-   "#HigherEducation",
-   "#Workforce"
+   "#TalentDevelopment",
+   "#AdultEducation",
+   "#Manchester",
+   "#CourseGuide"
   ],
-  "img": "assets/day6.jpg"
+  "img": "assets/sun-linkedin.jpg"
  },
  {
   "id": "sun-whatsapp",
   "date": "2026-12-27",
   "platform": "WhatsApp",
-  "hook": "The course list",
-  "body": "Here's the short version of our list: 10 BA/BSc (Hons) degrees + 4 HND routes across Manchester, Birmingham, Leeds and London — business, computing, health and social care, engineering and more. All funded, two days a week. Which field interests you? I'll send that course's details.",
-  "tags": [
-   "#Courses"
-  ],
-  "img": "assets/day6.jpg"
+  "hook": "If you're not sure which course, start from the job, not the title:",
+  "body": "Management — Business Management. Tech — Computing. Numbers — Accounting & Finance. People — Psychology with Counselling. Sites — Construction Management.\n\nFourteen funded routes, £11,000 funding, two days a week. February is closing: funded-degrees-manchester.vercel.app",
+  "tags": [],
+  "img": "assets/sun-whatsapp.jpg"
  },
  {
   "id": "mon-tiktok",
   "date": "2026-12-28",
   "platform": "TikTok",
-  "hook": "Where the £11,000 actually goes.",
-  "body": "Tuition funding of up to £11,000 goes directly against your course fees — not into your hands, not a loan you chase. Two days a week, apply in two minutes. February intake is closing.",
+  "hook": "£11,000. That's the number nobody believes until they check.",
+  "body": "Tuition funding up to £11,000 on funded degree and HND routes in Manchester — £15,000 for couples and parents. Two years of work experience counts as your entry route. Classes two days a week.\n\nTwo-minute application, same-day review. funded-degrees-manchester.vercel.app",
   "tags": [
-   "#Funding",
+   "#FundingExplained",
+   "#FundedDegrees",
    "#Manchester",
-   "#FundedCourses"
+   "#TuitionFunding"
   ],
-  "img": "assets/tik7.jpg"
+  "img": "assets/mon-tiktok.jpg"
  },
  {
   "id": "mon-instagram",
   "date": "2026-12-28",
   "platform": "Instagram",
-  "hook": "How the funding actually works.",
-  "body": "Up to £11,000 towards tuition on our funded degree and HND routes (£15,000 for couples and parents). It goes against your course fees, so you're not carrying the full cost alone.\n\nClasses two days a week. February 2027 closing, Summer 2027 open.\n\nQuestions about eligibility? That's what the comments are for.",
+  "hook": "How a degree becomes £0 upfront.",
+  "body": "Funding covers up to £11,000 of tuition (£15,000 for couples and parents). Two years of work experience counts as your entry qualification. Classes two days a week.\n\nFebruary intake closing — check what you'd get: funded-degrees-manchester.vercel.app",
   "tags": [
-   "#StudentFunding",
+   "#TuitionFunding",
+   "#FundedDegrees",
    "#Manchester",
-   "#FundedDegrees"
+   "#ZeroUpfront"
   ],
-  "img": "assets/day7.jpg"
+  "img": "assets/mon-instagram.jpg"
  },
  {
   "id": "mon-youtube",
   "date": "2026-12-28",
   "platform": "YouTube",
-  "hook": "Tuition funding up to £11,000: who qualifies and how it's applied",
-  "body": "A plain explanation of the tuition funding on our funded degree and HND routes: up to £11,000 against course fees, up to £15,000 for couples and parents, who qualifies (ages 18–40, Greater Manchester), and how two years of work experience can serve as your entry qualification.\n\nFebruary 2027 intake closing. Apply at funded-degrees-manchester.vercel.app.",
+  "hook": "Where the £11,000 comes from — and why most people never ask",
+  "body": "The plain version: funded degree and HND routes in Manchester carry tuition funding of up to £11,000 per person, rising to £15,000 where a partner or children are involved. The money exists. The gap is that most adults assume they don't qualify and never check.\n\nTwo years of work experience counts as your entry route. February intake closing, two-minute application, same-day review.\n\nfunded-degrees-manchester.vercel.app",
   "tags": [
-   "#StudentFunding",
-   "#Explained"
+   "#FundingExplained",
+   "#AdultLearner",
+   "#Manchester",
+   "#FundedDegrees"
   ],
-  "img": "assets/yt7.jpg"
+  "img": "assets/mon-youtube.jpg"
  },
  {
   "id": "mon-facebook",
   "date": "2026-12-28",
   "platform": "Facebook",
-  "hook": "The money question, answered plainly.",
-  "body": "The most common question we get: does the funding cover my fees? Up to £11,000 of tuition funding goes directly against your course fees — £15,000 for couples and parents. Two days a week, February closing.\n\nAsk yours below; we answer every one.",
+  "hook": "You don't need savings to start. You need a two-minute check.",
+  "body": "Tuition funding runs up to £11,000 on funded degree and HND routes — £15,000 for couples and parents. Two years of work experience stands in for GCSEs and A-Levels. Classes two days a week so the wage continues.\n\nFebruary intake closing, applications reviewed the same day.\n\nfunded-degrees-manchester.vercel.app",
   "tags": [
-   "#Funding",
-   "#Manchester"
+   "#FundingExplained",
+   "#Manchester",
+   "#FundedDegrees",
+   "#AdultEducation"
   ],
-  "img": "assets/day7.jpg"
+  "img": "assets/mon-facebook.jpg"
  },
  {
   "id": "mon-x",
   "date": "2026-12-28",
   "platform": "X",
-  "hook": "£11,000 against your fees. Not a loan to chase.",
-  "body": "Tuition funding up to £11,000 (£15,000 couples/parents) on funded degree and HND routes. Two days a week, February closing.\n\nfunded-degrees-manchester.vercel.app",
+  "hook": "The funding exists. The reason most adults don't get it: they never ask.",
+  "body": "Up to £11,000 towards tuition. £15,000 for couples and parents. Two-minute check.\n\nfunded-degrees-manchester.vercel.app",
   "tags": [
-   "#Funding",
+   "#FundingExplained",
+   "#FundedDegrees",
    "#Manchester"
   ],
-  "img": "assets/yt7.jpg"
+  "img": "assets/mon-x.jpg"
  },
  {
   "id": "mon-linkedin",
   "date": "2026-12-28",
   "platform": "LinkedIn",
-  "hook": "Funding clarity beats urgency in adult recruitment",
-  "body": "The question adults ask first is never 'when does the course start'. It's 'what will this cost me'.\n\nOur answer: tuition funding of up to £11,000 applied directly against course fees, £15,000 for couples and parents, on funded degree and HND routes delivered two days a week. February 2027 applications are reviewed the same day.",
+  "hook": "Tuition funding is under-claimed by exactly the people it was designed for.",
+  "body": "Funded adult routes in Manchester carry up to £11,000 towards tuition per learner (£15,000 where a partner or children are involved). The structural reason uptake lags: adults filter themselves out before eligibility is ever tested. Two years of work experience already replaces GCSEs and A-Levels on the entry route.\n\nFebruary intake closing. Same-day review.",
   "tags": [
-   "#HigherEducation",
-   "#StudentFinance"
+   "#AccessToEducation",
+   "#FundingExplained",
+   "#Manchester",
+   "#AdultEducation"
   ],
-  "img": "assets/day7.jpg"
+  "img": "assets/mon-linkedin.jpg"
  },
  {
   "id": "mon-whatsapp",
   "date": "2026-12-28",
   "platform": "WhatsApp",
-  "hook": "Your funding questions",
-  "body": "People ask us this daily: does the funding cover the fees? Up to £11,000 goes straight against tuition (£15,000 for couples and parents), on funded degree and HND routes, two days a week. February intake is closing — happy to check what you'd qualify for if you tell me your situation.",
-  "tags": [
-   "#Funding"
-  ],
-  "img": "assets/day7.jpg"
+  "hook": "The number that changes decisions: £11,000.",
+  "body": "Tuition funding up to £11,000 (£15,000 for couples and parents) on funded degrees and HNDs. Two years of work counts as your entry route. Two days a week.\n\nCheck yours in two minutes: funded-degrees-manchester.vercel.app",
+  "tags": [],
+  "img": "assets/mon-whatsapp.jpg"
  }
 ];

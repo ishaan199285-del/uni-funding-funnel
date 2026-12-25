@@ -1,0 +1,88 @@
+[
+ {
+  "id": "fri-tiktok",
+  "date": "2026-12-25",
+  "platform": "TikTok",
+  "hook": "Studying as a couple or a parent changes the number: £15,000.",
+  "body": "Couples studying together and parents with children can access tuition funding of up to £15,000 on our funded degree and HND routes, with classes two days a week so childcare keeps its space. February intake closing soon. Message us for an eligibility check.",
+  "tags": [
+   "#Manchester",
+   "#FundingSupport",
+   "#FundedCourses"
+  ],
+  "img": "assets/tik4.jpg"
+ },
+ {
+  "id": "fri-instagram",
+  "date": "2026-12-25",
+  "platform": "Instagram",
+  "hook": "The funding goes up when family is involved. Up to £15,000.",
+  "body": "Tuition funding up to £15,000 for couples and parents on our funded degree and HND routes. Classes two days a week, around childcare and work. February intake closing soon. Link in bio.",
+  "tags": [
+   "#Manchester",
+   "#FundedDegrees",
+   "#FamilyFirst",
+   "#FundingSupport"
+  ],
+  "img": "assets/day4.jpg"
+ },
+ {
+  "id": "fri-youtube",
+  "date": "2026-12-25",
+  "platform": "YouTube",
+  "hook": "Why couples and parents qualify for more funding. Up to £15,000.",
+  "body": "Our funded degree and HND routes offer tuition funding of up to £15,000 for couples or parents, with classes two days a week. February intake closing soon. Check your eligibility at funded-degrees-manchester.vercel.app",
+  "tags": [
+   "#Manchester",
+   "#FundingSupport"
+  ],
+  "img": "assets/yt4.jpg"
+ },
+ {
+  "id": "fri-facebook",
+  "date": "2026-12-25",
+  "platform": "Facebook",
+  "hook": "Family is not a barrier to study. In funding terms, it is an advantage.",
+  "body": "Applying as a couple or as a parent raises available tuition funding to £15,000 on our funded degree and HND routes. Classes run two days a week, Monday to Saturday, around childcare and work. February intake closing soon; Summer 2027 also open. Apply at https://funded-degrees-manchester.vercel.app",
+  "tags": [
+   "#Manchester",
+   "#FundedDegrees",
+   "#Families"
+  ],
+  "img": "assets/day4.jpg"
+ },
+ {
+  "id": "fri-x",
+  "date": "2026-12-25",
+  "platform": "X",
+  "hook": "Couples and parents: tuition funding rises to £15,000.",
+  "body": "Funded degrees and HNDs, classes two days a week. February closes soon. Apply: funded-degrees-manchester.vercel.app",
+  "tags": [
+   "#Manchester",
+   "#FundingSupport"
+  ],
+  "img": "assets/yt4.jpg"
+ },
+ {
+  "id": "fri-linkedin",
+  "date": "2026-12-25",
+  "platform": "LinkedIn",
+  "hook": "Higher education funding recognises family circumstances. Know the threshold.",
+  "body": "Couples and parents applying through our funded degree and HND routes can access tuition funding of up to £15,000, with classes two days a week, Monday to Saturday, built around childcare and employment. February intake closing soon; Summer 2027 open. Apply: https://funded-degrees-manchester.vercel.app",
+  "tags": [
+   "#Manchester",
+   "#AdultEducation",
+   "#WideningParticipation"
+  ],
+  "img": "assets/day4.jpg"
+ },
+ {
+  "id": "fri-whatsapp",
+  "date": "2026-12-25",
+  "platform": "WhatsApp",
+  "hook": "Couples and parents: funding up to £15,000.",
+  "body": "Funded degrees and HNDs, 2 days a week. February intake closing soon. Apply: funded-degrees-manchester.vercel.app",
+  "tags": [],
+  "img": "assets/day4.jpg"
+ }
+]
