@@ -7,8 +7,12 @@
 <meta name="description" content="Apply for BA, BSc (Hons), HND and HNC degree programmes with flexible study and funding up to £15,000. February and Summer 2027 intakes closing soon. Apply in 2 minutes and we'll call you back.">
 <meta property="og:title" content="Study a Degree Fully or Partially Funded">
 <meta property="og:description" content="BA & BSc (Hons), HND, HNC. Funding up to £11,000 single / £15,000 with children or as a couple. February and Summer 2027 intakes closing soon.">
-<meta property="og:image" content="https://ishaan199285-del.github.io/uni-funding-funnel/assets/flyer.jpg">
+<meta property="og:image" content="https://funded-degrees-manchester.vercel.app/assets/flyer_cccu.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://funded-degrees-manchester.vercel.app/">
+<meta name="theme-color" content="#6b1220">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<script src="app.js" defer></script>
 <style>
 :root{--maroon:#6b1220;--maroon2:#8a1c2d;--cream:#f7f1e6;--gold:#c9a227;--ink:#231a14;}
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -108,29 +112,183 @@ html{scroll-behavior:smooth;}
 @media(max-width:640px){#wabtn{width:58px;height:58px;left:16px;bottom:16px;}#wabtn svg{width:28px;height:28px;}}
 </style>
 
+<style id="v2css">
+/* ===== v2 additions: nav, banner, hero, finder, journeys, stories ===== */
+header.navhdr{padding:0;background:linear-gradient(180deg,var(--maroon),var(--maroon2));}
+.navwrap{max-width:960px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.brand{font-family:Georgia,serif;color:#f7e8b0;text-decoration:none;letter-spacing:.28em;font-size:1rem;font-weight:bold;white-space:nowrap;}
+#navbtn{display:none;margin-left:auto;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:8px 14px;font-size:.85rem;cursor:pointer;letter-spacing:.1em;text-transform:uppercase;}
+nav#navlinks{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap;}
+nav#navlinks a{color:#f3e9da;text-decoration:none;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;padding:8px 10px;border-radius:8px;transition:background .15s;}
+nav#navlinks a:hover{background:rgba(255,255,255,.12);color:#fff;}
+nav#navlinks a.navcta{background:var(--gold);color:var(--maroon);font-weight:bold;}
+nav#navlinks a.navcta:hover{background:#e0b53a;}
+@media(max-width:820px){
+  #navbtn{display:block;}
+  nav#navlinks{display:none;flex-basis:100%;flex-direction:column;padding:6px 0 10px;}
+  nav#navlinks.open{display:flex;}
+  nav#navlinks a{padding:12px 10px;font-size:.95rem;border-bottom:1px solid rgba(255,255,255,.08);}
+}
+/* announcement banner */
+.aband{background:linear-gradient(90deg,var(--maroon),var(--maroon2),var(--maroon));overflow:hidden;padding:11px 0;position:relative;}
+.atrack{display:inline-flex;white-space:nowrap;will-change:transform;animation:abandmove linear infinite;}
+.ahalf{display:inline-flex;}
+.aitem{display:inline-flex;align-items:center;font-family:Georgia,serif;font-size:15px;font-weight:bold;letter-spacing:3px;color:#fff;text-transform:uppercase;padding:0 22px;}
+.aitem .aarrow{color:var(--gold);margin-right:10px;font-size:16px;}
+@keyframes abandmove{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.aband.nomove .atrack{animation:none;}
+@media(prefers-reduced-motion:reduce){.aband .atrack{animation:none;}}
+/* hero slideshow */
+.hslide{position:absolute;inset:0;opacity:0;transition:opacity 1s ease;}
+.hslide.on{opacity:1;}
+.hslide video{width:100%;height:100%;object-fit:cover;filter:brightness(1.22) contrast(1.04) saturate(1.06);}
+.heroshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,16,20,.16) 0%,rgba(42,16,20,.22) 45%,rgba(42,16,20,.74) 100%);z-index:1;pointer-events:none;}
+.hero .wrap{z-index:2;}
+.hero-big{font-family:Georgia,'Times New Roman',serif;font-weight:bold;color:#fff;letter-spacing:.5px;text-shadow:0 2px 14px rgba(20,8,10,.55);}
+.hero-big em{display:block;font-style:normal;color:#f3d979;font-size:.72em;letter-spacing:2px;margin-top:8px;}
+.hero-sub{color:#fdf3e4;text-shadow:0 1px 6px rgba(20,8,10,.6);font-size:1.02rem;max-width:560px;}
+.heroctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:20px 0 4px;}
+.btn.gold{background:var(--gold);color:#4a2410;box-shadow:0 4px 14px rgba(201,162,39,.35);}
+.btn.gold:hover{background:#e0b53a;}
+.btn.ghost{background:rgba(255,255,255,.92);color:var(--maroon);border:2px solid var(--gold);}
+.heroctl{position:absolute;bottom:14px;left:0;right:0;z-index:3;display:flex;align-items:center;justify-content:center;gap:12px;}
+#hpause{background:rgba(0,0,0,.4);color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:50%;width:38px;height:38px;font-size:15px;cursor:pointer;backdrop-filter:blur(2px);}
+#hpause:hover{background:rgba(0,0,0,.6);}
+.hdots{display:flex;gap:7px;}
+.hdots button{width:9px;height:9px;border-radius:50%;border:none;background:rgba(255,255,255,.5);cursor:pointer;padding:0;}
+.hdots button.on{background:var(--gold);transform:scale(1.3);}
+@media(max-width:560px){.hero-big{font-size:1.9rem;}.heroctas .btn{width:100%;text-align:center;}}
+/* finder */
+.finder{background:linear-gradient(180deg,#fff 0%,var(--cream) 100%);padding:52px 0;border-bottom:1px solid #e8ddca;}
+.fstep h3{font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase;color:#7d5a1a;margin:18px 0 12px;}
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+@media(max-width:720px){.fgrid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:480px){.fgrid{grid-template-columns:1fr;}}
+.fcard{display:flex;flex-direction:column;align-items:flex-start;gap:8px;background:#fff;border:2px solid #eadfc9;border-radius:14px;padding:16px 14px;cursor:pointer;text-align:left;font-family:inherit;font-size:.95rem;color:var(--ink);transition:border-color .15s,transform .15s,box-shadow .15s;}
+.fcard:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 8px 18px rgba(107,18,32,.1);}
+.fcard .fic{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--maroon),var(--maroon2));display:flex;align-items:center;justify-content:center;}
+.fcard .fic svg{width:20px;height:20px;fill:#f3d979;}
+.fskipnote{font-size:.85rem;color:#8a7a66;margin-bottom:10px;}
+.fq{background:#fff;border:1px solid #eadfc9;border-radius:12px;padding:14px 16px;margin-bottom:10px;}
+.fqlabel{font-weight:bold;margin-bottom:8px;}
+.fqr{display:flex;gap:8px;flex-wrap:wrap;}
+.fchip{background:#fdf6e8;border:1.5px solid var(--gold);border-radius:22px;padding:8px 14px;font-family:inherit;font-size:.88rem;cursor:pointer;transition:background .12s;}
+.fchip:hover{background:#f7e8c6;}
+.fchip.picked{background:var(--maroon);color:#fff;border-color:var(--maroon);}
+.fskip{background:none;border:none;color:#8a7a66;font-size:.78rem;text-decoration:underline;cursor:pointer;margin-top:8px;font-family:inherit;}
+.fskip.done{color:#43a047;}
+.frec{background:#fff;border:1.5px solid #eadfc9;border-left:5px solid var(--maroon);border-radius:12px;padding:18px 20px;margin-bottom:14px;}
+.frec h4{color:var(--maroon);margin-bottom:6px;font-size:1.06rem;}
+.fmeta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px;}
+.fmeta span{background:#f7f1e6;border:1px solid #e8ddca;border-radius:20px;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:#7a6a55;padding:3px 10px;}
+.frec p{margin:6px 0;font-size:.93rem;}
+.fskills{color:#5c5347;}
+.fnext{color:#5c5347;}
+.ffund{font-size:.82rem;color:#8a7a66;background:#fdf6e8;border-radius:8px;padding:8px 10px;}
+.frec .btn{display:inline-block;margin-top:10px;}
+#fkind{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px;}
+#fkind button{background:#fff;border:1.5px solid var(--gold);border-radius:22px;padding:9px 15px;font-family:inherit;font-size:.88rem;cursor:pointer;}
+#fkind button.picked{background:var(--maroon);color:#fff;border-color:var(--maroon);}
+/* journeys */
+.journey{display:grid;grid-template-columns:1.2fr .8fr;gap:26px;align-items:center;padding:30px 0;border-bottom:1px dashed #e0d3bd;}
+.journey:last-of-type{border-bottom:none;}
+.journey:nth-child(even) .jtext{order:2;}
+.jtag{display:inline-block;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--maroon2);border:1.5px solid var(--maroon2);border-radius:20px;padding:4px 12px;margin-bottom:10px;}
+.jtag.gold-tag{color:#7d5a1a;border-color:var(--gold);background:#fdf6e8;}
+.journey h3{font-size:1.35rem;color:var(--maroon);margin-bottom:8px;}
+.journey p{font-size:.95rem;}
+.jchips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;}
+.jchips a{background:#fff;border:1.5px solid var(--gold);border-radius:22px;padding:6px 13px;font-size:.82rem;color:var(--maroon);text-decoration:none;}
+.jchips a:hover{background:#fdf6e8;}
+.jpic img{width:100%;border-radius:14px;box-shadow:0 10px 26px rgba(35,26,20,.14);height:230px;object-fit:cover;}
+@media(max-width:720px){.journey{grid-template-columns:1fr;}.journey:nth-child(even) .jtext{order:0;}.jpic{order:2;}.jpic img{height:170px;}}
+/* stories */
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+@media(max-width:820px){.sgrid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:480px){.sgrid{grid-template-columns:1fr;}}
+.scard{background:#fff;border:1.5px solid #eadfc9;border-radius:14px;padding:16px;font-size:.9rem;}
+.scard h4{color:var(--maroon);margin:6px 0;font-size:.98rem;}
+.stype{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:#8a7a66;border-bottom:1px solid #eee3d0;padding-bottom:6px;}
+/* form extras */
+.contactrow{display:flex;gap:14px;flex-wrap:wrap;}
+.contactrow .rad{display:flex;align-items:center;gap:6px;text-transform:none;letter-spacing:0;font-size:.92rem;color:var(--ink);margin:6px 0;}
+.privacy{font-size:.78rem;color:#8a7a66;margin-top:10px;text-align:center;}
+/* footer */
+footer{background:var(--maroon);color:#f3e9da;padding:26px 0;text-align:center;}
+.footnav{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:10px;}
+.footnav a{color:#f7e8b0;text-decoration:none;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;}
+.footinfo{font-size:.8rem;color:rgba(243,233,218,.8);}
+.footinfo a{color:#f7e8b0;}
+.footlinks{font-size:.78rem;margin-top:6px;color:rgba(243,233,218,.6);}
+.footlinks a{color:#f3d979;}
+
+</style>
+
 </head>
 <body>
-<div class="urgt">February intake — admission closing soon. Summer 2027 applications open.</div>
-<header><span>Undergraduate Programmes</span></header>
+<div class="aband" id="aband" role="region" aria-label="Admissions announcement"></div>
+<header class="navhdr">
+  <div class="navwrap">
+    <a class="brand" href="index.html">STUDENT&nbsp;HUB</a>
+    <button id="navbtn" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
+    <nav id="navlinks" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="#finder">Explore Your Future</a>
+      <a href="courses.html">Courses</a>
+      <a href="#showcase">Universities</a>
+      <a href="funding.html">Funding &amp; Support</a>
+      <a href="toolkit.html">Student Toolkit</a>
+      <a class="navcta" href="#apply">Apply / Enquire</a>
+    </nav>
+  </div>
+</header>
 
 <div class="hero">
-  <video class="herovid" autoplay muted loop playsinline preload="auto" poster="assets/hero_poster.jpg"><source src="assets/hero.mp4" type="video/mp4"></video>
-  <div class="herotint"></div>
-  <div class="wrap">
-    <h1>Study a Degree<br><em>Fully or Partially Funded</em></h1>
-    <p>BA &amp; BSc (Hons) &nbsp;|&nbsp; HND &nbsp;|&nbsp; HNC<br>A range of undergraduate programmes with flexible study options, designed to support your ambitions and career goals.</p>
-    <a class="btn" href="#apply">Apply Now — We'll Call You Back</a>
+  <div class="herostack" id="herostack"></div>
+  <div class="heroshade" aria-hidden="true"></div>
+  <div class="wrap herowrap">
+    <h1 class="hero-big">WHERE DO YOU WANT<br><em>YOUR LIFE TO GO NEXT?</em></h1>
+    <p class="hero-sub">Whether you're looking for a fresh start, a better career, a new business opportunity or the skills to take your ambitions further — discover what learning could make possible.</p>
+    <div class="heroctas">
+      <a class="btn gold" data-cta="hero_explore" href="#finder">EXPLORE YOUR NEXT STEP</a>
+      <a class="btn ghost" data-cta="hero_courses" href="courses.html">VIEW AVAILABLE COURSES</a>
+    </div>
     <div class="pillrow">
       <div class="pill">🎓 Flexible Study</div>
       <div class="pill">🗓 Classes Mon–Sat</div>
-      <div class="pill">💷 Funding Available</div>
+      <div class="pill">💣 Funding Available</div>
       <div class="pill">👨‍👩‍👧 Single, Couple or With Children</div>
       <div class="pill">✅ No Qualifications Needed*</div>
     </div>
   </div>
+  <div class="heroctl">
+    <button id="hpause" type="button" aria-label="Pause slideshow">⏸</button>
+    <div id="hdots" class="hdots" role="group" aria-label="Slideshow controls"></div>
+  </div>
 </div>
 
-  <section id="showcase" style="background:var(--cream);padding:44px 0;border-bottom:1px solid #e8ddca;">
+<section id="finder" class="finder" aria-labelledby="finderh">
+ <div class="wrap">
+  <h2 id="finderh">Your future doesn't have to look like your past.</h2>
+  <p class="sub">You don't need to know which course you need yet. Start by telling us what you'd like to achieve, and we'll help you explore the possibilities.</p>
+  <div class="fstep" id="fstep1"><h3>Step 1 · What would you like to achieve?</h3><div class="fgrid" id="fgrid"></div></div>
+  <div class="fstep" id="fstep2" hidden><h3>Step 2 · A little about you</h3><p class="fskipnote">Every question is optional — skip anything you'd rather not answer.</p><div id="fqwrap"></div></div>
+  <div class="fstep" id="fstep3" hidden><h3>Step 3 · Opportunities that fit what you told us</h3><div id="frecs"></div></div>
+  <div class="fstep" id="fstep4" hidden><h3>Step 4 · What would you like from us?</h3>
+    <p>Your answers come with you — you won't have to repeat anything.</p>
+    <div id="fkind">
+      <button type="button" data-kind="A callback">Request a callback</button>
+      <button type="button" data-kind="Course information">Course information</button>
+      <button type="button" data-kind="Funding guidance">Funding guidance</button>
+      <button type="button" data-kind="Eligibility check">Eligibility question</button>
+      <button type="button" data-kind="Admissions conversation">Admissions conversation</button>
+    </div>
+    <a class="btn" href="#apply">Continue to your application ↓</a>
+  </div>
+ </div>
+</section>
+
+<section id="showcase" style="background:var(--cream);padding:44px 0;border-bottom:1px solid #e8ddca;">
     <div class="wrap">
       <h2>One Prospectus, Four Established Institutions</h2>
       <p class="sub">Your degree is awarded by a recognised UK university — here's who stands behind each route.</p>
@@ -224,6 +382,66 @@ html{scroll-behavior:smooth;}
   </div>
 </section>
 
+<section id="journeys" aria-label="Student journeys">
+ <div class="wrap">
+  <h2>Five different starting points. Which one sounds like you?</h2>
+  <p class="sub">Real ambitions look different for everyone. Find yours, see the courses built for it.</p>
+
+  <div class="journey" id="j-fresh">
+    <div class="jtext"><span class="jtag">SECOND-CHANCE LEARNERS</span><h3>Your past doesn't have to decide your future.</h3>
+      <p>School wasn't the end of your story \u2014 it just measured the wrong things. Our HND routes need no formal qualifications if you have 2+ years of work experience (we just ask for proof), and every degree route starts from a foundation year. Study just 2 days a week, with support at every step of enrolment.</p>
+      <div class="jchips"><a href="courses.html?q=HND%20in%20Business">HND in Business</a><a href="courses.html?q=Healthcare">Healthcare Practice HNC/HND</a><a href="courses.html?q=Psychology">Psychology with Counselling</a></div>
+      <a class="btn" href="#finder">Start with your ambition \u2192</a></div>
+    <div class="jpic"><img src="assets/tik3.jpg" alt="Adult learner studying at home" width="640" height="480"></div>
+  </div>
+
+  <div class="journey" id="j-founder">
+    <div class="jtext"><span class="jtag gold-tag">ASPIRING ENTREPRENEURS</span><h3>Stop thinking about starting. Start building.</h3>
+      <p>A business idea needs more than motivation \u2014 it needs planning, financial literacy and the operational know-how to survive year two. Our entrepreneurship and business programmes teach exactly that, and our <a href="toolkit.html">Student Toolkit</a> carries Start Up Loans and GOV.UK business support resources for when you're ready to launch.</p>
+      <div class="jchips"><a href="courses.html?q=Entrepreneurship">Global Business and Entrepreneurship BA</a><a href="courses.html?q=HND%20in%20Business">HND in Business</a><a href="courses.html?q=AI%20in%20Business">AI in Business BSc</a></div>
+      <a class="btn" href="#finder">Map my business route \u2192</a></div>
+    <div class="jpic"><img src="assets/day4.jpg" alt="Student planning a business on a laptop" width="640" height="480"></div>
+  </div>
+
+  <div class="journey" id="j-owner">
+    <div class="jtext"><span class="jtag">BUSINESS OWNERS</span><h3>You've built something. Now take it further.</h3>
+      <p>You already know how to work. Now add the levers that scale: financial management, leadership, digital technology and operations. Study 2 days a week around the business, and apply what you learn the same week you learn it.</p>
+      <div class="jchips"><a href="courses.html?q=Global%20Business%20Management">Global Business Management BA</a><a href="courses.html?q=Accounting">Accounting &amp; Financial Management BSc</a><a href="courses.html?q=HND%20in%20Business">HND in Business</a></div>
+      <a class="btn" href="#finder">Grow on my terms \u2192</a></div>
+    <div class="jpic"><img src="assets/day6.jpg" alt="Business owner working on accounts" width="640" height="480"></div>
+  </div>
+
+  <div class="journey" id="j-career">
+    <div class="jtext"><span class="jtag gold-tag">CAREER PROGRESSION</span><h3>Your next promotion could start here.</h3>
+      <p>If you're the person who gets things done but keep getting passed over for the title, a formal qualification changes the conversation. Project management, accounting and financial management, digital skills \u2014 studied around your job.</p>
+      <div class="jchips"><a href="courses.html?q=Project%20Management">Project Management BA</a><a href="courses.html?q=Accounting">Accounting &amp; Financial Management BSc</a><a href="courses.html?q=Digital%20Technologies">Digital Technologies HND</a></div>
+      <a class="btn" href="#finder">Aim for the next step \u2192</a></div>
+    <div class="jpic"><img src="assets/day2.jpg" alt="Professional reviewing plans" width="640" height="480"></div>
+  </div>
+
+  <div class="journey" id="j-skills">
+    <div class="jtext"><span class="jtag">PRACTICAL SKILLS &amp; CAREER CHANGERS</span><h3>Learn a skill. Build a career. Create your own opportunities.</h3>
+      <p>Construction management, healthcare practice, digital technologies \u2014 sectors that keep hiring and that you can build a trade or a business on. Qualify in two years on an HND route, or take the full honours degree path.</p>
+      <div class="jchips"><a href="courses.html?q=Construction">Construction Management</a><a href="courses.html?q=Healthcare">Healthcare Practice HNC/HND</a><a href="courses.html?q=Digital%20Technologies">Digital Technologies HND</a></div>
+      <a class="btn" href="#finder">Find my practical route \u2192</a></div>
+    <div class="jpic"><img src="assets/day5.jpg" alt="Practical skills training" width="640" height="480"></div>
+  </div>
+ </div>
+</section>
+
+<section id="stories" class="alt" aria-labelledby="storyh">
+ <div class="wrap">
+  <h2 id="storyh">REAL AMBITIONS. DIFFERENT JOURNEYS.</h2>
+  <p class="sub">Illustrative scenarios showing where these routes can lead \u2014 not real student stories. Your journey starts with one enquiry.</p>
+  <div class="sgrid">
+    <div class="scard"><p class="stype">Illustrative scenario</p><h4>"I left school at 16. At 31 I'm starting a degree."</h4><p>Worked retail since leaving school. Two years' experience counted towards an HND route \u2014 no A-Levels, 2 days a week, funding checked at the first callback.</p></div>
+    <div class="scard"><p class="stype">Illustrative scenario</p><h4>"The idea was there. The plan wasn't."</h4><p>Wanted to launch a food business. Started a Global Business &amp; Entrepreneurship route to build the plan properly \u2014 and used our toolkit to research Start Up Loans.</p></div>
+    <div class="scard"><p class="stype">Illustrative scenario</p><h4>"From site labourer to site manager."</h4><p>Ten years on sites. The HND in Construction Management turned that experience into a management credential in two years, around existing shifts.</p></div>
+    <div class="scard"><p class="stype">Illustrative scenario</p><h4>"Back to education with two kids at home."</h4><p>Parent of two. Couple/parent funding figures, Childcare Grant guidance and a Mon\u2013Sat timetable made the maths finally work.</p></div>
+  </div>
+ </div>
+</section>
+
 <section class="alt" id="apply">
     <section id="checker" style="background:#fff;border-top:1px solid #e8ddca;border-bottom:1px solid #e8ddca;padding:48px 0;">
     <div class="wrap">
@@ -270,6 +488,8 @@ html{scroll-behavior:smooth;}
       <input type="hidden" name="access_key" value="f89e032a-2799-4616-a9dd-41bf5c662c25">
       <input type="hidden" name="subject" value="New degree funding enquiry — call them back">
       <input type="hidden" name="from_name" value="Uni Funding Funnel">
+      <input type="hidden" name="Ambition" value="" id="fAmbition">
+      <input type="hidden" name="Finder notes" value="" id="fNotes">
       <input type="hidden" name="redirect" value="https://funded-degrees-manchester.vercel.app/?thanks=1">
       <input type="checkbox" name="botcheck" style="display:none">
       <div class="row2">
@@ -277,6 +497,12 @@ html{scroll-behavior:smooth;}
         <div><label>Phone number *</label><input type="tel" name="phone" required></div>
       </div>
       <label>Email *</label><input type="email" name="email" required>
+      <label>Preferred contact method *</label>
+      <div class="contactrow">
+        <label class="rad"><input type="radio" name="Preferred contact" value="Phone call" required> Phone call</label>
+        <label class="rad"><input type="radio" name="Preferred contact" value="Email"> Email</label>
+        <label class="rad"><input type="radio" name="Preferred contact" value="WhatsApp"> WhatsApp</label>
+      </div>
       <label>Course you're interested in *</label>
       <select name="course" required>
         <option value="">Choose a course…</option>
@@ -313,10 +539,11 @@ html{scroll-behavior:smooth;}
       <textarea name="message" placeholder="Best time to call, questions about funding…"></textarea>
       <button class="btn submit" type="submit">Send My Application →</button>
     </form>
+    <p class="privacy">Your details are used only to contact you about your enquiry. Our <a href="funding.html">funding and support pages</a> explain your options in full before you decide.</p>
   </div>
 </section>
 
-  <div class="unimq" aria-hidden="true"><div class="track"><span>Canterbury Christ Church University</span><span class="sep">&#9670;</span><span>Bath Spa University</span><span class="sep">&#9670;</span><span>Pearson BTEC</span><span class="sep">&#9670;</span><span>University of Suffolk</span><span class="sep">&#9670;</span><span>Canterbury Christ Church University</span><span class="sep">&#9670;</span><span>Bath Spa University</span><span class="sep">&#9670;</span><span>Pearson BTEC</span><span class="sep">&#9670;</span><span>University of Suffolk</span><span class="sep">&#9670;</span></div></div>
+  <div class="unimq aria-hidden="true"><div class="track"><span>Canterbury Christ Church University</span><span class="sep">&#9670;</span><span>Bath Spa University</span><span class="sep">&#9670;</span><span>Pearson BTEC</span><span class="sep">&#9670;</span><span>University of Suffolk</span><span class="sep">&#9670;</span><span>Canterbury Christ Church University</span><span class="sep">&#9670;</span><span>Bath Spa University</span><span class="sep">&#9670;</span><span>Pearson BTEC</span><span class="sep">&#9670;</span><span>University of Suffolk</span><span class="sep">&#9670;</span></div></div>
 <section id="campuslife">
   <div class="wrap">
     <h2>Life on Campus</h2>
@@ -333,7 +560,15 @@ html{scroll-behavior:smooth;}
   </div>
 </section>
 
-<footer><div class="wrap">Undergraduate degree &amp; funding enquiries · February & Summer 2027 intakes · Classes Mon–Sat</div></footer>
+<footer>
+  <div class="wrap">
+    <nav class="footnav" aria-label="Footer">
+      <a href="index.html">Home</a><a href="courses.html">Courses</a><a href="funding.html">Funding &amp; Support</a><a href="toolkit.html">Student Toolkit</a><a href="#finder">Explore Your Future</a><a href="#apply">Apply</a>
+    </nav>
+    <p class="footinfo">Undergraduate degree &amp; funding enquiries · February &amp; Summer 2027 intakes · Classes Mon–Sat · <a href="https://wa.me/447933858186" rel="noopener">WhatsApp us</a></p>
+    <p class="footlinks"><a href="funded-degrees-manchester.html">Funded degrees in Manchester — guide</a> · <a href="hnd-without-gcses.html">HND without GCSEs</a> · <a href="courses-and-fees.html">Courses &amp; funding</a></p>
+  </div>
+</footer>
 <script>
 (function(){
 var L={A:[["Mon",585,915,"day"],["Tue",585,915,"day"]],B:[["Wed",585,915,"day"],["Thu",585,915,"day"]],C:[["Mon",1080,1260,"eve"],["Tue",1080,1260,"eve"],["Wed",1080,1260,"eve"]],E:[["Fri",585,855,"day"],["Sat",585,855,"day"]],G:[["Fri",960,1260,"eve"],["Sat",585,915,"day"]],K:[["Thu",990,1260,"eve"],["Fri",990,1260,"eve"]],N:[["Mon",900,1080,"day"],["Sun",600,960,"day"]]};
@@ -455,6 +690,7 @@ var KB=[
 {k:['course','degree','hnd','hnc','study','business','psychology','computing','tourism','accounting','construction','project management','what can i do'],a:'We run 4-year BA &amp; BSc (Hons) degrees like Accounting &amp; Financial Management, Construction Management, AI in Business, Business and Tourism, Global Business, Computing, Project Management, Applied Business Psychology and Psychology with Counselling — plus 2-year GBS HND/HNC courses in Business, Healthcare Practice, Digital Technologies and Construction.'},
 {k:['class time','timetable','when are class','what time','schedule','which day','monday','saturday','hours a week','how many days'],a:'Classes run Monday to Saturday and you only study <b>2 days a week for 4 hours</b>, so it fits around work and family. Scroll up to Class Times at a Glance to see the full timetable, or apply and we\'ll match you to the best group.'+applyBtn()},
 {k:['campus','where','location','london','birmingham','manchester','leeds','greenford','address'],a:'We run classes at East London, Greenford, Birmingham, Manchester and Leeds. Apply with your details and we\'ll match you to the nearest campus.'+applyBtn()},
+{k:['toolkit','resource','calculator','budget','repayment','cv','careers advice','start up loan','business plan'],a:'There\'s a whole <b><a href="toolkit.html" target="_blank">Student Toolkit</a></b> on the site: funding calculators, official Student Finance England guidance, careers resources and business start-up support. It\'s free to use, no sign-up needed.'},
 {k:['intake','february','summer','january','when does it start','start date','when can i start','closing'],a:'The <b>February intake is closing soon</b>, and Summer 2027 applications are already open. Get your application in now to secure your place.'+applyBtn()},
 {k:['age','how old','international','visa','eligib','can i do it','am i eligible'],a:'Eligibility depends on your circumstances, so the quickest way to know for sure is to send an application. It\'s free, takes 2 minutes, and the team will call you back with an answer.'+applyBtn()},
 {k:['call','phone','contact','speak','talk to someone','email'],a:'Once you send the Apply form with your number, the team will call you back to walk through your options. That\'s the fastest way to speak to someone.'+applyBtn()},
@@ -495,10 +731,4 @@ document.getElementById('fox').addEventListener('click',function(){panel.classLi
 })();
 </script>
 </body>
-</html><p style="font-size:12.5px;color:#a08c72;margin:10px 0 0;"><a href="funded-degrees-manchester.html" style="color:#8a1c2d;">Funded degrees in Manchester — guide</a> · <a href="hnd-without-gcses.html" style="color:#8a1c2d;">HND without GCSEs</a> · <a href="courses-and-fees.html" style="color:#8a1c2d;">Courses &amp; funding</a></p>
-    <meta property="og:title" content="Study a Degree Fully or Partially Funded — February & Summer 2027 Intakes">
-<meta property="og:description" content="Funded undergraduate degrees near Manchester. No qualifications needed for HND routes with 2+ years' work experience. Funding up to £11,000 single, £15,000 with children or as a couple. Apply in 2 minutes.">
-<meta property="og:image" content="https://funded-degrees-manchester.vercel.app/assets/flyer.jpg">
-<meta property="og:url" content="https://funded-degrees-manchester.vercel.app">
-<meta property="og:type" content="website">
-
+</html>

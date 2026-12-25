@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Toolkit — Funding, Careers &amp; Study Resources | Student Hub</title>
+<meta name="description" content="Working budget calculators plus official resources: Student Finance England, careers advice, business start-up support, study skills, wellbeing and student discounts.">
+<link rel="canonical" href="https://funded-degrees-manchester.vercel.app/toolkit.html">
+<meta property="og:title" content="Your Student Toolkit | Student Hub">
+<meta property="og:description" content="Funding calculators, official Student Finance England guidance, careers and business resources, study support and student discounts.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://funded-degrees-manchester.vercel.app/toolkit.html">
+<meta name="theme-color" content="#6b1220">
+<link rel="sitemap" type="application/xml" href="/sitemap.xml">
+<style>
+:root{--maroon:#6b1220;--maroon2:#8a1c2d;--cream:#f7f1e6;--gold:#c9a227;--ink:#231a14;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:Georgia,'Times New Roman',serif;background:var(--cream);color:var(--ink);line-height:1.55;}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px;}
+h1,h2,h3{color:var(--maroon);}
+h2{font-size:1.6rem;}h3{font-size:1.15rem;}
+section{padding:44px 0;}
+.sub{color:#7a6a55;margin-bottom:18px;}
+.btn{display:inline-block;background:var(--maroon);color:#fff;text-decoration:none;border:none;border-radius:28px;padding:12px 26px;font-size:.95rem;letter-spacing:.04em;cursor:pointer;font-family:inherit;font-weight:bold;transition:background .15s;}
+.btn:hover{background:var(--maroon2);}
+.alt{background:#fff;border-top:1px solid #e8ddca;border-bottom:1px solid #e8ddca;}
+.note{font-size:.8rem;color:#8a7a66;}
+.hero-lite{background:linear-gradient(180deg,var(--maroon),var(--maroon2));color:#fff;padding:40px 0;text-align:center;}
+.hero-lite h1{color:#fff;font-size:1.9rem;}
+.hero-lite p{color:#f3e9da;max-width:640px;margin:10px auto 0;}
+/* ===== v2 additions: nav, banner, hero, finder, journeys, stories ===== */
+header.navhdr{padding:0;background:linear-gradient(180deg,var(--maroon),var(--maroon2));}
+.navwrap{max-width:960px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.brand{font-family:Georgia,serif;color:#f7e8b0;text-decoration:none;letter-spacing:.28em;font-size:1rem;font-weight:bold;white-space:nowrap;}
+#navbtn{display:none;margin-left:auto;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:8px 14px;font-size:.85rem;cursor:pointer;letter-spacing:.1em;text-transform:uppercase;}
+nav#navlinks{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap;}
+nav#navlinks a{color:#f3e9da;text-decoration:none;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;padding:8px 10px;border-radius:8px;transition:background .15s;}
+nav#navlinks a:hover{background:rgba(255,255,255,.12);color:#fff;}
+nav#navlinks a.navcta{background:var(--gold);color:var(--maroon);font-weight:bold;}
+nav#navlinks a.navcta:hover{background:#e0b53a;}
+@media(max-width:820px){
+  #navbtn{display:block;}
+  nav#navlinks{display:none;flex-basis:100%;flex-direction:column;padding:6px 0 10px;}
+  nav#navlinks.open{display:flex;}
+  nav#navlinks a{padding:12px 10px;font-size:.95rem;border-bottom:1px solid rgba(255,255,255,.08);}
+}
+/* announcement banner */
+.aband{background:linear-gradient(90deg,var(--maroon),var(--maroon2),var(--maroon));overflow:hidden;padding:11px 0;position:relative;}
+.atrack{display:inline-flex;white-space:nowrap;will-change:transform;animation:abandmove linear infinite;}
+.ahalf{display:inline-flex;}
+.aitem{display:inline-flex;align-items:center;font-family:Georgia,serif;font-size:15px;font-weight:bold;letter-spacing:3px;color:#fff;text-transform:uppercase;padding:0 22px;}
+.aitem .aarrow{color:var(--gold);margin-right:10px;font-size:16px;}
+@keyframes abandmove{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.aband.nomove .atrack{animation:none;}
+@media(prefers-reduced-motion:reduce){.aband .atrack{animation:none;}}
+/* hero slideshow */
+.hslide{position:absolute;inset:0;opacity:0;transition:opacity 1s ease;}
+.hslide.on{opacity:1;}
+.hslide video{width:100%;height:100%;object-fit:cover;filter:brightness(1.22) contrast(1.04) saturate(1.06);}
+.heroshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,16,20,.16) 0%,rgba(42,16,20,.22) 45%,rgba(42,16,20,.74) 100%);z-index:1;pointer-events:none;}
+.hero .wrap{z-index:2;}
+.hero-big{font-family:Georgia,'Times New Roman',serif;font-weight:bold;color:#fff;letter-spacing:.5px;text-shadow:0 2px 14px rgba(20,8,10,.55);}
+.hero-big em{display:block;font-style:normal;color:#f3d979;font-size:.72em;letter-spacing:2px;margin-top:8px;}
+.hero-sub{color:#fdf3e4;text-shadow:0 1px 6px rgba(20,8,10,.6);font-size:1.02rem;max-width:560px;}
+.heroctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:20px 0 4px;}
+.btn.gold{background:var(--gold);color:#4a2410;box-shadow:0 4px 14px rgba(201,162,39,.35);}
+.btn.gold:hover{background:#e0b53a;}
+.btn.ghost{background:rgba(255,255,255,.92);color:var(--maroon);border:2px solid var(--gold);}
+.heroctl{position:absolute;bottom:14px;left:0;right:0;z-index:3;display:flex;align-items:center;justify-content:center;gap:12px;}
+#hpause{background:rgba(0,0,0,.4);color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:50%;width:38px;height:38px;font-size:15px;cursor:pointer;backdrop-filter:blur(2px);}
+#hpause:hover{background:rgba(0,0,0,.6);}
+.hdots{display:flex;gap:7px;}
+.hdots button{width:9px;height:9px;border-radius:50%;border:none;background:rgba(255,255,255,.5);cursor:pointer;padding:0;}
+.hdots button.on{background:var(--gold);transform:scale(1.3);}
+@media(max-width:560px){.hero-big{font-size:1.9rem;}.heroctas .btn{width:100%;text-align:center;}}
+/* finder */
+.finder{background:linear-gradient(180deg,#fff 0%,var(--cream) 100%);padding:52px 0;border-bottom:1px solid #e8ddca;}
+.fstep h3{font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase;color:#7d5a1a;margin:18px 0 12px;}
+.fgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+@media(max-width:720px){.fgrid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:480px){.fgrid{grid-template-columns:1fr;}}
+.fcard{display:flex;flex-direction:column;align-items:flex-start;gap:8px;background:#fff;border:2px solid #eadfc9;border-radius:14px;padding:16px 14px;cursor:pointer;text-align:left;font-family:inherit;font-size:.95rem;color:var(--ink);transition:border-color .15s,transform .15s,box-shadow .15s;}
+.fcard:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 8px 18px rgba(107,18,32,.1);}
+.fcard .fic{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--maroon),var(--maroon2));display:flex;align-items:center;justify-content:center;}
+.fcard .fic svg{width:20px;height:20px;fill:#f3d979;}
+.fskipnote{font-size:.85rem;color:#8a7a66;margin-bottom:10px;}
+.fq{background:#fff;border:1px solid #eadfc9;border-radius:12px;padding:14px 16px;margin-bottom:10px;}
+.fqlabel{font-weight:bold;margin-bottom:8px;}
+.fqr{display:flex;gap:8px;flex-wrap:wrap;}
+.fchip{background:#fdf6e8;border:1.5px solid var(--gold);border-radius:22px;padding:8px 14px;font-family:inherit;font-size:.88rem;cursor:pointer;transition:background .12s;}
+.fchip:hover{background:#f7e8c6;}
+.fchip.picked{background:var(--maroon);color:#fff;border-color:var(--maroon);}
+.fskip{background:none;border:none;color:#8a7a66;font-size:.78rem;text-decoration:underline;cursor:pointer;margin-top:8px;font-family:inherit;}
+.fskip.done{color:#43a047;}
+.frec{background:#fff;border:1.5px solid #eadfc9;border-left:5px solid var(--maroon);border-radius:12px;padding:18px 20px;margin-bottom:14px;}
+.frec h4{color:var(--maroon);margin-bottom:6px;font-size:1.06rem;}
+.fmeta{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px;}
+.fmeta span{background:#f7f1e6;border:1px solid #e8ddca;border-radius:20px;font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:#7a6a55;padding:3px 10px;}
+.frec p{margin:6px 0;font-size:.93rem;}
+.fskills{color:#5c5347;}
+.fnext{color:#5c5347;}
+.ffund{font-size:.82rem;color:#8a7a66;background:#fdf6e8;border-radius:8px;padding:8px 10px;}
+.frec .btn{display:inline-block;margin-top:10px;}
+#fkind{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px;}
+#fkind button{background:#fff;border:1.5px solid var(--gold);border-radius:22px;padding:9px 15px;font-family:inherit;font-size:.88rem;cursor:pointer;}
+#fkind button.picked{background:var(--maroon);color:#fff;border-color:var(--maroon);}
+/* journeys */
+.journey{display:grid;grid-template-columns:1.2fr .8fr;gap:26px;align-items:center;padding:30px 0;border-bottom:1px dashed #e0d3bd;}
+.journey:last-of-type{border-bottom:none;}
+.journey:nth-child(even) .jtext{order:2;}
+.jtag{display:inline-block;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--maroon2);border:1.5px solid var(--maroon2);border-radius:20px;padding:4px 12px;margin-bottom:10px;}
+.jtag.gold-tag{color:#7d5a1a;border-color:var(--gold);background:#fdf6e8;}
+.journey h3{font-size:1.35rem;color:var(--maroon);margin-bottom:8px;}
+.journey p{font-size:.95rem;}
+.jchips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0;}
+.jchips a{background:#fff;border:1.5px solid var(--gold);border-radius:22px;padding:6px 13px;font-size:.82rem;color:var(--maroon);text-decoration:none;}
+.jchips a:hover{background:#fdf6e8;}
+.jpic img{width:100%;border-radius:14px;box-shadow:0 10px 26px rgba(35,26,20,.14);height:230px;object-fit:cover;}
+@media(max-width:720px){.journey{grid-template-columns:1fr;}.journey:nth-child(even) .jtext{order:0;}.jpic{order:2;}.jpic img{height:170px;}}
+/* stories */
+.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+@media(max-width:820px){.sgrid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:480px){.sgrid{grid-template-columns:1fr;}}
+.scard{background:#fff;border:1.5px solid #eadfc9;border-radius:14px;padding:16px;font-size:.9rem;}
+.scard h4{color:var(--maroon);margin:6px 0;font-size:.98rem;}
+.stype{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:#8a7a66;border-bottom:1px solid #eee3d0;padding-bottom:6px;}
+/* form extras */
+.contactrow{display:flex;gap:14px;flex-wrap:wrap;}
+.contactrow .rad{display:flex;align-items:center;gap:6px;text-transform:none;letter-spacing:0;font-size:.92rem;color:var(--ink);margin:6px 0;}
+.privacy{font-size:.78rem;color:#8a7a66;margin-top:10px;text-align:center;}
+/* footer */
+footer{background:var(--maroon);color:#f3e9da;padding:26px 0;text-align:center;}
+.footnav{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:10px;}
+.footnav a{color:#f7e8b0;text-decoration:none;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;}
+.footinfo{font-size:.8rem;color:rgba(243,233,218,.8);}
+.footinfo a{color:#f7e8b0;}
+.footlinks{font-size:.78rem;margin-top:6px;color:rgba(243,233,218,.6);}
+.footlinks a{color:#f3d979;}
+
+.tsearch{width:100%;max-width:440px;padding:11px 16px;border:2px solid var(--gold);border-radius:26px;font-family:inherit;font-size:.95rem;display:block;margin:12px 0;}
+.tcats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
+.tcats button{background:#fff;border:1.5px solid var(--gold);border-radius:22px;padding:8px 14px;font-family:inherit;font-size:.85rem;cursor:pointer;}
+.tcats button.on{background:var(--maroon);color:#fff;border-color:var(--maroon);}
+.tgroup h3{margin:22px 0 10px;color:var(--maroon2);}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+@media(max-width:760px){.tgrid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:500px){.tgrid{grid-template-columns:1fr;}}
+.tcard{background:#fff;border:1.5px solid #eadfc9;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px;font-size:.88rem;position:relative;}
+.tcard b{font-size:.95rem;color:var(--maroon);}
+.tcard .prov{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:#8a7a66;}
+.tcard a{color:var(--maroon2);font-weight:bold;text-decoration:none;}
+.tcard a:hover{text-decoration:underline;}
+.tcard .meta{display:flex;justify-content:space-between;align-items:center;font-size:.72rem;color:#8a7a66;margin-top:auto;}
+.bmk{background:none;border:none;cursor:pointer;font-size:1rem;padding:2px;}
+.bmk.on{color:var(--gold);}
+.popbadge{position:absolute;top:-9px;right:12px;background:var(--maroon);color:#fff;font-size:.62rem;font-weight:bold;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:12px;}
+.fcalc{background:#fff;border:1.5px solid #eadfc9;border-radius:14px;padding:20px;margin-bottom:14px;}
+.fcalc h3{margin-bottom:4px;}
+.fcalc .row{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0;}
+.fcalc label{display:flex;flex-direction:column;gap:3px;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:#7a6a55;flex:1;min-width:130px;}
+.fcalc input,.fcalc select{font-family:inherit;font-size:.95rem;padding:9px 10px;border:1.5px solid #d8c9a8;border-radius:8px;width:100%;}
+.fcalc button{background:var(--maroon);color:#fff;border:none;border-radius:24px;padding:11px 22px;font-family:inherit;font-weight:bold;cursor:pointer;margin-top:6px;}
+.cout{margin-top:12px;background:#fdf6e8;border:1px solid var(--gold);border-radius:10px;padding:12px 14px;font-size:.92rem;display:none;}
+.big{font-size:1.5rem;color:var(--maroon);font-weight:bold;}
+table.cc{width:100%;border-collapse:collapse;background:#fff;font-size:.85rem;margin-top:10px;}
+table.cc th,table.cc td{border:1px solid #e8ddca;padding:7px 9px;text-align:left;}
+</style>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="navhdr">
+  <div class="navwrap">
+    <a class="brand" href="index.html">STUDENT&nbsp;HUB</a>
+    <button id="navbtn" type="button" aria-expanded="false" aria-controls="navlinks">Menu</button>
+    <nav id="navlinks" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="index.html#finder">Explore Your Future</a>
+      <a href="courses.html">Courses</a>
+      <a href="index.html#showcase">Universities</a>
+      <a href="funding.html">Funding &amp; Support</a>
+      <a href="toolkit.html">Student Toolkit</a>
+      <a class="navcta" href="index.html#apply">Apply / Enquire</a>
+    </nav>
+  </div>
+</header>
+<div class="aband" id="aband" role="region" aria-label="Admissions announcement"></div>
+<div class="hero-lite">
+  <div class="wrap"><h1>Your Student Toolkit</h1><p>Useful tools, financial guidance and student resources to help you make informed decisions before, during and after your studies.</p></div>
+</div>
+<section>
+ <div class="wrap">
+  <input class="tsearch" id="tq" type="search" placeholder="Search the toolkit… e.g. childcare, CV, start up loan" aria-label="Search resources">
+  <div class="tcats" id="tcats" role="group" aria-label="Filter by category"></div>
+  <p class="note" style="margin-bottom:10px">☆ = bookmarked on your device · external links open the official provider in a new tab.</p>
+  <div id="thub"></div>
+ </div>
+</section>
+<section class="alt" id="calculators">
+ <div class="wrap">
+  <h2>Financial calculators that actually calculate</h2>
+  <p class="sub">All figures are illustrative estimates — your real entitlement depends on your course, income and current rules.</p>
+  <div class="fcalc" id="calc-budget">
+    <h3>Maintenance Budget Planner</h3>
+    <p class="note">Work out what's left each month once the essentials are paid.</p>
+    <div class="row">
+      <label>Monthly income (£)<input type="number" id="b_income" min="0" value="1200"></label>
+      <label>Accommodation (£)<input type="number" id="b_rent" min="0" value="550"></label>
+      <label>Food (£)<input type="number" id="b_food" min="0" value="220"></label>
+    </div>
+    <div class="row">
+      <label>Travel (£)<input type="number" id="b_travel" min="0" value="90"></label>
+      <label>Bills &amp; phone (£)<input type="number" id="b_bills" min="0" value="120"></label>
+      <label>Childcare (£)<input type="number" id="b_child" min="0" value="0"></label>
+      <label>Other (£)<input type="number" id="b_other" min="0" value="80"></label>
+    </div>
+    <button type="button" data-calc="budget">Calculate my balance</button>
+    <div class="cout" id="b_out"></div>
+  </div>
+  <div class="fcalc" id="calc-living">
+    <h3>Student Living Cost Calculator</h3>
+    <p class="note">Compare income and spending, then see your monthly surplus or shortfall across a 9-month study year.</p>
+    <div class="row">
+      <label>Monthly money in — loans, wages, support (£)<input type="number" id="l_in" min="0" value="1100"></label>
+      <label>Monthly money out — everything (£)<input type="number" id="l_out" min="0" value="980"></label>
+    </div>
+    <button type="button" data-calc="living">Compare income &amp; costs</button>
+    <div class="cout" id="l_outbox"></div>
+  </div>
+  <div class="fcalc" id="calc-repay">
+    <h3>Student Finance Repayment Estimator</h3>
+    <p class="note">Illustrative only. Actual repayments depend on your loan plan, income and current regulations — check <a href="https://www.gov.uk/repaying-your-student-loan/what-you-pay" target="_blank" rel="noopener">GOV.UK</a>. Thresholds verified 25 Dec 2026.</p>
+    <div class="row">
+      <label>Repayment plan<select id="r_plan"><option value="1">Plan 1 (threshold £26,900)</option><option value="2" selected>Plan 2 (threshold £29,385)</option><option value="4">Plan 4 (threshold £33,795)</option><option value="5">Plan 5 (threshold £25,000)</option><option value="pg">Postgraduate Loan (threshold £21,000)</option></select></label>
+      <label>Expected salary (£/yr)<input type="number" id="r_sal" min="0" value="30000"></label>
+    </div>
+    <button type="button" data-calc="repay">Estimate my repayment</button>
+    <div class="cout" id="r_out"></div>
+  </div>
+  <div class="fcalc" id="calc-compare">
+    <h3>Course Cost Comparison</h3>
+    <p class="note">Compare up to three courses side by side. Exact tuition fees are confirmed at enrolment — the funding figures are prospectus maxima, not course-specific prices.</p>
+    <div class="row" style="flex-direction:column;gap:8px">
+      <label>Course 1<select id="cc1" class="ccsel"></select></label>
+      <label>Course 2<select id="cc2" class="ccsel"></select></label>
+      <label>Course 3<select id="cc3" class="ccsel"></select></label>
+    </div>
+    <button type="button" data-calc="compare">Compare courses</button>
+    <div class="cout" id="cc_out"></div>
+  </div>
+ </div>
+</section>
+<script>
+var RESOURCES=[{"title": "Student Finance England — overview", "desc": "Everything government-funded in one place: what you can get and how to apply.", "url": "https://www.gov.uk/student-finance", "cat": "Funding", "prov": "GOV.UK / Student Finance England", "badge": "pop", "ver": "Verified 25 Dec 2026"}, {"title": "Eligibility checker", "desc": "Check if you qualify before you plan around funding.", "url": "https://www.gov.uk/student-finance/who-qualifies", "cat": "Funding", "prov": "GOV.UK", "badge": "pop", "ver": "Verified 25 Dec 2026"}, {"title": "Student finance calculator", "desc": "Official estimate of your Maintenance Loan in minutes.", "url": "https://www.gov.uk/student-finance-calculator", "cat": "Funding", "prov": "GOV.UK", "badge": "", "ver": "Verified 25 Dec 2026"}, {"title": "Childcare Grant", "desc": "Help with childcare costs for full-time students with children.", "url": "https://www.gov.uk/childcare-grant", "cat": "Funding", "prov": "GOV.UK", "badge": "", "ver": "Verified 25 Dec 2026"}, {"title": "Parents' Learning Allowance", "desc": "Extra help for full-time students with children.", "url": "https://www.gov.uk/parents-learning-allowance", "cat": "Funding", "prov": "GOV.UK", "badge": "", "ver": "Verified 25 Dec 2026"}, {"title": "Disabled Students' Allowance", "desc": "Support for disability, long-term health or learning conditions — based on need, not income.", "url": "https://www.gov.uk/disabled-students-allowances-dsas", "cat": "Funding", "prov": "GOV.UK", "badge": "", "ver": "Verified 25 Dec 2026"}, {"title": "Hardship funds & university bursaries", "desc": "Extra money from universities and colleges — usually non-repayable.", "url": "https://www.gov.uk/extra-money-university-college-study", "cat": "Funding", "prov": "GOV.UK", "badge": "", "ver": "Verified 25 Dec 2026"}, {"title": "Repaying your student loan", "desc": "How much you repay, thresholds by plan, and when repayments start.", "url": "https://www.gov.uk/repaying-your-student-loan/what-you-pay", "cat": "Funding", "prov": "GOV.UK", "badge": "", "ver": "Verified 25 Dec 2026"}, {"title": "Find a job", "desc": "Official government job search.", "url": "https://www.gov.uk/find-a-job", "cat": "Careers", "prov": "GOV.UK / DWP", "badge": "", "ver": ""}, {"title": "Find an apprenticeship", "desc": "Search and apply for apprenticeships across England.", "url": "https://www.gov.uk/apply-apprenticeship", "cat": "Careers", "prov": "GOV.UK", "badge": "", "ver": ""}, {"title": "National Careers Service", "desc": "Free careers advice, course search and skills health check.", "url": "https://nationalcareers.service.gov.uk", "cat": "Careers", "prov": "National Careers Service", "badge": "pop", "ver": ""}, {"title": "CV and interview advice", "desc": "Practical guidance on CVs and interviews.", "url": "https://nationalcareers.service.gov.uk/careers-advice", "cat": "Careers", "prov": "National Careers Service", "badge": "", "ver": ""}, {"title": "Start Up Loans", "desc": "Government-backed loans and free mentoring for new businesses.", "url": "https://www.startuploans.co.uk", "cat": "Business", "prov": "British Business Bank", "badge": "", "ver": ""}, {"title": "Business finance and support finder", "desc": "GOV.UK search for grants and finance for your business.", "url": "https://www.gov.uk/business-finance-support", "cat": "Business", "prov": "GOV.UK", "badge": "", "ver": ""}, {"title": "Register as self-employed (HMRC)", "desc": "The official first step for sole traders.", "url": "https://www.gov.uk/set-up-self-employed", "cat": "Business", "prov": "GOV.UK / HMRC", "badge": "", "ver": ""}, {"title": "Companies House", "desc": "Check and register companies, free official records.", "url": "https://find-and-update.company-information.service.gov.uk", "cat": "Business", "prov": "GOV.UK / Companies House", "badge": "", "ver": ""}, {"title": "Free courses — OpenLearn", "desc": "Hundreds of free short courses with statements of participation.", "url": "https://www.open.edu/openlearn/free-courses", "cat": "Study", "prov": "The Open University", "badge": "pop", "ver": ""}, {"title": "FutureLearn", "desc": "Free online courses from universities.", "url": "https://www.futurelearn.com", "cat": "Study", "prov": "FutureLearn", "badge": "", "ver": ""}, {"title": "Study skills — The Open University", "desc": "Free guides on academic writing, referencing and revision.", "url": "https://www.open.edu/openlearn/skills-for-study", "cat": "Study", "prov": "The Open University", "badge": "", "ver": ""}, {"title": "Mind — mental health support", "desc": "Information and helpline for mental health.", "url": "https://www.mind.org.uk", "cat": "Wellbeing", "prov": "Mind", "badge": "pop", "ver": ""}, {"title": "Student Space", "desc": "Free, confidential support for students.", "url": "https://studentspace.org.uk", "cat": "Wellbeing", "prov": "Student Minds", "badge": "", "ver": ""}, {"title": "Samaritans", "desc": "24/7 listening support. Call 116 123 free, any time.", "url": "https://www.samaritans.org", "cat": "Wellbeing", "prov": "Samaritans", "badge": "", "ver": ""}, {"title": "Citizens Advice", "desc": "Free advice on money, housing, work and benefits.", "url": "https://www.citizensadvice.org.uk", "cat": "Wellbeing", "prov": "Citizens Advice", "badge": "", "ver": ""}, {"title": "Housing advice — Shelter", "desc": "Expert housing help if things get difficult.", "url": "https://england.shelter.org.uk", "cat": "Wellbeing", "prov": "Shelter", "badge": "", "ver": ""}, {"title": "TOTUM student discounts", "desc": "Student discount card and app.", "url": "https://www.totum.com", "cat": "Discounts", "prov": "TOTUM", "badge": "", "ver": ""}, {"title": "UNiDAYS", "desc": "Student discounts on tech, fashion and food — student status verified in app.", "url": "https://www.myunidays.com", "cat": "Discounts", "prov": "UNiDAYS", "badge": "pop", "ver": ""}, {"title": "Student Beans", "desc": "Student discounts across UK brands — student status verified in app.", "url": "https://www.studentbeans.com", "cat": "Discounts", "prov": "Student Beans", "badge": "", "ver": ""}, {"title": "16–25 Railcard", "desc": "A third off most rail fares with a young persons railcard.", "url": "https://www.16-25railcard.co.uk", "cat": "Discounts", "prov": "Railcard", "badge": "", "ver": ""}];
+var CATS=[["Funding", "Funding & financial support"], ["Careers", "Career & employment"], ["Business", "Business & entrepreneurship"], ["Study", "Study & academic support"], ["Wellbeing", "Wellbeing & practical support"], ["Discounts", "Student discounts & benefits"]];
+(function(){
+  var bq=document.getElementById('tq'),cats=document.getElementById('tcats'),hub=document.getElementById('thub');
+  var cur='ALL';
+  var bmk=[];try{bmk=JSON.parse(localStorage.getItem('sh_bookmarks')||'[]');}catch(e){}
+  CATS.forEach(function(c){var b=document.createElement('button');b.type='button';b.textContent=c[1];b.dataset.cat=c[0];b.addEventListener('click',function(){cur=c[0];cats.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b);});draw();});cats.appendChild(b);});
+  var all=document.createElement('button');all.type='button';all.textContent='All categories';all.classList.add('on');all.addEventListener('click',function(){cur='ALL';cats.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===all);});draw();});cats.insertBefore(all,cats.firstChild);
+  function draw(){
+    var q=bq.value.trim().toLowerCase();hub.innerHTML='';
+    CATS.forEach(function(c){
+      var items=RESOURCES.filter(function(r){return (cur==='ALL'||r.cat===c[0])&&(!q||(r.title+' '+r.desc+' '+r.prov).toLowerCase().indexOf(q)>-1);});
+      if(!items.length)return;
+      var g=document.createElement('div');g.className='tgroup';
+      var h=document.createElement('h3');h.textContent=c[1]+' ('+items.length+')';g.appendChild(h);
+      var gd=document.createElement('div');gd.className='tgrid';
+      items.forEach(function(r){
+        var d=document.createElement('div');d.className='tcard';
+        if(r.badge==='pop'){var p=document.createElement('span');p.className='popbadge';p.textContent='Most requested';d.appendChild(p);}
+        var t=document.createElement('b');t.textContent=r.title;d.appendChild(t);
+        var p2=document.createElement('span');p2.className='prov';p2.textContent=r.prov;d.appendChild(p2);
+        var ds=document.createElement('span');ds.textContent=r.desc;d.appendChild(ds);
+        var a=document.createElement('a');a.href=r.url;a.target='_blank';a.rel='noopener';a.textContent='Open →';d.appendChild(a);
+        var meta=document.createElement('div');meta.className='meta';
+        var ver=document.createElement('span');ver.textContent=r.ver||'Official source';meta.appendChild(ver);
+        var bm=document.createElement('button');bm.type='button';bm.className='bmk'+(bmk.indexOf(r.url)>-1?' on':'');bm.textContent='☆';bm.setAttribute('aria-label','Bookmark '+r.title);
+        bm.addEventListener('click',function(){var i=bmk.indexOf(r.url);if(i>-1){bmk.splice(i,1);bm.classList.remove('on');}else{bmk.push(r.url);bm.classList.add('on');}try{localStorage.setItem('sh_bookmarks',JSON.stringify(bmk));}catch(e){}});
+        meta.appendChild(bm);d.appendChild(meta);gd.appendChild(d);
+      });
+      g.appendChild(gd);hub.appendChild(g);
+    });
+    if(!hub.children.length){hub.innerHTML='<p class="note">Nothing matched. Try a broader word, or clear the category filter.</p>';}
+  }
+  bq.addEventListener('input',draw);draw();
+})();
+(function(){
+  document.querySelectorAll('[data-calc]').forEach(function(b){b.addEventListener('click',function(){runCalc(b.dataset.calc);});});
+  var gbp=function(n){return '£'+Number(n||0).toLocaleString('en-GB',{maximumFractionDigits:0});};
+  function show(id,html){var o=document.getElementById(id);o.style.display='block';o.innerHTML=html;}
+  function runCalc(k){
+    if(k==='budget'){
+      var inc=+document.getElementById('b_income').value;var sum=0;['b_rent','b_food','b_travel','b_bills','b_child','b_other'].forEach(function(x){sum+=+document.getElementById(x).value||0;});
+      var bal=inc-sum;var msg=bal>=0?'<span class="big">'+gbp(bal)+'</span> left each month. That\'s '+gbp(bal*12)+' across a year — room to save or breathe.':'<span class="big">'+gbp(-bal)+'</span> short each month. A Maintenance Loan top-up, part-time hours or a different course pattern could close the gap — ask on your callback.';
+      show('b_out','Money in: <b>'+gbp(inc)+'</b> · Essentials out: <b>'+gbp(sum)+'</b><br>'+msg);
+    } else if(k==='living'){
+      var i2=+document.getElementById('l_in').value,o2=+document.getElementById('l_out').value;var d=i2-o2;
+      var verdict=d>=0?'Surplus':'Shortfall';var yr=Math.abs(d)*9;
+      show('l_outbox','Monthly <b>'+verdict.toLowerCase()+': '+gbp(Math.abs(d))+'</b>. Over a typical 9-month study year that\'s about <b>'+gbp(yr)+'</b>.'+(d<0?' Use the official <a href="https://www.gov.uk/student-finance-calculator" target="_blank" rel="noopener">GOV.UK calculator</a> to check your Maintenance Loan, and mention it on your callback.':' Good news — studying could fit your budget.'));
+    } else if(k==='repay'){
+      var TH={'1':26900,'2':29385,'4':33795,'5':25000,'pg':21000};var RATE={'1':.09,'2':.09,'4':.09,'5':.09,'pg':.06};
+      var plan=document.getElementById('r_plan').value;var sal=+document.getElementById('r_sal').value;
+      var th=TH[plan],rate=RATE[plan];var over=Math.max(0,sal-th);var m=over*rate/12;var yr2=over*rate;
+      show('r_out',sal<=th?'At £'+sal.toLocaleString('en-GB')+' you\'d be <b>below the '+gbp(th)+' threshold</b> — you\'d repay <b>nothing</b> while earning under it (interest still applies to the balance).':'Salary £'+sal.toLocaleString('en-GB')+' → about <b>'+gbp(m)+' per month</b> ('+(rate*100)+'% of the '+gbp(sal-th)+' above the '+gbp(th)+' threshold), or about <b>'+gbp(yr2)+' a year</b>. Illustrative only — real figures depend on your plan, pay rises and current rules.');
+    } else if(k==='compare'){
+      var sel=['cc1','cc2','cc3'].map(function(x){return document.getElementById(x).value;}).filter(Boolean).slice(0,3);
+      if(sel.length<2){show('cc_out','Pick at least two courses to compare.');return;}
+      var rows=sel.map(function(n){var c=(typeof COURSES!=='undefined'?COURSES:null);return c&&c.filter(function(x){return x.name===n;})[0];}).filter(Boolean);
+      var html='<table class="cc"><tr><th></th>'+rows.map(function(r,i){return '<th>'+(i+1)+'. '+r.name+'</th>';}).join('')+'</tr>'+
+      '<tr><td>Qualification</td>'+rows.map(function(r){return '<td>'+r.level+'</td>';}).join('')+'</tr>'+
+      '<tr><td>Duration</td>'+rows.map(function(r){return '<td>'+r.years+'</td>';}).join('')+'</tr>'+
+      '<tr><td>Study pattern</td>'+rows.map(function(r){return '<td>2 days a week \u00b7 Mon\u2013Sat</td>';}).join('')+'</tr>'+
+      '<tr><td>Funding ceiling (prospectus)</td>'+rows.map(function(r){return '<td>Up to \u00a311,000 single / \u00a315,000 couple\u2013parents, subject to eligibility</td>';}).join('')+'</tr>'+
+      '<tr><td>Tuition fee</td>'+rows.map(function(r){return '<td>Confirmed at enrolment</td>';}).join('')+'</tr></table>'+
+      '<p class="note" style="margin-top:8px">Living costs differ between course lengths — use the calculators above to compare them honestly.</p>';
+      show('cc_out',html);
+    }
+  }
+  if(typeof COURSES!=='undefined'){var opts='<option value="">Choose a course…</option>'+COURSES.map(function(c){return '<option>'+c.name+'</option>';}).join('');['cc1','cc2','cc3'].forEach(function(x){document.getElementById(x).innerHTML=opts;});}
+})();
+</script>
+<footer>
+  <div class="wrap">
+    <nav class="footnav" aria-label="Footer">
+      <a href="index.html">Home</a><a href="courses.html">Courses</a><a href="funding.html">Funding &amp; Support</a><a href="toolkit.html">Student Toolkit</a><a href="index.html#finder">Explore Your Future</a><a href="index.html#apply">Apply</a>
+    </nav>
+    <p class="footinfo">Undergraduate degree &amp; funding enquiries · February &amp; Summer 2027 intakes · Classes Mon–Sat · <a href="https://wa.me/447933858186" rel="noopener">WhatsApp us</a></p>
+  </div>
+</footer>
+<script>document.getElementById('navbtn').addEventListener('click',function(){var n=document.getElementById('navlinks');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o?'true':'false');});</script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://funded-degrees-manchester.vercel.app/sitemap.xml
