@@ -1,0 +1,364 @@
+{
+ "courses": [
+  {
+   "id": "bsc-accounting-financial-management",
+   "title": "BSc (Hons) Accounting & Financial Management",
+   "kind": "degree",
+   "level": "BA/BSc (Hons) degree route",
+   "institution": "Canterbury Christ Church University",
+   "duration": "4 years (incl. foundation year)",
+   "categories": [
+    "business",
+    "finance"
+   ],
+   "journeys": [
+    "grow-business",
+    "professional-career"
+   ],
+   "audiences": [
+    "grow-your-business",
+    "professional-progression"
+   ],
+   "entry": "Foundation-year entry built for adult learners: no GCSEs or A-Levels needed for most routes — 2 years of work experience can stand in for them, checked with you at interview.",
+   "funding": "Funding is applied for at enrolment: up to £11,000 towards tuition for a single applicant, up to £15,000 where applying as a couple or with children. Eligibility is confirmed with the institution before you enrol — these figures are ceilings, not promises.",
+   "summary": "BA/BSc (Hons) degree route with flexible 2-days-a-week study near Manchester, awarded by Canterbury Christ Church University. Funding is applied for at enrolment: up to £11,000 towards tuition for a single applicant, up to £15,000 where applying as a couple or with children. Eligibility is confirmed with the institution before you enrol — these figures are ceilings, not promises."
+  },
+  {
+   "id": "bsc-construction-management",
+   "title": "BSc (Hons) Construction Management",
+   "kind": "degree",
+   "level": "BA/BSc (Hons) degree route",
+   "institution": "Canterbury Christ Church University",
+   "duration": "4 years (incl. foundation year)",
+   "categories": [
+    "construction",
+    "management"
+   ],
+   "journeys": [
+    "construction-management",
+    "professional-career"
+   ],
+   "audiences": [
+    "construction-management"
+   ],
+   "entry": "Foundation-year entry built for adult learners: no GCSEs or A-Levels needed for most routes — 2 years of work experience can stand in for them, checked with you at interview.",
+   "funding": "Funding is applied for at enrolment: up to £11,000 towards tuition for a single applicant, up to £15,000 where applying as a couple or with children. Eligibility is confirmed with the institution before you enrol — these figures are ceilings, not promises.",
+   "summary": "BA/BSc (Hons) degree route with flexible 2-days-a-week study near Manchester, awarded by Canterbury Christ Church University. Funding is applied for at enrolment: up to £11,000 towards tuition for a single applicant, up to £15,000 where applying as a couple or with children. Eligibility is confirmed with the institution before you enrol — these figures are ceilings, not promises."
+  },
+  {
+   "id": "bsc-ai-in-business",
+   "title": "BSc (Hons) AI in Business",
+   "kind": "degree",
+   "level": "BA/BSc (Hons) degree route",
+   "institution": "Canterbury Christ Church University",
+   "duration": "4 years (incl. foundation year)",
+   "categories": [
+    "business",
+    "digital-ai"
+   ],
+   "journeys": [
+    "start-business",
+    "change-career"
+   ],
+   "audiences": [
+    "digital-and-ai",
+    "start-a-business"
+   ],
+   "entry": "Foundation-year entry built for adult learners: no GCSEs or A-Levels needed for most routes — 2 years of work experience can stand in for them, checked with you at interview.",
+   "funding": "Funding is applied for at enrolment: up to £11,000 towards tuition for a single applicant, up to £15,000 where applying as a couple or with children. Eligibility is confirmed with the institution before you enrol — these figures are ceilings, not promises.",
+   "summary": "BA/BSc (Hons) degree route with flexible 2-days-a-week study near Manchester, awarded by Canterbury Christ Church University. Funding is applied for at enrolment: up to £11,000 towards tuition for a single applicant, up to £15,000 where applying as a couple or with children. Eligibility is confirmed with the institution before you enrol — these figures are ceilings, not promises."
+  },
+  {
+   "id": "bsc-business-and-tourism",
+   "title": "BSc (Hons) Business and Tourism",
+   "kind": "degree",
+   "level": "BA/BSc (Hons) degree route",
+   "institution": "Canterbury Christ Church University",
+   "duration": "4 years (incl. foundation year)",
+   "categories": [
+    "business",
+    "tourism"
+   ],
+   "journeys": [
+    "start-business",
+    "professional-career"
+   ],
+   "audiences": [
+    "start-a-business"
+   ],
+   "entry": "Foundation-year entry built for adult learners: no GCSEs or A-Levels needed for most routes — 2 years of work experience can stand in for them, checked with you at interview.",
+   "funding": "Funding is applied for at enrolment: up to £11,000 towards tuition for a single applicant, up to £15,000 where applying as a couple or with children. Eligibility is confirmed with the institution before you enrol — these figures are ceilings, not promises.",
+   "summary": "BA/BSc (Hons) degree route with flexible 2-days-a-week study near Manchester, awarded by Canterbury Christ Church University. Funding is applied for at enrolment: up to £11,000 towards tuition for a single applicant, up to £15,000 where applying as a couple or with children. Eligibility is confirmed with the institution before you enrol — these figures are ceilings, not promises."
+  },
+  {
+   "id": "ba-global-business-entrepreneurship",
+   "title": "BA (Hons) Global Business and Entrepreneurship",
+   "kind": "degree",
+   "level": "BA/BSc (Hons) degree route",
+   "institution": "Canterbury Christ Church University",
+   "duration": "4 years (incl. foundation year)",
+   "categories": [
+    "business",
+    "entrepreneurship"
+   ],
+   "journeys": [
+    "start-business"
+   ],
+   "audiences": [
+    "start-a-business",
+    "grow-your-business"
+   ],
+   "entry": "Foundation-year entry built for adult learners: no GCSEs or A-Levels needed for most routes — 2 years of work experience can stand in for them, checked with you at interview.",
+   "funding": "Funding is applied for at enrolment: up to £11,000 towards tuition for a single applicant, up to £15,000 where applying as a couple or with children. Eligibility is confirmed with the institution before you enrol — these figures are ceilings, not promises.",
+   "summary": "BA/BSc (Hons) degree route with flexible 2-days-a-week study near Manchester, awarded by Canterbury Christ Church University. Funding is applied for at enrolment: up to £11,000 towards tuition for a single applicant, up to £15,000 where applying as a couple or with children. Eligibility is confirmed with the institution before you enrol — these figures are ceilings, not promises."
+  },
+  {
+   "id": "ba-global-business-management",
+   "title": "BA (Hons) Global Business Management",
+   "kind": "degree",
+   "level": "BA/BSc (Hons) degree route",
+   "institution": "Canterbury Christ Church University",
+   "duration": "4 years (incl. foundation year)",
+   "categories": [
+    "business",
+    "management"
+   ],
+   "journeys": [
+    "grow-business",
+    "professional-career"
+   ],
+   "audiences": [
+    "grow-your-business",
+    "professional-progression"
+   ],
+   "entry": "Foundation-year entry built for adult learners: no GCSEs or A-Levels needed for most routes — 2 years of work experience can stand in for them, checked with you at interview.",
+   "funding": "Funding is applied for at enrolment: up to £11,000 towards tuition for a single applicant, up to £15,000 where applying as a couple or with children. Eligibility is confirmed with the institution before you enrol — these figures are ceilings, not promises.",
+   "summary": "BA/BSc (Hons) degree route with flexible 2-days-a-week study near Manchester, awarded by Canterbury Christ Church University. Funding is applied for at enrolment: up to £11,000 towards tuition for a single applicant, up to £15,000 where applying as a couple or with children. Eligibility is confirmed with the institution before you enrol — these figures are ceilings, not promises."
+  },
+  {
+   "id": "ba-computing",
+   "title": "BA (Hons) Computing",
+   "kind": "degree",
+   "level": "BA/BSc (Hons) degree route",
+   "institution": "Canterbury Christ Church University",
+   "duration": "4 years (incl. foundation year)",
+   "categories": [
+    "computing",
+    "digital-ai"
+   ],
+   "journeys": [
+    "change-career",
+    "professional-career"
+   ],
+   "audiences": [
+    "digital-and-ai",
+    "change-your-career"
+   ],
+   "entry": "Foundation-year entry built for adult learners: no GCSEs or A-Levels needed for most routes — 2 years of work experience can stand in for them, checked with you at interview.",
+   "funding": "Funding is applied for at enrolment: up to £11,000 towards tuition for a single applicant, up to £15,000 where applying as a couple or with children. Eligibility is confirmed with the institution before you enrol — these figures are ceilings, not promises.",
+   "summary": "BA/BSc (Hons) degree route with flexible 2-days-a-week study near Manchester, awarded by Canterbury Christ Church University. Funding is applied for at enrolment: up to £11,000 towards tuition for a single applicant, up to £15,000 where applying as a couple or with children. Eligibility is confirmed with the institution before you enrol — these figures are ceilings, not promises."
+  },
+  {
+   "id": "ba-project-management",
+   "title": "BA (Hons) Project Management",
+   "kind": "degree",
+   "level": "BA/BSc (Hons) degree route",
+   "institution": "Canterbury Christ Church University",
+   "duration": "4 years (incl. foundation year)",
+   "categories": [
+    "management",
+    "business"
+   ],
+   "journeys": [
+    "professional-career",
+    "grow-business"
+   ],
+   "audiences": [
+    "grow-your-business",
+    "professional-progression"
+   ],
+   "entry": "Foundation-year entry built for adult learners: no GCSEs or A-Levels needed for most routes — 2 years of work experience can stand in for them, checked with you at interview.",
+   "funding": "Funding is applied for at enrolment: up to £11,000 towards tuition for a single applicant, up to £15,000 where applying as a couple or with children. Eligibility is confirmed with the institution before you enrol — these figures are ceilings, not promises.",
+   "summary": "BA/BSc (Hons) degree route with flexible 2-days-a-week study near Manchester, awarded by Canterbury Christ Church University. Funding is applied for at enrolment: up to £11,000 towards tuition for a single applicant, up to £15,000 where applying as a couple or with children. Eligibility is confirmed with the institution before you enrol — these figures are ceilings, not promises."
+  },
+  {
+   "id": "ba-applied-business-psychology",
+   "title": "BA (Hons) Applied Business Psychology",
+   "kind": "degree",
+   "level": "BA/BSc (Hons) degree route",
+   "institution": "Canterbury Christ Church University",
+   "duration": "4 years (incl. foundation year)",
+   "categories": [
+    "psychology",
+    "business"
+   ],
+   "journeys": [
+    "change-career",
+    "professional-career"
+   ],
+   "audiences": [
+    "change-your-career"
+   ],
+   "entry": "Foundation-year entry built for adult learners: no GCSEs or A-Levels needed for most routes — 2 years of work experience can stand in for them, checked with you at interview.",
+   "funding": "Funding is applied for at enrolment: up to £11,000 towards tuition for a single applicant, up to £15,000 where applying as a couple or with children. Eligibility is confirmed with the institution before you enrol — these figures are ceilings, not promises.",
+   "summary": "BA/BSc (Hons) degree route with flexible 2-days-a-week study near Manchester, awarded by Canterbury Christ Church University. Funding is applied for at enrolment: up to £11,000 towards tuition for a single applicant, up to £15,000 where applying as a couple or with children. Eligibility is confirmed with the institution before you enrol — these figures are ceilings, not promises."
+  },
+  {
+   "id": "ba-psychology-with-counselling",
+   "title": "BA (Hons) Psychology with Counselling",
+   "kind": "degree",
+   "level": "BA/BSc (Hons) degree route",
+   "institution": "Canterbury Christ Church University",
+   "duration": "4 years (incl. foundation year)",
+   "categories": [
+    "psychology",
+    "health"
+   ],
+   "journeys": [
+    "change-career",
+    "return-education"
+   ],
+   "audiences": [
+    "change-your-career",
+    "healthcare-careers"
+   ],
+   "entry": "Foundation-year entry built for adult learners: no GCSEs or A-Levels needed for most routes — 2 years of work experience can stand in for them, checked with you at interview.",
+   "funding": "Funding is applied for at enrolment: up to £11,000 towards tuition for a single applicant, up to £15,000 where applying as a couple or with children. Eligibility is confirmed with the institution before you enrol — these figures are ceilings, not promises.",
+   "summary": "BA/BSc (Hons) degree route with flexible 2-days-a-week study near Manchester, awarded by Canterbury Christ Church University. Funding is applied for at enrolment: up to £11,000 towards tuition for a single applicant, up to £15,000 where applying as a couple or with children. Eligibility is confirmed with the institution before you enrol — these figures are ceilings, not promises."
+  },
+  {
+   "id": "hnd-business",
+   "title": "GBS HND in Business",
+   "kind": "hnd",
+   "level": "HND (Level 5) route",
+   "institution": "Pearson",
+   "duration": "2 years",
+   "categories": [
+    "business"
+   ],
+   "journeys": [
+    "start-business",
+    "return-education",
+    "grow-business"
+   ],
+   "audiences": [
+    "start-a-business",
+    "return-to-education",
+    "grow-your-business"
+   ],
+   "entry": "Level 3 qualification, or 2 years of work experience with proof.",
+   "funding": "Funding is applied for at enrolment: up to £11,000 towards tuition for a single applicant, up to £15,000 where applying as a couple or with children. Eligibility is confirmed with the institution before you enrol — these figures are ceilings, not promises.",
+   "summary": "HND (Level 5) route with flexible 2-days-a-week study near Manchester, awarded by Pearson. Funding is applied for at enrolment: up to £11,000 towards tuition for a single applicant, up to £15,000 where applying as a couple or with children. Eligibility is confirmed with the institution before you enrol — these figures are ceilings, not promises."
+  },
+  {
+   "id": "hnd-healthcare-practice",
+   "title": "GBS HNC/HND in Healthcare Practice for England",
+   "kind": "hnd",
+   "level": "HND (Level 5) route",
+   "institution": "Pearson",
+   "duration": "2 years",
+   "categories": [
+    "health"
+   ],
+   "journeys": [
+    "return-education",
+    "change-career"
+   ],
+   "audiences": [
+    "healthcare-careers",
+    "return-to-education"
+   ],
+   "entry": "Level 3 qualification, or 2 years of work experience with proof.",
+   "funding": "Funding is applied for at enrolment: up to £11,000 towards tuition for a single applicant, up to £15,000 where applying as a couple or with children. Eligibility is confirmed with the institution before you enrol — these figures are ceilings, not promises.",
+   "summary": "HND (Level 5) route with flexible 2-days-a-week study near Manchester, awarded by Pearson. Funding is applied for at enrolment: up to £11,000 towards tuition for a single applicant, up to £15,000 where applying as a couple or with children. Eligibility is confirmed with the institution before you enrol — these figures are ceilings, not promises."
+  },
+  {
+   "id": "hnd-digital-technologies",
+   "title": "GBS HND in Digital Technologies",
+   "kind": "hnd",
+   "level": "HND (Level 5) route",
+   "institution": "Pearson",
+   "duration": "2 years",
+   "categories": [
+    "digital-ai",
+    "computing"
+   ],
+   "journeys": [
+    "change-career",
+    "start-business"
+   ],
+   "audiences": [
+    "digital-and-ai",
+    "change-your-career"
+   ],
+   "entry": "Level 3 qualification, or 2 years of work experience with proof.",
+   "funding": "Funding is applied for at enrolment: up to £11,000 towards tuition for a single applicant, up to £15,000 where applying as a couple or with children. Eligibility is confirmed with the institution before you enrol — these figures are ceilings, not promises.",
+   "summary": "HND (Level 5) route with flexible 2-days-a-week study near Manchester, awarded by Pearson. Funding is applied for at enrolment: up to £11,000 towards tuition for a single applicant, up to £15,000 where applying as a couple or with children. Eligibility is confirmed with the institution before you enrol — these figures are ceilings, not promises."
+  },
+  {
+   "id": "hnd-construction",
+   "title": "GBS HND in Construction (Construction Management)",
+   "kind": "hnd",
+   "level": "HND (Level 5) route",
+   "institution": "Pearson",
+   "duration": "2 years",
+   "categories": [
+    "construction",
+    "management"
+   ],
+   "journeys": [
+    "return-education",
+    "professional-career"
+   ],
+   "audiences": [
+    "construction-management",
+    "return-to-education"
+   ],
+   "entry": "Level 3 qualification, or 2 years of work experience with proof.",
+   "funding": "Funding is applied for at enrolment: up to £11,000 towards tuition for a single applicant, up to £15,000 where applying as a couple or with children. Eligibility is confirmed with the institution before you enrol — these figures are ceilings, not promises.",
+   "summary": "HND (Level 5) route with flexible 2-days-a-week study near Manchester, awarded by Pearson. Funding is applied for at enrolment: up to £11,000 towards tuition for a single applicant, up to £15,000 where applying as a couple or with children. Eligibility is confirmed with the institution before you enrol — these figures are ceilings, not promises."
+  },
+  {
+   "id": "msc-global-business",
+   "title": "MSc Global Business",
+   "kind": "msc",
+   "level": "MSc route",
+   "institution": "Bath Spa University",
+   "duration": "",
+   "categories": [
+    "business"
+   ],
+   "journeys": [
+    "grow-business"
+   ],
+   "audiences": [
+    "grow-your-business"
+   ],
+   "entry": "Entry requirements are confirmed with the awarding university when you enquire.",
+   "funding": "Funding is applied for at enrolment: up to £11,000 towards tuition for a single applicant, up to £15,000 where applying as a couple or with children. Eligibility is confirmed with the institution before you enrol — these figures are ceilings, not promises.",
+   "summary": "MSc route with flexible 2-days-a-week study near Manchester, awarded by Bath Spa University. Funding is applied for at enrolment: up to £11,000 towards tuition for a single applicant, up to £15,000 where applying as a couple or with children. Eligibility is confirmed with the institution before you enrol — these figures are ceilings, not promises."
+  },
+  {
+   "id": "msc-project-management",
+   "title": "MSc Project Management",
+   "kind": "msc",
+   "level": "MSc route",
+   "institution": "Bath Spa University",
+   "duration": "",
+   "categories": [
+    "management"
+   ],
+   "journeys": [
+    "grow-business",
+    "professional-career"
+   ],
+   "audiences": [
+    "grow-your-business",
+    "professional-progression"
+   ],
+   "entry": "Entry requirements are confirmed with the awarding university when you enquire.",
+   "funding": "Funding is applied for at enrolment: up to £11,000 towards tuition for a single applicant, up to £15,000 where applying as a couple or with children. Eligibility is confirmed with the institution before you enrol — these figures are ceilings, not promises.",
+   "summary": "MSc route with flexible 2-days-a-week study near Manchester, awarded by Bath Spa University. Funding is applied for at enrolment: up to £11,000 towards tuition for a single applicant, up to £15,000 where applying as a couple or with children. Eligibility is confirmed with the institution before you enrol — these figures are ceilings, not promises."
+  }
+ ]
+}

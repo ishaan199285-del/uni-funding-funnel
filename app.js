@@ -248,14 +248,27 @@ function track(name,data){
   document.querySelectorAll('[data-cta]').forEach(function(a){ a.addEventListener('click',function(){ track('cta_click',{cta:a.getAttribute('data-cta')}); }); });
   document.querySelectorAll('.fcalc input,.fcalc select').forEach(function(i){ i.addEventListener('change',function(){ track('calc_used',{calc:i.closest('.fcalc').id}); },{once:true}); });
   var f=document.querySelector('form.formcard');
-  if(f){ f.addEventListener('submit',function(){
+  if(f){ f.addEventListener('submit',function(ev){
       try{
         var ev=[]; try{ ev=JSON.parse(sessionStorage.getItem('sh_events')||'[]'); }catch(e){}
         var j=f.querySelector('[name="Finder tracking"]');
         if(!j){ j=document.createElement('input'); j.type='hidden'; j.name='Finder tracking'; f.appendChild(j); }
         j.value=JSON.stringify({events:ev.slice(-12)});
-        var b=f.querySelector('button[type=submit]'); if(b){ b.disabled=true; b.textContent='Sending\u2026'; setTimeout(function(){ b.disabled=false; b.textContent='Send My Application \u2192'; },6000); }
       }catch(e){}
+      if(f.__native) return;
+      ev.preventDefault();
+      var o={}; new FormData(f).forEach(function(v,k){ if(typeof v==='string') o[k]=v; });
+      var q=new URLSearchParams(location.search); var ls='';
+      try{ ls=localStorage.getItem('enq_src')||''; }catch(e){}
+      o.page=location.pathname+location.search;
+      o.utm={ source:q.get('utm_source')||ls||'', medium:q.get('utm_medium')||'', campaign:q.get('utm_campaign')||'', content:q.get('utm_content')||'' };
+      o.ref=document.referrer||'';
+      var b=f.querySelector('button[type=submit]'); if(b){ b.disabled=true; b.textContent='Sending\u2026'; }
+      fetch('/api/enquiry',{ method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(o) })
+        .then(function(r){ return r.json().then(function(j){ return {ok:r.ok, j:j}; }); })
+        .then(function(x){ if(x.ok && x.j && x.j.ok){ location.href='/index.html?thanks=1'; } else { native(); } })
+        .catch(native);
+      function native(){ f.__native=true; f.submit(); }
   },true); }
   /* lazy-load below-the-fold images */
   document.querySelectorAll('img').forEach(function(img,k){ if(k>2){ img.loading='lazy'; } });

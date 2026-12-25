@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Student Hub Studio</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,-apple-system,sans-serif;background:#f6f1e7;color:#231a14;display:flex;min-height:100vh}
+aside{width:216px;background:#3d1019;color:#f3e9da;padding:18px 0;flex-shrink:0;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto}
+aside .brand{font-family:Georgia,serif;font-weight:bold;letter-spacing:.22em;font-size:.85rem;color:#c9a227;padding:6px 20px 2px}
+aside .brand small{display:block;font-family:system-ui;letter-spacing:.05em;font-size:.62rem;color:#b89f8d;font-weight:400;margin-top:2px}
+aside nav{margin-top:16px;display:flex;flex-direction:column}
+aside nav button{all:unset;cursor:pointer;padding:9px 20px;font-size:.8rem;color:#e9dcc9;letter-spacing:.03em;border-left:3px solid transparent}
+aside nav button:hover{background:rgba(255,255,255,.07)}
+aside nav button.on{background:rgba(201,162,39,.14);border-left-color:#c9a227;color:#fff;font-weight:600}
+aside .foot{margin-top:auto;padding:14px 20px;font-size:.72rem;color:#b89f8d;border-top:1px solid rgba(255,255,255,.08)}
+aside .foot b{color:#f3e9da;display:block;font-size:.78rem;margin-bottom:2px}
+main{flex:1;padding:26px 30px;min-width:0}
+h1{font-family:Georgia,serif;color:#6d1a2c;font-size:1.5rem;margin-bottom:4px}
+.sub{color:#8a7566;font-size:.85rem;margin-bottom:20px}
+.banner{background:#6d1a2c;color:#f3e9da;border-radius:12px;padding:14px 18px;font-size:.88rem;margin-bottom:18px}
+.banner b{color:#c9a227}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:22px}
+.stat{background:#fff;border:1px solid #e8ddcb;border-radius:14px;padding:14px 16px}
+.stat .n{font-family:Georgia,serif;font-size:1.7rem;color:#6d1a2c;font-weight:700}
+.stat .l{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#8a7566;margin-top:2px}
+.card{background:#fff;border:1px solid #e8ddcb;border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.card h3{font-size:.95rem;color:#6d1a2c;margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th{text-align:left;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:#8a7566;padding:6px 8px;border-bottom:1px solid #e8ddcb}
+td{padding:7px 8px;border-bottom:1px solid #f1e9da;vertical-align:top}
+.chip{display:inline-block;background:#f3ead8;color:#6d1a2c;font-size:.68rem;font-weight:700;padding:3px 9px;border-radius:999px;letter-spacing:.04em}
+.chip.pub{background:#e7efe4;color:#2d5a27}.chip.rev{background:#fdeeda;color:#8a5a13}.chip.dr{background:#e8e4f2;color:#4a3d75}
+.btn{display:inline-block;border:none;cursor:pointer;background:#6d1a2c;color:#fff;padding:9px 18px;border-radius:999px;font-weight:700;font-size:.8rem;letter-spacing:.03em}
+.btn.gold{background:#c9a227;color:#231a14}
+.btn.ghost{background:#fff;color:#6d1a2c;border:1.5px solid #d8cbb6}
+.btn.sm{padding:5px 11px;font-size:.72rem}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+input,select,textarea{font-family:inherit;font-size:.9rem;padding:9px;border:1px solid #d8cbb6;border-radius:9px;background:#fff;width:100%}
+label{font-size:.7rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#6d1a2c;display:block;margin:10px 0 4px}
+.kanban{display:flex;gap:10px;overflow-x:auto;padding-bottom:10px;align-items:flex-start}
+.kcol{min-width:172px;flex:1;background:#efe7d7;border-radius:12px;padding:8px}
+.kcol h4{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:#6d1a2c;padding:4px 6px 8px}
+.kcard{background:#fff;border:1px solid #e8ddcb;border-radius:10px;padding:9px 10px;margin-bottom:8px;font-size:.8rem;cursor:pointer}
+.kcard b{display:block;color:#6d1a2c;font-size:.78rem;margin-bottom:2px}
+.kcard .m{color:#8a7566;font-size:.68rem}
+.kcard .mv{display:flex;gap:4px;margin-top:6px}
+.kcard .mv button{all:unset;cursor:pointer;background:#f3ead8;border-radius:6px;padding:2px 8px;font-size:.7rem;color:#6d1a2c;font-weight:700}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal .hd{font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;color:#8a7566;text-align:center;padding:4px 0}
+.cal .day{background:#fff;border:1px solid #eee4d2;border-radius:8px;min-height:64px;padding:5px;font-size:.7rem;cursor:pointer;position:relative}
+.cal .day:hover{border-color:#c9a227}
+.cal .day.dim{opacity:.35}
+.cal .day.today{border-color:#c9a227;background:#fdf7e7}
+.cal .day b{font-size:.72rem;color:#6d1a2c}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin:1px}
+.modal{position:fixed;inset:0;background:rgba(35,26,20,.55);display:flex;align-items:center;justify-content:center;z-index:99;padding:18px}
+.mbox{background:#fff;border-radius:18px;padding:22px;max-width:640px;width:100%;max-height:88vh;overflow-y:auto}
+.mbox h3{font-family:Georgia,serif;color:#6d1a2c;margin-bottom:6px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mfoot{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.mitem{background:#fff;border:1px solid #e8ddcb;border-radius:10px;overflow:hidden;font-size:.7rem}
+.mitem img,.mitem video{width:100%;height:90px;object-fit:cover;background:#efe7d7;display:block}
+.mitem .nm{padding:6px 8px;word-break:break-all;color:#5b4a3f}
+.bar{background:#e8ddcb;border-radius:6px;height:14px;position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0;background:#6d1a2c;border-radius:6px}
+.prev-phone{max-width:340px;border:10px solid #231a14;border-radius:26px;overflow:hidden;background:#fff}
+.prev-head{background:#6d1a2c;color:#fff;padding:10px 14px;font-family:Georgia,serif;font-size:.8rem;letter-spacing:.2em}
+.prev-body{padding:14px;font-size:.86rem;white-space:pre-wrap}
+.prev-img{width:100%;display:block}
+.login-wrap{max-width:380px;margin:8vh auto}
+.notice{background:#fdf7e7;border:1px solid #e8ddcb;border-radius:10px;padding:10px 14px;font-size:.8rem;color:#6d5540;margin:10px 0}
+.ai-out{background:#fff;border:1px solid #e8ddcb;border-radius:12px;padding:14px;white-space:pre-wrap;font-size:.86rem;margin-top:12px}
+@media(max-width:820px){body{flex-direction:column}aside{width:100%;height:auto;position:static;flex-direction:row;flex-wrap:wrap;align-items:center}aside nav{flex-direction:row;flex-wrap:wrap;margin-top:4px}aside nav button{padding:8px 12px}aside .foot{border:none;padding:8px 12px}main{padding:16px}.grid2,.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand">STUDENT HUB<small>Content Studio</small></div>
+  <nav id="snav"></nav>
+  <div class="foot" id="sfoot"></div>
+</aside>
+<main id="view"><div class="sub">Loading…</div></main>
+<script>
+var MODS=[['dashboard','Dashboard'],['content','Content Production'],['calendar','Calendar'],['composer','Composer'],['campaigns','Campaigns'],['media','Media Library'],['brand','Brand Studio'],['ai','AI Assistant'],['approvals','Approvals'],['analytics','Analytics'],['lps','Landing Pages']];
+var STAGES=['ideas','planning','drafting','design','review','approved','scheduled','published'];
+var state={user:null,view:'dashboard',cache:{}};
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function api(p,opt){opt=opt||{};opt.headers={'Content-Type':'application/json'};return fetch(p,opt).then(function(r){return r.json().then(function(j){return{ok:r.ok,code:r.status,j:j};});});}
+function fmt(d){try{var x=new Date(d);return x.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' '+x.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});}catch(e){return d;}}
+function modal(html){var m=document.createElement('div');m.className='modal';m.innerHTML='<div class="mbox">'+html+'</div>';m.addEventListener('click',function(e){if(e.target===m)m.remove();});document.body.appendChild(m);return m;}
+function toast(msg){var t=document.createElement('div');t.style.cssText='position:fixed;bottom:18px;right:18px;background:#231a14;color:#fff;padding:10px 16px;border-radius:10px;font-size:.8rem;z-index:200';t.textContent=msg;document.body.appendChild(t);setTimeout(function(){t.remove();},2600);}
+function roleLevel(){return {admin:5,editor:4,reviewer:3,viewer:1}[state.user?state.user.r:'']||0;}
+
+/* ---------- boot & auth ---------- */
+function boot(){
+  api('/api/auth').then(function(r){
+    var j=r.j||{};
+    if(!j.configured){setupPanel(j);return;}
+    if(!j.hasUsers){firstRun();return;}
+    if(!j.user){loginPanel();return;}
+    state.user=j.user;render();
+  }).catch(function(){setupPanel({configured:false});});
+}
+function setupPanel(j){
+  $('view').innerHTML='<div class="login-wrap"><div class="card"><h3 style="font-family:Georgia,serif;color:#6d1a2c">Studio setup incomplete</h3>'+
+  '<p style="font-size:.86rem;margin:8px 0">The server is missing configuration before the studio can run:</p>'+
+  '<ul style="font-size:.85rem;margin:8px 0 8px 18px"><li>Central storage '+(j.storage?'✓ connected':'— not connected')+'</li><li>Signing secret '+(j.secret?'✓ set':'— not set')+'</li></ul>'+
+  '<p style="font-size:.85rem">Both are environment variables on the deployment. Everything else is ready to go once they are set.</p>'+
+  '<button class="btn" style="margin-top:10px" onclick="location.reload()">Re-check</button></div></div>';
+  navRender(null);
+}
+function firstRun(){
+  $('view').innerHTML='<div class="login-wrap"><div class="card"><h3 style="font-family:Georgia,serif;color:#6d1a2c">Create the administrator account</h3>'+
+  '<p style="font-size:.85rem;margin:6px 0 10px">First run: this becomes the admin login for the studio. Password at least 8 characters.</p>'+
+  '<label>Username</label><input id="ru"><label>Password</label><input id="rp" type="password">'+
+  '<button class="btn" style="margin-top:14px" id="rgo">Create account</button><div class="notice" id="rmsg" style="display:none"></div></div></div>';
+  $('rgo').onclick=function(){
+    api('/api/auth',{method:'POST',body:JSON.stringify({action:'register',u:$('ru').value,p:$('rp').value})}).then(function(r){
+      if(r.ok){state.user=r.j.user;render();}
+      else{var m=$('rmsg');m.style.display='block';m.textContent=(r.j&&r.j.message)||'Could not create the account.';}
+    });
+  };
+}
+function loginPanel(){
+  $('view').innerHTML='<div class="login-wrap"><div class="card"><h3 style="font-family:Georgia,serif;color:#6d1a2c">Studio sign in</h3>'+
+  '<label>Username</label><input id="lu"><label>Password</label><input id="lp2" type="password">'+
+  '<button class="btn" style="margin-top:14px" id="lgo">Sign in</button><div class="notice" id="lmsg" style="display:none"></div></div></div>';
+  $('lgo').onclick=function(){
+    api('/api/auth',{method:'POST',body:JSON.stringify({action:'login',u:$('lu').value,p:$('lp2').value})}).then(function(r){
+      if(r.ok){state.user=r.j.user;render();}
+      else{var m=$('lmsg');m.style.display='block';m.textContent='Sign-in failed. Check the username and password.';}
+    });
+  };
+}
+function navRender(cur){
+  var n=$('snav');n.innerHTML='';
+  MODS.forEach(function(m){var b=document.createElement('button');b.textContent=m[1];if(cur===m[0])b.className='on';b.onclick=function(){state.view=m[0];render();};n.appendChild(b);});
+  $('sfoot').innerHTML=state.user?('<b>'+esc(state.user.u)+'</b>'+esc(state.user.r)+' · <a href="#" style="color:#c9a227" id="lo">sign out</a>'):'';
+  if(state.user){$('lo').onclick=function(){api('/api/auth',{method:'POST',body:JSON.stringify({action:'logout'})}).then(function(){location.reload();});};}
+}
+function render(){
+  navRender(state.view);
+  var fns={dashboard:mDashboard,content:mContent,calendar:mCalendar,composer:mComposer,campaigns:mCampaigns,media:mMedia,brand:mBrand,ai:mAI,approvals:mApprovals,analytics:mAnalytics,lps:mLPs};
+  $('view').innerHTML='<div class="sub">Loading '+MODS.filter(function(m){return m[0]===state.view;})[0][1]+'…</div>';
+  fns[state.view]();
+}
+
+/* ---------- shared loaders ---------- */
+function loadFile(f){return api('/api/data?file='+f).then(function(r){if(r.ok){state.cache[f]=r.j.data;}return r;});}
+function saveFile(f,data){return api('/api/data',{method:'POST',body:JSON.stringify({file:f,data:data})});}
+function loadEnquiries(){return api('/api/enquiry').then(function(r){state.cache.enquiries=r.ok?(r.j.enquiries||[]):null;return r;});}
+
+/* ---------- dashboard ---------- */
+function mDashboard(){
+  Promise.all([loadFile('calendar'),loadFile('content'),loadFile('campaigns'),loadFile('landing-pages'),loadEnquiries(),api('/api/track')]).then(function(){
+    var cal=(state.cache.calendar&&state.cache.calendar.entries)||[],cont=(state.cache.content&&state.cache.content.cards)||[],lps=(state.cache['landing-pages']&&state.cache['landing-pages'].pages)||[],enq=state.cache.enquiries||[],camps=(state.cache.campaigns&&state.cache.campaigns.campaigns)||[];
+    var week=new Date(Date.now()+7*864e5).toISOString().slice(0,10),today=new Date().toISOString().slice(0,10);
+    var upcoming=cal.filter(function(e){return e.date>=today&&e.date<=week&&e.status!=='cancelled';}).sort(function(a,b){return (a.date+a.time).localeCompare(b.date+b.time);});
+    var inReview=cont.filter(function(c){return c.stage==='review';}).length;
+    var last7=enq.filter(function(e){return e.ts>=new Date(Date.now()-7*864e5).toISOString();}).length;
+    var byCamp={};enq.forEach(function(e){var k=e.campaign||e.utm&&e.utm.campaign||'none';byCamp[k]=(byCamp[k]||0)+1;});
+    var top=Object.keys(byCamp).sort(function(a,b){return byCamp[b]-byCamp[a];})[0];
+    var tracks=(r0&&r0.j&&r0.j.days)||{};
+    var pv=0;Object.keys(tracks).forEach(function(k){pv+=tracks[k].count||0;});
+    var h='<h1>Dashboard</h1><div class="sub">Live numbers from the platform. Nothing here is estimated.</div>';
+    h+='<div class="stats"><div class="stat"><div class="n">'+enq.length+'</div><div class="l">Total enquiries</div></div>'+
+    '<div class="stat"><div class="n">'+last7+'</div><div class="l">Last 7 days</div></div>'+
+    '<div class="stat"><div class="n">'+upcoming.length+'</div><div class="l">Posts next 7 days</div></div>'+
+    '<div class="stat"><div class="n">'+inReview+'</div><div class="l">Awaiting approval</div></div>'+
+    '<div class="stat"><div class="n">'+lps.filter(function(p){return p.status==='published';}).length+'</div><div class="l">Published landing pages</div></div>'+
+    '<div class="stat"><div class="n">'+pv+'</div><div class="l">Tracked page views</div></div></div>';
+    if(top)h+='<div class="notice">Top campaign by enquiries: <b>'+esc(top)+'</b> ('+byCamp[top]+' enquiries)</div>';
+    h+='<div class="grid2"><div><div class="card"><h3>Recent enquiries</h3>'+(enq.length?tbl(['When','Name','Course','Campaign','Status'],enq.slice(-6).reverse().map(function(e){return [fmt(e.ts),esc(e.name),esc(e.course||'—'),esc(e.campaign||e.utm&&e.utm.campaign||'—'),esc(e.status||'new')];})):'<p style="font-size:.85rem;color:#8a7566">No enquiries yet.</p>')+'</div>'+
+    '<div class="card"><h3>Upcoming posts</h3>'+(upcoming.length?tbl(['Date','Time','Platform','Status'],upcoming.slice(0,8).map(function(e){return [e.date,e.time,(e.platforms||[]).join(', '),esc(e.status)];})):'<p style="font-size:.85rem;color:#8a7566">Nothing scheduled in the next 7 days.</p>')+'</div></div>'+
+    '<div><div class="card"><h3>Campaigns</h3>'+tbl(['Campaign','Landing page','Enquiries'],camps.slice(0,8).map(function(c){return [esc(c.name),'<a style="color:#6d1a2c" href="'+esc(c.lp)+'" target="_blank">'+esc(c.lp)+'</a>',byCamp[c.id]||0];}))+'</div>'+
+    '<div class="card"><h3>Team</h3><div id="teambox"><span style="font-size:.8rem;color:#8a7566">Loading…</span></div></div></div></div>';
+    $('view').innerHTML=h;
+    if(roleLevel()>=5){api('/api/auth',{method:'POST',body:JSON.stringify({action:'list_users'})}).then(function(r){
+      var box=$('teambox');if(!box)return;
+      if(!r.ok){box.innerHTML='<span style="font-size:.8rem;color:#8a7566">Admin only.</span>';return;}
+      var us=(r.j.users||[]).map(function(u){return '<span class="chip">'+esc(u.u)+' · '+esc(u.role)+'</span>';}).join(' ');
+      box.innerHTML='<div style="margin-bottom:8px">'+us+'</div><div class="row"><input id="nu" placeholder="username"><input id="np" type="password" placeholder="password (min 8)"></div><div class="row" style="margin-top:8px"><select id="nr"><option value="editor">editor</option><option value="reviewer">reviewer</option><option value="viewer">viewer</option><option value="admin">admin</option></select><button class="btn sm" id="nadd">Add user</button></div>';
+      $('nadd').onclick=function(){api('/api/auth',{method:'POST',body:JSON.stringify({action:'add_user',u:$('nu').value,p:$('np').value,role:$('nr').value})}).then(function(r){toast(r.ok?'User added':'Failed: '+((r.j&&r.j.message)||r.code));if(r.ok)mDashboard();});};
+    });}
+  });
+}
+function tbl(heads,rows){return '<table><tr>'+heads.map(function(h){return '<th>'+h+'</th>';}).join('')+'</tr>'+rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+c+'</td>';}).join('')+'</tr>';}).join('')+'</table>';}
+function r0(){return {j:{days:{}}};}
+
+/* ---------- content kanban ---------- */
+function mContent(){
+  loadFile('content').then(function(){
+    var cards=(state.cache.content&&state.cache.content.cards)||[];
+    var h='<h1>Content Production</h1><div class="sub">Every piece of content moves left to right. Click a card to edit.</div>';
+    if(roleLevel()>=4)h+='<button class="btn gold" id="cnew" style="margin-bottom:12px">+ New content</button>';
+    h+='<div class="kanban">';
+    STAGES.forEach(function(s){
+      h+='<div class="kcol"><h4>'+s+' ('+cards.filter(function(c){return c.stage===s;}).length+')</h4>';
+      cards.filter(function(c){return c.stage===s;}).forEach(function(c){
+        h+='<div class="kcard" data-id="'+esc(c.id)+'"><b>'+esc(c.title||'Untitled')+'</b><span class="m">'+esc((c.platforms||[]).join(', '))+(c.note?' · note: '+esc(c.note):'')+'</span>';
+        if(roleLevel()>=4)h+='<div class="mv"><button data-mv="-1">‹</button><button data-mv="1">›</button></div>';
+        h+='</div>';
+      });
+      h+='</div>';
+    });
+    h+='</div>';
+    $('view').innerHTML=h;
+    Array.prototype.forEach.call(document.querySelectorAll('.kcard'),function(el){el.addEventListener('click',function(e){
+      if(e.target.tagName==='BUTTON'){moveCard(el.getAttribute('data-id'),parseInt(e.target.getAttribute('data-mv'),10));e.stopPropagation();return;}
+      editCard(el.getAttribute('data-id'));
+    });});
+    if($('cnew'))$('cnew').onclick=function(){editCard(null);};
+  });
+}
+function moveCard(id,dir){
+  var cards=state.cache.content.cards;var c=cards.filter(function(x){return x.id===id;})[0];if(!c)return;
+  var i=STAGES.indexOf(c.stage);var n=Math.max(0,Math.min(STAGES.length-1,i+dir));if(n===i)return;
+  if(STAGES[n]==='review'&&roleLevel()<4){toast('Editor role needed to submit for review');return;}
+  c.stage=STAGES[n];c.updated=new Date().toISOString();
+  saveFile('content',state.cache.content).then(function(r){if(r.ok){toast('Moved to '+c.stage);mContent();}else toast('Save failed: '+((r.j&&r.j.message)||r.code));});
+}
+function editCard(id){
+  var cards=state.cache.content.cards;var c=id?cards.filter(function(x){return x.id===id;})[0]:{id:'c-'+Date.now().toString(36),title:'',stage:'ideas',platforms:[],campaign:'',lp:'',body:'',hashtags:[],media:[],note:''};
+  if(!c)return;
+  var m=modal('<h3>'+(id?'Edit content':'New content')+'</h3>'+
+  '<label>Title</label><input id="e_t" value="'+esc(c.title)+'">'+
+  '<div class="row"><div><label>Platforms (comma separated)</label><input id="e_p" value="'+esc((c.platforms||[]).join(', '))+'"></div><div><label>Stage</label><select id="e_s">'+STAGES.map(function(s){return '<option'+(c.stage===s?' selected':'')+'>'+s+'</option>';}).join('')+'</select></div></div>'+
+  '<div class="row"><div><label>Campaign id (optional)</label><input id="e_c" value="'+esc(c.campaign||'')+'"></div><div><label>Landing page (optional)</label><input id="e_l" value="'+esc(c.lp||'')+'"></div></div>'+
+  '<label>Body / caption</label><textarea id="e_b" rows="6">'+esc(c.body||'')+'</textarea>'+
+  '<label>Hashtags (comma separated)</label><input id="e_h" value="'+esc((c.hashtags||[]).join(', '))+'">'+
+  '<label>Media path or URL (optional)</label><input id="e_m" value="'+esc((c.media||[])[0]||'')+'">'+
+  '<label>Note (reviewer feedback)</label><input id="e_n" value="'+esc(c.note||'')+'">'+
+  '<div class="mfoot"><button class="btn ghost" id="e_x">Cancel</button><button class="btn gold" id="e_ok">Save</button></div>');
+  $('e_x').onclick=function(){m.remove();};
+  $('e_ok').onclick=function(){
+    c.title=$('e_t').value;c.platforms=$('e_p').value.split(',').map(function(s){return s.trim();}).filter(Boolean);
+    c.stage=$('e_s').value;c.campaign=$('e_c').value.trim();c.lp=$('e_l').value.trim();c.body=$('e_b').value;
+    c.hashtags=$('e_h').value.split(',').map(function(s){return s.trim();}).filter(Boolean);
+    var mv=$('e_m').value.trim();c.media=mv?[mv]:[];c.note=$('e_n').value;c.updated=new Date().toISOString();
+    if(!c.title){toast('Title required');return;}
+    if(cards.indexOf(c)<0)cards.unshift(c);
+    saveFile('content',state.cache.content).then(function(r){m.remove();if(r.ok){toast('Saved');mContent();}else toast('Save failed');});
+  };
+}
+
+/* ---------- calendar ---------- */
+var calCur=new Date();
+function mCalendar(){
+  loadFile('calendar').then(function(){
+    var entries=(state.cache.calendar&&state.cache.calendar.entries)||[];
+    var y=calCur.getFullYear(),mo=calCur.getMonth();
+    var first=new Date(y,mo,1),days=new Date(y,mo+1,0).getDate();
+    var startDow=(first.getDay()+6)%7;
+    var today=new Date().toISOString().slice(0,10);
+    var h='<h1>Marketing Calendar</h1><div class="sub">'+first.toLocaleDateString('en-GB',{month:'long',year:'numeric'})+' · saved centrally, edits sync everywhere. <button class="btn sm ghost" id="calprev">‹ Prev</button> <button class="btn sm ghost" id="calnext">Next ›</button></div><div class="cal">';
+    ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach(function(d){h+='<div class="hd">'+d+'</div>';});
+    for(var i=0;i<startDow;i++)h+='<div class="day dim"></div>';
+    for(var d=1;d<=days;d++){
+      var ds=y+'-'+String(mo+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+      var day_entries=entries.filter(function(e){return e.date===ds;});
+      h+='<div class="day'+(ds===today?' today':'')+'" data-d="'+ds+'"><b>'+d+'</b> '+day_entries.map(function(e){return '<span class="dot" style="background:'+(e.status==='published'?'#2d5a27':(e.status==='cancelled'?'#999':'#c9a227'))+'"></span>';}).join('')+(day_entries.length?'<div style="color:#6d1a2c;font-size:.62rem;margin-top:2px">'+esc(day_entries[0].title.slice(0,18))+(day_entries.length>1?' +'+(day_entries.length-1):'')+'</div>':'')+'</div>';
+    }
+    h+='</div><div class="notice">Dot colours: green published, gold scheduled, grey cancelled. Click any day to view or add posts.</div>';
+    $('view').innerHTML=h;
+    $('calprev').onclick=function(){calCur=new Date(y,mo-1,1);mCalendar();};
+    $('calnext').onclick=function(){calCur=new Date(y,mo+1,1);mCalendar();};
+    Array.prototype.forEach.call(document.querySelectorAll('.day[data-d]'),function(el){el.onclick=function(){dayPanel(el.getAttribute('data-d'));};});
+  });
+}
+function dayPanel(ds){
+  var entries=(state.cache.calendar&&state.cache.calendar.entries||[]).filter(function(e){return e.date===ds;});
+  var m=modal('<h3>'+ds+'</h3><div id="dlist">'+(entries.length?entries.map(function(e){return '<div class="card" style="padding:10px 14px;margin:8px 0;cursor:pointer" data-id="'+esc(e.id)+'"><b>'+esc(e.time)+' · '+(e.platforms||[]).join(', ')+'</b><div style="font-size:.8rem;color:#5b4a3f">'+esc((e.title||'').slice(0,80))+'</div><span class="chip '+((e.status==='published')?'pub':'dr')+'">'+esc(e.status)+'</span></div>';}).join(''):'<p style="font-size:.85rem;color:#8a7566;margin:8px 0">No posts this day.</p>')+'</div>'+
+  (roleLevel()>=4?'<button class="btn gold" id="dadd">+ Add post on this day</button>':'')+'<div class="mfoot"><button class="btn ghost" id="dclose">Close</button></div>');
+  $('dclose').onclick=function(){m.remove();mCalendar();};
+  Array.prototype.forEach.call(m.querySelectorAll('[data-id]'),function(el){el.onclick=function(){m.remove();editCal(el.getAttribute('data-id'));};});
+  if($('dadd'))$('dadd').onclick=function(){m.remove();editCal(null,ds);};
+}
+function editCal(id,ds){
+  var entries=state.cache.calendar.entries;
+  var e=id?entries.filter(function(x){return x.id===id;})[0]:{id:'cal-'+Date.now().toString(36),date:ds||new Date().toISOString().slice(0,10),time:'09:00',platforms:['Instagram'],title:'',body:'',hashtags:[],status:'scheduled',campaign:'',lp:'',media:[]};
+  if(!e)return;
+  var m=modal('<h3>'+(id?'Edit post':'New post')+'</h3>'+
+  '<div class="row"><div><label>Date</label><input id="c_d" type="date" value="'+esc(e.date)+'"></div><div><label>Time</label><input id="c_t" type="time" value="'+esc(e.time||'09:00')+'"></div></div>'+
+  '<label>Platforms (comma separated)</label><input id="c_p" value="'+esc((e.platforms||[]).join(', '))+'">'+
+  '<label>Title / hook</label><input id="c_ti" value="'+esc(e.title||'')+'">'+
+  '<label>Body</label><textarea id="c_b" rows="5">'+esc(e.body||'')+'</textarea>'+
+  '<label>Hashtags (comma separated)</label><input id="c_h" value="'+esc((e.hashtags||[]).join(', '))+'">'+
+  '<div class="row"><div><label>Status</label><select id="c_s">'+['scheduled','published','cancelled'].map(function(s){return '<option'+(e.status===s?' selected':'')+'>'+s+'</option>';}).join('')+'</select></div><div><label>Campaign id (optional)</label><input id="c_c" value="'+esc(e.campaign||'')+'"></div></div>'+
+  '<div class="mfoot"><button class="btn ghost" id="c_del">Delete</button><button class="btn ghost" id="c_x">Cancel</button><button class="btn gold" id="c_ok">Save</button></div>');
+  $('c_x').onclick=function(){m.remove();mCalendar();};
+  $('c_del').onclick=function(){e.status='cancelled';e.updated=new Date().toISOString();saveFile('calendar',state.cache.calendar).then(function(r){m.remove();toast(r.ok?'Marked cancelled':'Save failed');mCalendar();});};
+  $('c_ok').onclick=function(){
+    e.date=$('c_d').value;e.time=$('c_t').value;e.platforms=$('c_p').value.split(',').map(function(s){return s.trim();}).filter(Boolean);
+    e.title=$('c_ti').value;e.body=$('c_b').value;e.hashtags=$('c_h').value.split(',').map(function(s){return s.trim();}).filter(Boolean);
+    e.status=$('c_s').value;e.campaign=$('c_c').value.trim();e.updated=new Date().toISOString();
+    if(!e.date){toast('Date required');return;}
+    if(entries.indexOf(e)<0)entries.push(e);
+    saveFile('calendar',state.cache.calendar).then(function(r){m.remove();if(r.ok){toast('Saved to central calendar');mCalendar();}else toast('Save failed');});
+  };
+}
+
+/* ---------- composer ---------- */
+function mComposer(){
+  Promise.all([loadFile('campaigns'),loadFile('landing-pages'),loadFile('media')]).then(function(){
+    var camps=(state.cache.campaigns&&state.cache.campaigns.campaigns)||[];
+    var lps=(state.cache['landing-pages']&&state.cache['landing-pages'].pages)||[];
+    var media=(state.cache.media&&state.cache.media.items)||[];
+    var h='<h1>Composer</h1><div class="sub">Write once, tailor per platform, schedule centrally.</div><div class="grid2"><div class="card">'+
+    '<label>Headline / hook</label><input id="p_t">'+
+    '<label>Platforms</label><div style="display:flex;gap:8px;flex-wrap:wrap;font-size:.8rem;margin-top:4px">'+['TikTok','Instagram','Facebook','LinkedIn','X','YouTube','WhatsApp'].map(function(p){return '<label style="margin:0;font-size:.8rem;text-transform:none;letter-spacing:0;font-weight:400;display:flex;align-items:center;gap:4px"><input type="checkbox" class="pchk" value="'+p+'" style="width:auto">'+p+'</label>';}).join('')+'</div>'+
+    '<label>Caption</label><textarea id="p_b" rows="6"></textarea>'+
+    '<label>Hashtags (comma separated)</label><input id="p_h" placeholder="#NoGCSEsNeeded, #FundedDegrees">'+
+    '<div class="row"><div><label>Campaign</label><select id="p_c"><option value="">— none —</option>'+camps.map(function(c){return '<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>';}).join('')+'</select></div><div><label>Landing page</label><select id="p_l"><option value="">— none —</option>'+lps.filter(function(p){return p.status==='published';}).map(function(p){return '<option value="/lp/'+esc(p.slug)+'">'+esc(p.title)+'</option>';}).join('')+'</select></div></div>'+
+    '<label>Media</label><select id="p_m"><option value="">— none —</option>'+media.map(function(mi){return '<option value="'+esc(mi.url)+'">'+esc(mi.name)+'</option>';}).join('')+'</select>'+
+    '<div class="row"><div><label>Schedule date (optional)</label><input id="p_d" type="date"></div><div><label>Time</label><input id="p_t2" type="time" value="09:00"></div></div>'+
+    '<div style="margin-top:14px;display:flex;gap:10px"><button class="btn gold" id="p_save">Save & schedule</button><button class="btn ghost" id="p_draft">Save as draft idea</button></div></div>'+
+    '<div class="card"><h3>Platform preview</h3><div class="prev-phone"><div class="prev-head">STUDENT HUB</div><img id="pv_img" class="prev-img" style="display:none" alt=""><div class="prev-body" id="pv_b" style="font-family:Georgia,serif;font-size:1rem;color:#6d1a2c;font-weight:700">Your headline appears here</div><div class="prev-body" id="pv_b2" style="font-family:system-ui;font-weight:400;color:#231a14"></div><div class="prev-body" id="pv_h" style="color:#6d1a2c;font-size:.75rem"></div></div></div></div>';
+    $('view').innerHTML=h;
+    var upd=function(){$('pv_b').textContent=$('p_t').value||'Your headline appears here';$('pv_b2').textContent=$('p_b').value;$('pv_h').textContent=$('p_h').value;var mi=$('p_m');$('pv_img').style.display=mi.value?'block':'none';if(mi.value)$('pv_img').src=mi.value;};
+    ['p_t','p_b','p_h','p_m'].forEach(function(id){$(id).addEventListener('input',upd);$(id).addEventListener('change',upd);});
+    function collect(){
+      var plats=[];Array.prototype.forEach.call(document.querySelectorAll('.pchk'),function(c){if(c.checked)plats.push(c.value);});
+      return {title:$('p_t').value,body:$('p_b').value,hashtags:$('p_h').value.split(',').map(function(s){return s.trim();}).filter(Boolean),platforms:plats,campaign:$('p_c').value,lp:$('p_l').value,media:[$('p_m').value].filter(Boolean),date:$('p_d').value,time:$('p_t2').value||'09:00'};
+    }
+    function save(stage){
+      var c=collect();if(!c.title){toast('Headline required');return;}
+      if(stage==='scheduled'&&!c.date){toast('Pick a schedule date first');return;}
+      var now=new Date().toISOString();
+      var card={id:'c-'+Date.now().toString(36),title:c.title,body:c.body,hashtags:c.hashtags,platforms:c.platforms,campaign:c.campaign,lp:c.lp,media:c.media,stage:stage,updated:now};
+      state.cache.content=state.cache.content||{cards:[]};state.cache.content.cards.unshift(card);
+      var p1=saveFile('content',state.cache.content);
+      var p2=Promise.resolve();
+      if(stage==='scheduled'){
+        state.cache.calendar=state.cache.calendar||{entries:[]};
+        state.cache.calendar.entries.push({id:'cal-'+Date.now().toString(36),date:c.date,time:c.time,platforms:c.platforms,title:c.title,body:c.body,hashtags:c.hashtags,status:'scheduled',campaign:c.campaign,lp:c.lp,media:c.media,updated:now});
+        p2=saveFile('calendar',state.cache.calendar);
+      }
+      Promise.all([p1,p2]).then(function(rs){var bad=rs.filter(function(r){return !r.ok;});if(bad.length)toast('Save failed: '+((bad[0].j&&bad[0].j.message)||'error'));else toast(stage==='scheduled'?'Saved & scheduled':'Draft saved');$('p_t').value='';$('p_b').value='';});
+    }
+    $('p_save').onclick=function(){save('scheduled');};
+    $('p_draft').onclick=function(){save('ideas');};
+  });
+}
+
+/* ---------- campaigns ---------- */
+function mCampaigns(){
+  Promise.all([loadFile('campaigns'),loadEnquiries(),loadFile('landing-pages')]).then(function(){
+    var camps=(state.cache.campaigns&&state.cache.campaigns.campaigns)||[],enq=state.cache.enquiries||[];
+    var byCamp={};enq.forEach(function(e){var k=e.campaign||'';if(k)byCamp[k]=(byCamp[k]||0)+1;});
+    var h='<h1>Campaigns</h1><div class="sub">Each campaign routes a specific audience to its landing page and carries its own tracking.</div>';
+    if(roleLevel()>=4)h+='<button class="btn gold" id="cnewb" style="margin-bottom:12px">+ New campaign</button>';
+    h+=camps.map(function(c){return '<div class="card"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px"><div><h3>'+esc(c.name)+' <span class="chip '+(c.status==='active'?'pub':'dr')+'">'+esc(c.status)+'</span></h3>'+
+    '<div style="font-size:.8rem;color:#5b4a3f;margin:4px 0">Audience: '+esc(c.audience)+' · Objective: '+esc(c.objective||'—')+' · Channels: '+esc((c.channels||[]).join(', '))+'<br>Landing page: <a style="color:#6d1a2c" href="'+esc(c.lp)+'" target="_blank">'+esc(c.lp)+'</a> · Courses linked: '+((c.courses||[]).length)+' · Enquiries: <b>'+(byCamp[c.id]||0)+'</b></div>'+
+    '<div style="font-size:.74rem;color:#8a7566">Tracking: '+esc(c.utm||'—')+'</div></div>'+
+    (roleLevel()>=4?'<div><button class="btn sm ghost" data-edit="'+esc(c.id)+'">Edit</button></div>':'')+'</div></div>';}).join('');
+    $('view').innerHTML=h;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-edit]'),function(el){el.onclick=function(){campModal(camps.filter(function(c){return c.id===el.getAttribute('data-edit');})[0]);};});
+    if($('cnewb'))$('cnewb').onclick=function(){campModal(null);};
+  });
+}
+function campModal(c){
+  var camps=state.cache.campaigns.campaigns;
+  var isNew=!c;c=c||{id:'camp-'+(c||Date.now().toString(36))&&Date.now().toString(36),name:'',audience:'',objective:'',courses:[],lp:'',channels:[],start:'',end:'',status:'active',utm:'',assets:[]};
+  var m=modal('<h3>'+(isNew?'New campaign':'Edit campaign')+'</h3>'+
+  '<label>Campaign name</label><input id="k_n" value="'+esc(c.name)+'">'+
+  '<div class="row"><div><label>Target audience</label><input id="k_a" value="'+esc(c.audience||'')+'"></div><div><label>Objective</label><input id="k_o" value="'+esc(c.objective||'')+'"></div></div>'+
+  '<div class="row"><div><label>Landing page</label><input id="k_l" value="'+esc(c.lp||'')+'"></div><div><label>Status</label><select id="k_s">'+['active','paused','ended'].map(function(s){return '<option'+(c.status===s?' selected':'')+'>'+s+'</option>';}).join('')+'</select></div></div>'+
+  '<div class="row"><div><label>Start date</label><input id="k_d1" type="date" value="'+esc(c.start||'')+'"></div><div><label>End date</label><input id="k_d2" type="date" value="'+esc(c.end||'')+'"></div></div>'+
+  '<label>Channels (comma separated)</label><input id="k_ch" value="'+esc((c.channels||[]).join(', '))+'">'+
+  '<label>Course ids (comma separated)</label><input id="k_co" value="'+esc((c.courses||[]).join(', '))+'">'+
+  '<label>Tracking parameters</label><input id="k_u" value="'+esc(c.utm||'')+'">'+
+  '<div class="mfoot"><button class="btn ghost" id="k_x">Cancel</button><button class="btn gold" id="k_ok">Save</button></div>');
+  $('k_x').onclick=function(){m.remove();};
+  $('k_ok').onclick=function(){
+    c.name=$('k_n').value;c.audience=$('k_a').value;c.objective=$('k_o').value;c.lp=$('k_l').value.trim();c.status=$('k_s').value;
+    c.start=$('k_d1').value;c.end=$('k_d2').value;c.channels=$('k_ch').value.split(',').map(function(s){return s.trim();}).filter(Boolean);
+    c.courses=$('k_co').value.split(',').map(function(s){return s.trim();}).filter(Boolean);c.utm=$('k_u').value;
+    if(!c.name){toast('Name required');return;}
+    if(isNew){c.id='camp-'+Date.now().toString(36);camps.push(c);}
+    saveFile('campaigns',state.cache.campaigns).then(function(r){m.remove();if(r.ok){toast('Saved');mCampaigns();}else toast('Save failed');});
+  };
+}
+
+/* ---------- media ---------- */
+function mMedia(){
+  api('/api/media').then(function(r){
+    var items=(r.j&&r.j.items)||[];
+    var h='<h1>Media Library</h1><div class="sub">Brand assets, post creatives and uploads. Copy a path to reuse it in the composer.</div>';
+    if(roleLevel()>=4)h+='<div class="card"><input type="file" id="mf" accept="image/jpeg,image/png,image/webp,video/mp4"> <button class="btn sm gold" id="mup" style="margin-left:8px">Upload</button><span id="mstat" style="font-size:.8rem;color:#8a7566;margin-left:8px"></span></div>';
+    h+='<div class="mgrid">'+items.map(function(mi){
+      var vis=mi.type==='video'?'<video src="'+esc(mi.url)+'" muted></video>':'<img src="'+esc(mi.url)+'" alt="'+esc(mi.name)+'" loading="lazy">';
+      return '<div class="mitem">'+vis+'<div class="nm">'+esc(mi.name)+'<br><button class="btn sm ghost" data-copy="'+esc(mi.url)+'" style="margin-top:4px">Copy path</button></div></div>';
+    }).join('')+'</div>';
+    $('view').innerHTML=h;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'),function(el){el.onclick=function(){navigator.clipboard.writeText(el.getAttribute('data-copy')).then(function(){toast('Path copied');});};});
+    if($('mup'))$('mup').onclick=function(){
+      var f=$('mf').files[0];if(!f){toast('Choose a file first');return;}
+      if(f.size>4*1024*1024){toast('Max 4 MB');return;}
+      $('mstat').textContent='Uploading…';
+      var rd=new FileReader();rd.onload=function(){
+        var b64=String(rd.result).split(',')[1];
+        api('/api/media',{method:'POST',body:JSON.stringify({name:f.name,type:f.type,dataB64:b64})}).then(function(r){
+          if(r.ok){toast('Uploaded');mMedia();}else{($('mstat').textContent='Upload failed: '+((r.j&&r.j.message)||r.code));}
+        });
+      };rd.readAsDataURL(f);
+    };
+  });
+}
+
+/* ---------- brand ---------- */
+function mBrand(){
+  loadFile('brand').then(function(){
+    var b=state.cache.brand;
+    var h='<h1>Brand Studio</h1><div class="sub">The visual identity every post, page and creative follows.</div><div class="grid2">'+
+    '<div class="card"><h3>Colours</h3>'+Object.keys(b.colors||{}).map(function(k){return '<div class="row" style="margin-bottom:6px"><div style="display:flex;align-items:center;gap:8px"><input type="color" value="'+esc(b.colors[k])+'" data-c="'+esc(k)+'" style="width:46px;padding:2px"><span style="font-size:.8rem">'+esc(k)+'</span></div><input value="'+esc(b.colors[k])+'" data-cv="'+esc(k)+'"></div>';}).join('')+
+    '<h3 style="margin-top:12px">Fonts</h3><label>Heading font</label><input id="b_fh" value="'+esc((b.fonts||{}).heading||'')+'"><label>Body font</label><input id="b_fb" value="'+esc((b.fonts||{}).body||'')+'">'+
+    '<h3 style="margin-top:12px">Identity</h3><label>Tagline</label><input id="b_t" value="'+esc(b.tagline||'')+'">'+
+    '</div><div><div class="card"><h3>Guidelines</h3><textarea id="b_g" rows="8">'+esc(b.guidelines||'')+'</textarea>'+
+    '<h3 style="margin-top:12px">Templates</h3><div>'+(b.templates||[]).map(function(t){return '<span class="chip">'+esc(t)+'</span>';}).join(' ')+'</div></div>'+
+    '<div class="card"><h3>Live preview</h3><div style="background:'+esc(b.colors.maroon)+';color:#fff;padding:18px;border-radius:12px;font-family:'+esc((b.fonts||{}).heading||'Georgia')+'"><span style="color:'+esc(b.colors.gold)+'">★</span> '+esc(b.tagline||'')+'</div><button class="btn gold" style="margin-top:12px" id="b_save">Save brand</button></div></div></div>';
+    $('view').innerHTML=h;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-c]'),function(el){el.addEventListener('input',function(){document.querySelector('[data-cv="'+el.getAttribute('data-c')+'"]').value=el.value;});});
+    $('b_save').onclick=function(){
+      Object.keys(b.colors||{}).forEach(function(k){var el=document.querySelector('[data-cv="'+k+'"]');if(el)b.colors[k]=el.value;});
+      b.fonts=b.fonts||{};b.fonts.heading=$('b_fh').value;b.fonts.body=$('b_fb').value;b.tagline=$('b_t').value;b.guidelines=$('b_g').value;
+      saveFile('brand',b).then(function(r){toast(r.ok?'Brand saved':'Save failed');});
+    };
+  });
+}
+
+/* ---------- AI assistant ---------- */
+function mAI(){
+  var h='<h1>AI Content Assistant</h1><div class="sub">Generates editable drafts grounded in the verified facts. Never invents funding promises or testimonials.</div><div class="grid2"><div class="card">'+
+  '<label>What do you need?</label><textarea id="a_p" rows="5" placeholder="e.g. A TikTok hook + caption for parents applying together for the £15,000 funding ceiling"></textarea>'+
+  '<div class="row"><div><label>Platform</label><select id="a_pl">'+['TikTok','Instagram','Facebook','LinkedIn','X','YouTube','WhatsApp'].map(function(p){return '<option>'+p+'</option>';}).join('')+'</select></div><div><label>Audience</label><select id="a_au">'+['fresh-start learners','aspiring entrepreneurs','business owners','career changers','career progressers','practical learners','parents & couples'].map(function(a){return '<option>'+a+'</option>';}).join('')+'</select></div></div>'+
+  '<button class="btn gold" id="a_go" style="margin-top:12px">Generate draft</button><div class="notice" id="a_msg" style="display:none"></div></div>'+
+  '<div><div class="ai-out" id="a_out" style="display:none"></div><div style="margin-top:10px" id="a_acts"></div></div></div>';
+  $('view').innerHTML=h;
+  $('a_go').onclick=function(){
+    if(!$('a_p').value){toast('Describe what you need first');return;}
+    $('a_go').disabled=true;$('a_msg').style.display='block';$('a_msg').textContent='Generating…';
+    api('/api/ai',{method:'POST',body:JSON.stringify({prompt:$('a_p').value,platform:$('a_pl').value,audience:$('a_au').value})}).then(function(r){
+      $('a_go').disabled=false;
+      if(r.ok&&r.j.ok){$('a_msg').style.display='none';$('a_out').style.display='block';$('a_out').textContent=r.j.text;
+        $('a_acts').innerHTML='<button class="btn sm" id="a_use">Load into Composer</button>';
+        $('a_use').onclick=function(){try{sessionStorage.setItem('sh_ai_prefill',r.j.text);}catch(e){}state.view='composer';render();};
+      } else if(r.j&&r.j.needsConfig){$('a_msg').textContent=r.j.message;$('a_out').style.display='none';}
+      else{$('a_msg').textContent='Generation failed: '+((r.j&&r.j.message)||r.code);}
+    });
+  };
+  var pre=null;try{pre=sessionStorage.getItem('sh_ai_prefill');}catch(e){}
+  if(pre){try{sessionStorage.removeItem('sh_ai_prefill');}catch(e){}$('a_out').style.display='block';$('a_out').textContent=pre;$('a_acts').innerHTML='<span class="notice" style="display:block">Draft loaded — finish it in the Composer below (open Composer in the sidebar, the draft is on your clipboard).</span>';navigator.clipboard.writeText(pre).catch(function(){});}
+}
+
+/* ---------- approvals ---------- */
+function mApprovals(){
+  loadFile('content').then(function(){
+    var cards=((state.cache.content&&state.cache.content.cards)||[]).filter(function(c){return c.stage==='review';});
+    var h='<h1>Approvals</h1><div class="sub">Content submitted for review. '+ (roleLevel()>=3?'You can approve, request changes or reject.':'You need reviewer access or higher to act.') +'</div>';
+    h+=cards.length?cards.map(function(c){return '<div class="card"><h3>'+esc(c.title)+'</h3><div style="font-size:.82rem;color:#5b4a3f;white-space:pre-wrap;margin:6px 0">'+esc(c.body||'')+'</div><div style="font-size:.72rem;color:#8a7566">Platforms: '+esc((c.platforms||[]).join(', '))+' · updated '+fmt(c.updated)+'</div>'+
+    (roleLevel()>=3?'<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" data-ap="approve" data-id="'+esc(c.id)+'">Approve</button><button class="btn sm ghost" data-ap="request-changes" data-id="'+esc(c.id)+'">Request changes</button><button class="btn sm ghost" data-ap="reject" data-id="'+esc(c.id)+'">Reject</button></div><input id="n_'+esc(c.id)+'" placeholder="Note (for changes / rejection)" style="margin-top:8px">':'')+'</div>';}).join(''):'<div class="notice">Nothing waiting for review.</div>';
+    $('view').innerHTML=h;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-ap]'),function(el){el.onclick=function(){
+      var id=el.getAttribute('data-id');
+      api('/api/data',{method:'POST',body:JSON.stringify({file:'content',action:el.getAttribute('data-ap'),id:id,note:$('n_'+id)?$('n_'+id).value:''})}).then(function(r){toast(r.ok?'Done':'Failed: '+((r.j&&r.j.message)||r.code));if(r.ok)mApprovals();});
+    };});
+  });
+}
+
+/* ---------- analytics ---------- */
+function mAnalytics(){
+  Promise.all([loadEnquiries(),api('/api/track')]).then(function(){
+    var enq=state.cache.enquiries||[],days=(r0&&r0.j&&r0.j.days)||{};
+    var t=apiLast&&apiLast.j?apiLast.j.days:{};
+    var h='<h1>Analytics</h1><div class="sub">Real data only. Metrics with no source connected yet are labelled, never estimated.</div>';
+    var byDay={},bySrc={},byCamp={},byCourse={};
+    enq.forEach(function(e){
+      var d=(e.ts||'').slice(0,10);byDay[d]=(byDay[d]||0)+1;
+      var s=(e.utm&&e.utm.source)||'direct';bySrc[s]=(bySrc[s]||0)+1;
+      var c=e.campaign||(e.utm&&e.utm.campaign)||'none';byCamp[c]=(byCamp[c]||0)+1;
+      var co=e.course||'unspecified';byCourse[co]=(byCourse[co]||0)+1;
+    });
+    var pvDays={},pvTotal=0;
+    Object.keys(t).forEach(function(k){pvDays[k]=t[k].count||0;pvTotal+=pvDays[k];});
+    var maxE=Math.max(1,Math.max.apply(null,Object.keys(byDay).map(function(k){return byDay[k];}).concat([1])));
+    var dkeys=Object.keys(byDay).sort().slice(-14);
+    h+='<div class="card"><h3>Enquiries by day (last 14 active days)</h3>'+(dkeys.length?dkeys.map(function(k){return '<div style="display:flex;align-items:center;gap:8px;font-size:.75rem;margin:3px 0"><span style="width:74px;color:#8a7566">'+k.slice(5)+'</span><div class="bar" style="flex:1"><i style="width:'+Math.round(byDay[k]/maxE*100)+'%"></i></div><b>'+byDay[k]+'</b></div>';}).join(''):'<p style="font-size:.85rem;color:#8a7566">No enquiries recorded yet.</p>')+'</div>';
+    h+='<div class="grid2"><div class="card"><h3>Enquiries by traffic source</h3>'+(Object.keys(bySrc).length?Object.keys(bySrc).sort(function(a,b){return bySrc[b]-bySrc[a];}).map(function(k){return '<div style="display:flex;justify-content:space-between;font-size:.85rem;padding:4px 0;border-bottom:1px solid #f1e9da"><span>'+esc(k)+'</span><b>'+bySrc[k]+'</b></div>';}).join(''):'<p style="font-size:.85rem;color:#8a7566">No data yet.</p>')+'</div>'+
+    '<div class="card"><h3>Enquiries by campaign</h3>'+(Object.keys(byCamp).length?Object.keys(byCamp).sort(function(a,b){return byCamp[b]-byCamp[a];}).map(function(k){return '<div style="display:flex;justify-content:space-between;font-size:.85rem;padding:4px 0;border-bottom:1px solid #f1e9da"><span>'+esc(k)+'</span><b>'+byCamp[k]+'</b></div>';}).join(''):'<p style="font-size:.85rem;color:#8a7566">No data yet.</p>')+'</div></div>';
+    h+='<div class="card"><h3>Site page views (tracked)</h3>'+(pvTotal?Object.keys(pvDays).sort().map(function(k){return '<div style="display:flex;justify-content:space-between;font-size:.85rem;padding:4px 0;border-bottom:1px solid #f1e9da"><span>'+k+'</span><b>'+pvDays[k]+'</b></div>';}).join(''):'<p style="font-size:.85rem;color:#8a7566">No page-view data yet — views start recording once storage is connected.</p>')+'</div>';
+    h+='<div class="notice"><b>Not connected yet:</b> social engagement metrics (likes, views, followers) need the Metricool connection feeding the studio; cost-per-enquiry needs ad-spend data. Everything shown above is measured directly by this platform.</div>';
+    $('view').innerHTML=h;
+  });
+}
+var apiLast=null;
+
+/* ---------- landing pages ---------- */
+function mLPs(){
+  Promise.all([api('/api/lp?list=1'),loadEnquiries(),api('/api/track')]).then(function(r){
+    var pages=(r[0].j&&r[0].j.pages)||[],enq=state.cache.enquiries||[];
+    var tracks=apiLast&&apiLast.j?apiLast.j.days:{};
+    var pvLP={},enLP={};
+    enq.forEach(function(e){if(e.lp)enLP[e.lp]=(enLP[e.lp]||0)+1;});
+    Object.keys(tracks).forEach(function(k){var l=tracks[k].lps||{};Object.keys(l).forEach(function(x){pvLP[x]=(pvLP[x]||0)+l[x];});});
+    var h='<h1>Landing Pages</h1><div class="sub">Campaign pages for each audience. Published pages go live at /lp/&lt;slug&gt; instantly.</div>';
+    if(roleLevel()>=4)h+='<button class="btn gold" id="lnew" style="margin-bottom:12px">+ New landing page</button>';
+    h+='<div class="card">'+tbl(['Page','Status','URL','Views','Enquiries','Actions'],pages.map(function(p){
+      var acts=roleLevel()>=4?('<button class="btn sm ghost" data-le="'+esc(p.slug)+'">Edit</button> <button class="btn sm ghost" data-lp2="'+esc(p.slug)+'">'+(p.status==='published'?'Unpublish':'Publish')+'</button> <button class="btn sm ghost" data-ld="'+esc(p.slug)+'">Duplicate</button>'):'';
+      return ['<b>'+esc(p.title)+'</b><br><span style="font-size:.72rem;color:#8a7566">'+esc(p.audience||'')+'</span>',
+        '<span class="chip '+(p.status==='published'?'pub':'dr')+'">'+esc(p.status)+'</span>',
+        p.status==='published'?'<a style="color:#6d1a2c" href="/lp/'+esc(p.slug)+'" target="_blank">/lp/'+esc(p.slug)+'</a>':'/lp/'+esc(p.slug),
+        pvLP[p.slug]||0,enLP[p.slug]||0,acts];
+    }))+'</div>';
+    $('view').innerHTML=h;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-le]'),function(el){el.onclick=function(){lpModal(pages.filter(function(p){return p.slug===el.getAttribute('data-le');})[0]);};});
+    Array.prototype.forEach.call(document.querySelectorAll('[data-lp2]'),function(el){el.onclick=function(){
+      var p=pages.filter(function(x){return x.slug===el.getAttribute('data-lp2');})[0];
+      p.status=p.status==='published'?'draft':'published';
+      api('/api/lp',{method:'POST',body:JSON.stringify({action:'save',lp:p})}).then(function(r){toast(r.ok?(p.status==='published'?'Published — live now':'Unpublished'):'Failed');mLPs();});
+    };});
+    Array.prototype.forEach.call(document.querySelectorAll('[data-ld]'),function(el){el.onclick=function(){
+      var p=pages.filter(function(x){return x.slug===el.getAttribute('data-ld');})[0];
+      var copy=JSON.parse(JSON.stringify(p));copy.slug=p.slug+'-copy-'+Date.now().toString(36);copy.title=p.title+' (copy)';copy.status='draft';
+      api('/api/lp',{method:'POST',body:JSON.stringify({action:'save',lp:copy})}).then(function(r){toast(r.ok?'Duplicated as draft':'Failed');mLPs();});
+    };});
+    if($('lnew'))$('lnew').onclick=function(){lpModal(null);};
+  });
+}
+function lpModal(p){
+  var isNew=!p;
+  p=p||{slug:'',title:'',audience:'',headline:'',sub:'',bullets:[],courses:[],faq:[],cta:'Check if you qualify',hero:'assets/day4.jpg',status:'draft',campaign:'',utm:''};
+  var m=modal('<h3>'+(isNew?'New landing page':'Edit landing page')+'</h3>'+
+  '<div class="row"><div><label>Slug (URL: /lp/slug)</label><input id="l_s" value="'+esc(p.slug)+'" '+(isNew?'':'disabled')+'></div><div><label>Audience</label><input id="l_a" value="'+esc(p.audience||'')+'"></div></div>'+
+  '<label>Page title</label><input id="l_t" value="'+esc(p.title||'')+'">'+
+  '<label>Headline</label><input id="l_h" value="'+esc(p.headline||'')+'">'+
+  '<label>Sub-heading</label><textarea id="l_su" rows="2">'+esc(p.sub||'')+'</textarea>'+
+  '<label>Benefit bullets (one per line)</label><textarea id="l_b" rows="4">'+esc((p.bullets||[]).join('\n'))+'</textarea>'+
+  '<label>Course ids (comma separated, from the catalogue)</label><input id="l_c" value="'+esc((p.courses||[]).join(', '))+'">'+
+  '<label>Hero image path</label><input id="l_i" value="'+esc(p.hero||'')+'">'+
+  '<div class="row"><div><label>CTA text</label><input id="l_ct" value="'+esc(p.cta||'')+'"></div><div><label>Campaign id</label><input id="l_ca" value="'+esc(p.campaign||'')+'"></div></div>'+
+  '<div class="mfoot"><button class="btn ghost" id="l_x">Cancel</button><button class="btn gold" id="l_ok">Save</button></div>');
+  $('l_x').onclick=function(){m.remove();};
+  $('l_ok').onclick=function(){
+    var slug=$('l_s').value.trim().toLowerCase().replace(/[^a-z0-9-]/g,'-');
+    if(!slug){toast('Slug required');return;}
+    p.slug=slug;p.audience=$('l_a').value;p.title=$('l_t').value;p.headline=$('l_h').value;p.sub=$('l_su').value;
+    p.bullets=$('l_b').value.split('\n').map(function(s){return s.trim();}).filter(Boolean);
+    p.courses=$('l_c').value.split(',').map(function(s){return s.trim();}).filter(Boolean);
+    p.hero=$('l_i').value.trim();p.cta=$('l_ct').value;p.campaign=$('l_ca').value.trim();
+    p.utm='utm_source=social&utm_medium=cpc&utm_campaign='+(p.campaign||slug);
+    api('/api/lp',{method:'POST',body:JSON.stringify({action:'save',lp:p})}).then(function(r){
+      m.remove();if(r.ok){toast('Saved');mLPs();}else toast('Save failed: '+((r.j&&r.j.message)||r.code));
+    });
+  };
+}
+boot();
+</script>
+</body>
+</html>

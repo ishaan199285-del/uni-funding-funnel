@@ -1,0 +1,303 @@
+{
+ "pages": [
+  {
+   "slug": "start-a-business",
+   "title": "Start a Business",
+   "audience": "entrepreneur",
+   "headline": "Got a business idea? Learn how to make it real.",
+   "sub": "Turning an idea into a trading business takes planning, financial literacy and operational know-how. These funded courses teach exactly that — studied 2 days a week around your current life.",
+   "bullets": [
+    "Learn planning, finance and operations while you build",
+    "Up to £11,000 towards tuition, or £15,000 applying as a couple",
+    "No GCSEs needed on HND routes — 2 years of work experience counts"
+   ],
+   "courses": [
+    "ba-global-business-entrepreneurship",
+    "bsc-ai-in-business",
+    "hnd-business",
+    "bsc-business-and-tourism"
+   ],
+   "faq": [
+    {
+     "q": "I haven't started trading yet. Does that matter?",
+     "a": "No. These routes are designed for people at the idea stage who want the skills to launch properly."
+    },
+    {
+     "q": "Do I need GCSEs or A-Levels?",
+     "a": "Not for most routes. Two years of work experience can stand in for them on the HND routes, and degree routes start from a foundation year. Your situation is checked with you at interview."
+    },
+    {
+     "q": "How much funding is there?",
+     "a": "Up to £11,000 towards tuition for a single applicant, and up to £15,000 where you apply as a couple or with children. These are ceilings, not promises — eligibility is confirmed at enrolment."
+    },
+    {
+     "q": "How often do I attend?",
+     "a": "Two days a week, about 4 hours a day, with classes running Monday to Saturday so study fits around work and family."
+    },
+    {
+     "q": "When do courses start?",
+     "a": "There is a February 2027 intake (closing soon) and a Summer 2027 intake open now."
+    }
+   ],
+   "cta": "Check if you qualify",
+   "hero": "assets/day4.jpg",
+   "status": "published",
+   "campaign": "start-a-business",
+   "utm": "utm_source=social&utm_medium=cpc&utm_campaign=start-a-business",
+   "created": "2026-12-25T23:00:05.977688Z"
+  },
+  {
+   "slug": "grow-your-business",
+   "title": "Grow Your Business",
+   "audience": "business-owner",
+   "headline": "You've built something. Now take it further.",
+   "sub": "Add the levers that scale a business: financial management, leadership, digital technology and operations. Study 2 days a week around running the business, and apply what you learn the same week.",
+   "bullets": [
+    "Finance, leadership and digital skills that scale a business",
+    "Study around the business — 2 days a week, classes Mon-Sat",
+    "Funding up to £11,000 single / £15,000 couple or with children"
+   ],
+   "courses": [
+    "ba-global-business-management",
+    "bsc-accounting-financial-management",
+    "ba-project-management",
+    "hnd-business",
+    "msc-global-business",
+    "msc-project-management"
+   ],
+   "faq": [
+    {
+     "q": "Do I need GCSEs or A-Levels?",
+     "a": "Not for most routes. Two years of work experience can stand in for them on the HND routes, and degree routes start from a foundation year. Your situation is checked with you at interview."
+    },
+    {
+     "q": "How much funding is there?",
+     "a": "Up to £11,000 towards tuition for a single applicant, and up to £15,000 where you apply as a couple or with children. These are ceilings, not promises — eligibility is confirmed at enrolment."
+    },
+    {
+     "q": "How often do I attend?",
+     "a": "Two days a week, about 4 hours a day, with classes running Monday to Saturday so study fits around work and family."
+    },
+    {
+     "q": "When do courses start?",
+     "a": "There is a February 2027 intake (closing soon) and a Summer 2027 intake open now."
+    }
+   ],
+   "cta": "Check if you qualify",
+   "hero": "assets/day6.jpg",
+   "status": "published",
+   "campaign": "grow-your-business",
+   "utm": "utm_source=social&utm_medium=cpc&utm_campaign=grow-your-business",
+   "created": "2026-12-25T23:00:05.977700Z"
+  },
+  {
+   "slug": "construction-management",
+   "title": "Construction Management",
+   "audience": "practical",
+   "headline": "Lead the site, not just work on it.",
+   "sub": "Move from trade work into construction management with routes built for people already working in the industry. Study 2 days a week, keep earning while you qualify.",
+   "bullets": [
+    "From trade skills to site management",
+    "HND in 2 years, or full BSc (Hons) over 4",
+    "2 days a week — keep working while you study"
+   ],
+   "courses": [
+    "bsc-construction-management",
+    "hnd-construction"
+   ],
+   "faq": [
+    {
+     "q": "I work on site full time. Can I still study?",
+     "a": "Yes — classes run 2 days a week with Monday-to-Saturday options, built around people who work."
+    },
+    {
+     "q": "Do I need GCSEs or A-Levels?",
+     "a": "Not for most routes. Two years of work experience can stand in for them on the HND routes, and degree routes start from a foundation year. Your situation is checked with you at interview."
+    },
+    {
+     "q": "How much funding is there?",
+     "a": "Up to £11,000 towards tuition for a single applicant, and up to £15,000 where you apply as a couple or with children. These are ceilings, not promises — eligibility is confirmed at enrolment."
+    },
+    {
+     "q": "How often do I attend?",
+     "a": "Two days a week, about 4 hours a day, with classes running Monday to Saturday so study fits around work and family."
+    },
+    {
+     "q": "When do courses start?",
+     "a": "There is a February 2027 intake (closing soon) and a Summer 2027 intake open now."
+    }
+   ],
+   "cta": "Check if you qualify",
+   "hero": "assets/day5.jpg",
+   "status": "published",
+   "campaign": "construction-management",
+   "utm": "utm_source=social&utm_medium=cpc&utm_campaign=construction-management",
+   "created": "2026-12-25T23:00:05.977704Z"
+  },
+  {
+   "slug": "change-your-career",
+   "title": "Change Your Career",
+   "audience": "career-changer",
+   "headline": "Your next career doesn't need your old grades.",
+   "sub": "Whether it's computing, AI, psychology or business, these routes start from a foundation year — so your career change starts with skills, not school results.",
+   "bullets": [
+    "Start from a foundation year, no A-Levels required",
+    "Choose computing, AI, psychology or business",
+    "Funding up to £11,000 towards tuition"
+   ],
+   "courses": [
+    "bsc-ai-in-business",
+    "ba-computing",
+    "ba-psychology-with-counselling",
+    "hnd-digital-technologies"
+   ],
+   "faq": [
+    {
+     "q": "Do I need GCSEs or A-Levels?",
+     "a": "Not for most routes. Two years of work experience can stand in for them on the HND routes, and degree routes start from a foundation year. Your situation is checked with you at interview."
+    },
+    {
+     "q": "How much funding is there?",
+     "a": "Up to £11,000 towards tuition for a single applicant, and up to £15,000 where you apply as a couple or with children. These are ceilings, not promises — eligibility is confirmed at enrolment."
+    },
+    {
+     "q": "How often do I attend?",
+     "a": "Two days a week, about 4 hours a day, with classes running Monday to Saturday so study fits around work and family."
+    },
+    {
+     "q": "When do courses start?",
+     "a": "There is a February 2027 intake (closing soon) and a Summer 2027 intake open now."
+    }
+   ],
+   "cta": "Check if you qualify",
+   "hero": "assets/day2.jpg",
+   "status": "published",
+   "campaign": "change-your-career",
+   "utm": "utm_source=social&utm_medium=cpc&utm_campaign=change-your-career",
+   "created": "2026-12-25T23:00:05.977708Z"
+  },
+  {
+   "slug": "return-to-education",
+   "title": "Return to Education",
+   "audience": "fresh-start",
+   "headline": "School wasn't the end of your story.",
+   "sub": "Your HND routes need no formal qualifications if you have 2+ years of work experience (we just ask for proof), and every degree route starts with a foundation year. Study 2 days a week, with support at every step.",
+   "bullets": [
+    "No GCSEs or A-Levels needed on HND routes",
+    "2 years of work experience stands in for them",
+    "Degree routes start from a foundation year"
+   ],
+   "courses": [
+    "hnd-business",
+    "hnd-healthcare-practice",
+    "ba-psychology-with-counselling",
+    "hnd-construction"
+   ],
+   "faq": [
+    {
+     "q": "Do I need GCSEs or A-Levels?",
+     "a": "Not for most routes. Two years of work experience can stand in for them on the HND routes, and degree routes start from a foundation year. Your situation is checked with you at interview."
+    },
+    {
+     "q": "How much funding is there?",
+     "a": "Up to £11,000 towards tuition for a single applicant, and up to £15,000 where you apply as a couple or with children. These are ceilings, not promises — eligibility is confirmed at enrolment."
+    },
+    {
+     "q": "How often do I attend?",
+     "a": "Two days a week, about 4 hours a day, with classes running Monday to Saturday so study fits around work and family."
+    },
+    {
+     "q": "When do courses start?",
+     "a": "There is a February 2027 intake (closing soon) and a Summer 2027 intake open now."
+    }
+   ],
+   "cta": "Check if you qualify",
+   "hero": "assets/tik3.jpg",
+   "status": "published",
+   "campaign": "return-to-education",
+   "utm": "utm_source=social&utm_medium=cpc&utm_campaign=return-to-education",
+   "created": "2026-12-25T23:00:05.977720Z"
+  },
+  {
+   "slug": "digital-and-ai",
+   "title": "Digital & AI Careers",
+   "audience": "career-changer",
+   "headline": "Build a career in the industry everyone is hiring for.",
+   "sub": "AI in business, computing and digital technologies routes that take you from curious to employable — studied 2 days a week with funding available.",
+   "bullets": [
+    "AI in Business, Computing and Digital Technologies routes",
+    "Foundation-year entry — no A-Levels needed",
+    "2 days a week study, funding up to £11,000"
+   ],
+   "courses": [
+    "bsc-ai-in-business",
+    "ba-computing",
+    "hnd-digital-technologies"
+   ],
+   "faq": [
+    {
+     "q": "Do I need GCSEs or A-Levels?",
+     "a": "Not for most routes. Two years of work experience can stand in for them on the HND routes, and degree routes start from a foundation year. Your situation is checked with you at interview."
+    },
+    {
+     "q": "How much funding is there?",
+     "a": "Up to £11,000 towards tuition for a single applicant, and up to £15,000 where you apply as a couple or with children. These are ceilings, not promises — eligibility is confirmed at enrolment."
+    },
+    {
+     "q": "How often do I attend?",
+     "a": "Two days a week, about 4 hours a day, with classes running Monday to Saturday so study fits around work and family."
+    },
+    {
+     "q": "When do courses start?",
+     "a": "There is a February 2027 intake (closing soon) and a Summer 2027 intake open now."
+    }
+   ],
+   "cta": "Check if you qualify",
+   "hero": "assets/day2.jpg",
+   "status": "published",
+   "campaign": "digital-and-ai",
+   "utm": "utm_source=social&utm_medium=cpc&utm_campaign=digital-and-ai",
+   "created": "2026-12-25T23:00:05.977723Z"
+  },
+  {
+   "slug": "healthcare-careers",
+   "title": "Healthcare Careers",
+   "audience": "fresh-start",
+   "headline": "A caring career starts with a proper qualification.",
+   "sub": "The HNC/HND in Healthcare Practice for England is a 2-year route into healthcare careers — with no formal qualifications needed when 2 years of work experience stands in.",
+   "bullets": [
+    "HNC/HND Healthcare Practice for England — 2 years",
+    "No formal qualifications needed with 2 years' experience",
+    "Progression towards further healthcare study"
+   ],
+   "courses": [
+    "hnd-healthcare-practice",
+    "ba-psychology-with-counselling"
+   ],
+   "faq": [
+    {
+     "q": "Do I need GCSEs or A-Levels?",
+     "a": "Not for most routes. Two years of work experience can stand in for them on the HND routes, and degree routes start from a foundation year. Your situation is checked with you at interview."
+    },
+    {
+     "q": "How much funding is there?",
+     "a": "Up to £11,000 towards tuition for a single applicant, and up to £15,000 where you apply as a couple or with children. These are ceilings, not promises — eligibility is confirmed at enrolment."
+    },
+    {
+     "q": "How often do I attend?",
+     "a": "Two days a week, about 4 hours a day, with classes running Monday to Saturday so study fits around work and family."
+    },
+    {
+     "q": "When do courses start?",
+     "a": "There is a February 2027 intake (closing soon) and a Summer 2027 intake open now."
+    }
+   ],
+   "cta": "Check if you qualify",
+   "hero": "assets/tik3.jpg",
+   "status": "published",
+   "campaign": "healthcare-careers",
+   "utm": "utm_source=social&utm_medium=cpc&utm_campaign=healthcare-careers",
+   "created": "2026-12-25T23:00:05.977725Z"
+  }
+ ]
+}

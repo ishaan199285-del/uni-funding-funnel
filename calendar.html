@@ -1,4 +1,9 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Student Hub · Content Calendar</title>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Student Hub · Content Calendar</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--maroon:#6b1220;--maroon2:#8a1c2d;--gold:#c9a227;--ink:#231a14;--bg:#f4f2ef;--card:#fff;--line:#e5e0da}
@@ -10,7 +15,7 @@ body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink
 .chips{margin-left:auto;display:flex;gap:8px}
 .chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:600}
 .chip b{color:#ffd76a}
-.toolbar{display:flex;align-items:center;gap:10px;padding:14px 24px;background:#fff;border-bottom:1px solid var(--line)}
+.toolbar{display:flex;align-items:center;gap:10px;padding:14px 24px;background:#fff;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .toolbar button{font:600 13px Inter;border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 14px;cursor:pointer}
 .toolbar button:hover{border-color:var(--maroon)}
 .weeklabel{font-weight:700;font-size:14px}
@@ -33,7 +38,7 @@ body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink
 .post p{font-size:11px;color:#6d625a;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .post .tags{font-size:10px;color:var(--maroon2);margin-top:4px}
 .status{font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;border-radius:4px;padding:2px 6px}
-.st-scheduled{background:#eef3ea;color:#3e6b34}.st-posted{background:#eef0f2;color:#5a6b7a}
+.st-scheduled{background:#eef3ea;color:#3e6b34}.st-published{background:#eef0f2;color:#5a6b7a}.st-cancelled{background:#f5eaea;color:#8a1c2d}
 .modal{position:fixed;inset:0;background:rgba(35,26,20,.5);display:none;align-items:center;justify-content:center;z-index:9}
 .modal.open{display:flex}
 .sheet{background:#fff;border-radius:14px;width:min(560px,92vw);padding:22px;max-height:86vh;overflow:auto}
@@ -41,52 +46,96 @@ body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink
 .sheet .meta{font-size:12px;color:#8a7f75;margin-bottom:12px}
 .sheet textarea,.sheet input{width:100%;font:13px Inter;border:1px solid var(--line);border-radius:8px;padding:9px 11px;margin:6px 0 12px}
 .sheet textarea{min-height:150px;resize:vertical}
-.sheet .row{display:flex;gap:10px}
 .sheet .actions{display:flex;justify-content:flex-end;gap:10px;margin-top:6px}
 .btn{font:600 13px Inter;border-radius:8px;padding:9px 16px;border:1px solid var(--line);background:#fff;cursor:pointer}
 .btn.primary{background:var(--maroon);color:#fff;border-color:var(--maroon)}
+.notice{background:#fdf7e7;border:1px solid var(--gold);border-radius:10px;padding:10px 14px;font-size:12.5px;color:#6b1220;margin:12px 24px;display:none}
 .foot{padding:18px 24px;font-size:11px;color:#9a8f85;border-top:1px solid var(--line)}
 </style></head><body>
 <div class="topbar"><div><h1>Student Hub — Content Calendar</h1><div class="sub">Editorial schedule · Funded Degrees Manchester</div></div>
-<div class="chips"><span class="chip">Week <b id="wk"></b></span><span class="chip">Posts <b id="np"></b></span><span class="chip">Platforms <b>7</b></span></div></div>
-<div class="toolbar"><span class="weeklabel" id="wl"></span><button onclick="shift(-1)">‹ Previous week</button><button onclick="shift(1)">Next week ›</button><button onclick="location.reload()">Reset</button>
-<div class="legend"><span><span class="dot" style="background:#3e6b34"></span>Posted</span><span><span class="dot" style="background:#c9a227"></span>Scheduled</span></div></div>
+<div class="chips"><span class="chip">Posts <b id="np">0</b></span><span class="chip">Source <b id="src">central</b></span></div></div>
+<div class="toolbar"><span class="weeklabel" id="wl"></span><button onclick="shift(-1)">‹ Previous week</button><button onclick="shift(1)">Next week ›</button><button onclick="load()">Reload</button>
+<div class="legend"><span><span class="dot" style="background:#3e6b34"></span>Published</span><span><span class="dot" style="background:#c9a227"></span>Scheduled</span><a href="/studio" style="color:var(--maroon2);font-weight:700">Open Studio →</a></div></div>
+<div class="notice" id="notice"></div>
 <div class="grid" id="grid"></div>
 <div class="modal" id="modal" onclick="if(event.target===this)closeM()"><div class="sheet">
 <div class="meta" id="mmeta"></div><h2 id="mhook"></h2>
 <label>Time</label><input id="mtime" type="time">
-<label>Status</label><select id="mstat"><option>Scheduled</option><option>Posted</option></select>
+<label>Status</label><select id="mstat"><option value="scheduled">Scheduled</option><option value="published">Published</option><option value="cancelled">Cancelled</option></select>
 <label>Copy</label><textarea id="mbody"></textarea>
 <label>Hashtags</label><input id="mtags">
 <div class="actions"><button class="btn" onclick="closeM()">Close</button><button class="btn primary" onclick="saveM()">Save change</button></div>
 </div></div>
-<div class="foot">Student Hub editorial workspace · adjusts save to this browser · live campaign data loaded from posts.js</div>
-<script src="posts.js?v='+Date.now()+'"></script>
+<div class="foot">Posts are stored centrally and shared across devices and editors. Editing requires a Studio account. Funding figures shown in copy are ceilings, confirmed at enrolment.</div>
 <script>
-const DEFAULT_T={TikTok:"07:30",Instagram:"09:00",YouTube:"12:00",Facebook:"15:00",X:"18:00",LinkedIn:"20:00",WhatsApp:"19:30"};
 const PCOL={TikTok:"#000",Instagram:"#c13584",YouTube:"#c00",Facebook:"#1877f2",X:"#111",LinkedIn:"#0a66c2",WhatsApp:"#25d366"};
-let base=0;
-function wk(d){const t=new Date(Date.UTC(2026,11,22));t.setUTCDate(t.getUTCDate()+d*7);const e=new Date(t);e.setUTCDate(e.getUTCDate()+6);return t.toISOString().slice(0,10)+" → "+e.toISOString().slice(0,10)}
-function ov(id){const s=JSON.parse(localStorage.getItem("sh_cal_overrides")||"{}");return s[id]}
-function render(){const g=document.getElementById("grid");g.innerHTML="";const s=POSTS.filter(p=>true);
-document.getElementById("wk").textContent=wk(base);document.getElementById("np").textContent=POSTS.length;
-for(let i=0;i<7;i++){const d=new Date(Date.UTC(2026,11,22+i+base*7));const key=d.toISOString().slice(0,10);
-const dayPosts=POSTS.filter(p=>p.date===key);const today=new Date().toISOString().slice(0,10);
-const col=document.createElement("div");col.className="day"+(key===today?" today":"");
-col.innerHTML='<div class="dayhead"><span class="d">'+d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"})+'</span><span class="pcount">'+dayPosts.length+' posts</span></div><div class="angle"></div><div class="cards"></div>';
-const angle=(WEEK[i]||{}).angle;if(angle)col.querySelector(".angle").textContent=angle;
-const cw=col.querySelector(".cards");
-dayPosts.forEach(p=>{const o=ov(p.id)||{};const past=o.status?p.status==="Posted":key<today;const st=o.status||((key<today)?"Posted":"Scheduled");
-const el=document.createElement("div");el.className="post";el.style.setProperty("--plat",PCOL[p.platform]||"#888");
-el.innerHTML='<div class="pt"><span class="pbadge" style="color:'+(PCOL[p.platform]||"#555")+'">'+p.platform+'</span><span class="time">'+(o.time||p.time||DEFAULT_T[p.platform]||"09:00")+'</span><span class="status '+(st==="Posted"?"st-posted":"st-scheduled")+'">'+st+'</span></div><h3>'+p.hook+'</h3><p>'+p.body+'</p>'+(p.hashtags?'<div class="tags">'+p.hashtags+'</div>':"");
-el.onclick=()=>openM(p,o,key);cw.appendChild(el)});
-g.appendChild(col)}}
+let ENTRIES=[],base=0,cur=null,central=false;
+function pad(n){return String(n).padStart(2,'0')}
+function dstr(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function fmtDate(s){const [y,m,d]=s.split('-');return new Date(+y,+m-1,+d).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'})}
+async function load(){
+  try{
+    const r=await fetch('/api/data?file=calendar',{headers:{'Accept':'application/json'}});
+    if(r.ok){const j=await r.json();if(j.data&&j.data.entries){ENTRIES=j.data.entries;central=true;}}
+  }catch(e){}
+  if(!central){
+    document.getElementById('src').textContent='posts.js (fallback)';
+    showNotice('Central calendar is not connected yet — showing the bundled schedule. Reads only.');
+    try{const s=document.createElement('script');s.src='posts.js?v='+Date.now();s.onload=buildFromPosts;s.onerror=buildFromPosts;document.head.appendChild(s);}catch(e){buildFromPosts();}
+  } else { render(); }
+}
+function buildFromPosts(){
+  try{
+    const tmap={};WEEK.forEach(w=>tmap[w.date]=w.angle);
+    ENTRIES=POSTS.map(p=>({id:p.id,date:p.date,time:(p.time||'09:00'),platforms:[p.platform],title:p.hook,body:p.body,hashtags:p.tags||[],status:(p.date<'2026-12-26'?'published':'scheduled'),campaign:'',lp:'',media:p.img?[p.img]:[]}));
+  }catch(e){ENTRIES=[];}
+  render();
+}
+function showNotice(t){const n=document.getElementById('notice');n.style.display='block';n.textContent=t;}
+function render(){
+  const g=document.getElementById('grid');g.innerHTML='';
+  document.getElementById('np').textContent=ENTRIES.filter(e=>e.status!=='cancelled').length;
+  const start=new Date();start.setDate(start.getDate()-((start.getDay()+6)%7)+base*7);start.setHours(0,0,0,0);
+  document.getElementById('wl').textContent=fmtDate(dstr(start))+' → '+fmtDate(dstr(new Date(start.getTime()+6*864e5)));
+  const today=dstr(new Date());
+  for(let i=0;i<7;i++){
+    const ds=dstr(new Date(start.getTime()+i*864e5));
+    const day=ENTRIES.filter(e=>e.date===ds&&e.status!=='cancelled').sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+    let h='<div class="day'+(ds===today?' today':'')+'"><div class="dayhead"><span class="d">'+fmtDate(ds)+'</span>'+(day.length?'<span class="pcount">'+day.length+'</span>':'')+'</div><div class="cards">';
+    day.forEach(e=>{
+      const st=(e.status==='published')?'published':'scheduled';
+      h+='<div class="post" data-id="'+e.id+'" style="--plat:'+(PCOL[(e.platforms||[])[0]]||'#888')+'"><div class="pt"><span>'+((e.platforms||[]).join(' · '))+'</span><span class="time">'+(e.time||'')+'</span></div><h3>'+esc(e.title||'')+'</h3><p>'+esc((e.body||'').slice(0,140))+'</p><div class="tags">'+esc((e.hashtags||[]).slice(0,4).join(' '))+'</div><span class="status st-'+st+'">'+st+'</span></div>';
+    });
+    h+='</div></div>';
+    g.innerHTML+=h;
+  }
+  document.querySelectorAll('.post').forEach(el=>{el.onclick=()=>openM(el.getAttribute('data-id'));});
+}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function shift(n){base+=n;render()}
-let cur=null,curO=null;
-function openM(p,o,key){cur=p;curO=o;document.getElementById("mmeta").textContent=p.platform+" · "+key;document.getElementById("mhook").textContent=p.hook;document.getElementById("mbody").value=(o&&o.body)||p.body||"";document.getElementById("mtime").value=(o&&o.time)||p.time||DEFAULT_T[p.platform]||"09:00";document.getElementById("mstat").value=(o&&o.status)||((key<new Date().toISOString().slice(0,10))?"Posted":"Scheduled");document.getElementById("mtags").value=(o&&o.hashtags)||p.hashtags||"";document.getElementById("modal").classList.add("open")}
-function closeM(){document.getElementById("modal").classList.remove("open")}
-function saveM(){const s=JSON.parse(localStorage.getItem("sh_cal_overrides")||"{}");s[cur.id]={time:document.getElementById("mtime").value,status:document.getElementById("mstat").value,body:document.getElementById("mbody").value,hashtags:document.getElementById("mtags").value};localStorage.setItem("sh_cal_overrides",JSON.stringify(s));closeM();render()}
-render();
+function closeM(){document.getElementById('modal').classList.remove('open')}
+function openM(id){
+  cur=ENTRIES.find(e=>e.id===id);if(!cur)return;
+  document.getElementById('mmeta').textContent=fmtDate(cur.date)+' · '+((cur.platforms||[]).join(', '))+(cur.campaign?' · campaign: '+cur.campaign:'');
+  document.getElementById('mhook').textContent=cur.title||'';
+  document.getElementById('mtime').value=cur.time||'09:00';
+  document.getElementById('mstat').value=cur.status;
+  document.getElementById('mbody').value=cur.body||'';
+  document.getElementById('mtags').value=(cur.hashtags||[]).join(' ');
+  document.getElementById('modal').classList.add('open');
+}
+async function saveM(){
+  if(!central){showNotice('Central storage is not connected yet, so this calendar is read-only. Connect storage, then edits save centrally.');return;}
+  cur.time=document.getElementById('mtime').value;cur.status=document.getElementById('mstat').value;
+  cur.body=document.getElementById('mbody').value;
+  cur.hashtags=document.getElementById('mtags').value.split(/\s+/).filter(Boolean);
+  cur.updated=new Date().toISOString();
+  const r=await fetch('/api/data',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({file:'calendar',data:{entries:ENTRIES}})});
+  if(r.status===401||r.status===403){showNotice('Saved centrally requires a Studio account. Open the Studio and sign in, then edit here or there.');window.open('/studio','_blank');return;}
+  const j=await r.json().catch(()=>({}));
+  if(r.ok&&j.ok){closeM();render();}else{showNotice('Save failed: '+((j&&j.message)||r.status));}
+}
+load();
 </script>
-<script src="studio.js?v=1"></script>
-</body></html>
+</body>
+</html>

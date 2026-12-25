@@ -1,0 +1,169 @@
+{
+ "campaigns": [
+  {
+   "id": "camp-start-a-business",
+   "name": "Start a Business",
+   "audience": "entrepreneur",
+   "objective": "Generate attributed enquiries",
+   "courses": [
+    "ba-global-business-entrepreneurship",
+    "bsc-ai-in-business",
+    "hnd-business",
+    "bsc-business-and-tourism"
+   ],
+   "lp": "/lp/start-a-business",
+   "channels": [
+    "TikTok",
+    "Instagram",
+    "Facebook"
+   ],
+   "start": "2026-12-25",
+   "end": "2027-02-28",
+   "status": "active",
+   "utm": "utm_source=social&utm_medium=cpc&utm_campaign=start-a-business",
+   "assets": [],
+   "created": "2026-12-25T23:00:05.977688Z"
+  },
+  {
+   "id": "camp-grow-your-business",
+   "name": "Grow Your Business",
+   "audience": "business-owner",
+   "objective": "Generate attributed enquiries",
+   "courses": [
+    "ba-global-business-management",
+    "bsc-accounting-financial-management",
+    "ba-project-management",
+    "hnd-business",
+    "msc-global-business",
+    "msc-project-management"
+   ],
+   "lp": "/lp/grow-your-business",
+   "channels": [
+    "TikTok",
+    "Instagram",
+    "Facebook"
+   ],
+   "start": "2026-12-25",
+   "end": "2027-02-28",
+   "status": "active",
+   "utm": "utm_source=social&utm_medium=cpc&utm_campaign=grow-your-business",
+   "assets": [],
+   "created": "2026-12-25T23:00:05.977700Z"
+  },
+  {
+   "id": "camp-construction-management",
+   "name": "Construction Management",
+   "audience": "practical",
+   "objective": "Generate attributed enquiries",
+   "courses": [
+    "bsc-construction-management",
+    "hnd-construction"
+   ],
+   "lp": "/lp/construction-management",
+   "channels": [
+    "TikTok",
+    "Instagram",
+    "Facebook"
+   ],
+   "start": "2026-12-25",
+   "end": "2027-02-28",
+   "status": "active",
+   "utm": "utm_source=social&utm_medium=cpc&utm_campaign=construction-management",
+   "assets": [],
+   "created": "2026-12-25T23:00:05.977704Z"
+  },
+  {
+   "id": "camp-change-your-career",
+   "name": "Change Your Career",
+   "audience": "career-changer",
+   "objective": "Generate attributed enquiries",
+   "courses": [
+    "bsc-ai-in-business",
+    "ba-computing",
+    "ba-psychology-with-counselling",
+    "hnd-digital-technologies"
+   ],
+   "lp": "/lp/change-your-career",
+   "channels": [
+    "TikTok",
+    "Instagram",
+    "Facebook"
+   ],
+   "start": "2026-12-25",
+   "end": "2027-02-28",
+   "status": "active",
+   "utm": "utm_source=social&utm_medium=cpc&utm_campaign=change-your-career",
+   "assets": [],
+   "created": "2026-12-25T23:00:05.977708Z"
+  },
+  {
+   "id": "camp-return-to-education",
+   "name": "Return to Education",
+   "audience": "fresh-start",
+   "objective": "Generate attributed enquiries",
+   "courses": [
+    "hnd-business",
+    "hnd-healthcare-practice",
+    "ba-psychology-with-counselling",
+    "hnd-construction"
+   ],
+   "lp": "/lp/return-to-education",
+   "channels": [
+    "TikTok",
+    "Instagram",
+    "Facebook"
+   ],
+   "start": "2026-12-25",
+   "end": "2027-02-28",
+   "status": "active",
+   "utm": "utm_source=social&utm_medium=cpc&utm_campaign=return-to-education",
+   "assets": [],
+   "created": "2026-12-25T23:00:05.977720Z"
+  },
+  {
+   "id": "camp-digital-and-ai",
+   "name": "Digital & AI Careers",
+   "audience": "career-changer",
+   "objective": "Generate attributed enquiries",
+   "courses": [
+    "bsc-ai-in-business",
+    "ba-computing",
+    "hnd-digital-technologies"
+   ],
+   "lp": "/lp/digital-and-ai",
+   "channels": [
+    "TikTok",
+    "Instagram",
+    "Facebook"
+   ],
+   "start": "2026-12-25",
+   "end": "2027-02-28",
+   "status": "active",
+   "utm": "utm_source=social&utm_medium=cpc&utm_campaign=digital-and-ai",
+   "assets": [],
+   "created": "2026-12-25T23:00:05.977723Z"
+  },
+  {
+   "id": "camp-healthcare-careers",
+   "name": "Healthcare Careers",
+   "audience": "fresh-start",
+   "objective": "Generate attributed enquiries",
+   "courses": [
+    "hnd-healthcare-practice",
+    "ba-psychology-with-counselling"
+   ],
+   "lp": "/lp/healthcare-careers",
+   "channels": [
+    "TikTok",
+    "Instagram",
+    "Facebook"
+   ],
+   "start": "2026-12-25",
+   "end": "2027-02-28",
+   "status": "active",
+   "utm": "utm_source=social&utm_medium=cpc&utm_campaign=healthcare-careers",
+   "assets": [],
+   "created": "2026-12-25T23:00:05.977725Z"
+  }
+ ]
+}

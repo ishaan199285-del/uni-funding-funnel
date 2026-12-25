@@ -5,4 +5,10 @@
 <url><loc>https://funded-degrees-manchester.vercel.app/funding.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
 <url><loc>https://funded-degrees-manchester.vercel.app/toolkit.html</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 <url><loc>https://funded-degrees-manchester.vercel.app/calendar.html</loc><priority>0.5</priority></url>
+
+<url><loc>https://funded-degrees-manchester.vercel.app/lp/start-a-business</loc><changefreq>weekly</changefreq></url>
+<url><loc>https://funded-degrees-manchester.vercel.app/lp/grow-your-business</loc><changefreq>weekly</changefreq></url>
+<url><loc>https://funded-degrees-manchester.vercel.app/lp/construction-management</loc><changefreq>weekly</changefreq></url>
+<url><loc>https://funded-degrees-manchester.vercel.app/lp/change-your-career</loc><changefreq>weekly</changefreq></url>
+<url><loc>https://funded-degrees-manchester.vercel.app/lp/return-to-education</loc><changefreq>weekly</changefreq></url>
 </urlset>

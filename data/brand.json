@@ -1,0 +1,23 @@
+{
+ "name": "Student Hub",
+ "colors": {
+  "maroon": "#6d1a2c",
+  "gold": "#c9a227",
+  "cream": "#f3ead8",
+  "ink": "#231a14",
+  "paper": "#fffdf7"
+ },
+ "fonts": {
+  "heading": "'Playfair Display', Georgia, serif",
+  "body": "system-ui, sans-serif"
+ },
+ "logo": "Student Hub",
+ "tagline": "WHERE DO YOU WANT YOUR LIFE TO GO NEXT?",
+ "guidelines": "Headline-led typographic creatives on brand colours. Outcome-first copy with concrete numbers up front. No stock imagery, no recycled assets — every post gets its own designed creative.",
+ "templates": [
+  "headline-lead typographic ad",
+  "funding-figures card",
+  "course-focus card",
+  "story-panel"
+ ]
+}

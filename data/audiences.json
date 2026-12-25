@@ -1,0 +1,39 @@
+{
+ "audiences": [
+  {
+   "id": "fresh-start",
+   "name": "Fresh-start learners",
+   "desc": "Adults returning to education without GCSEs or A-Levels."
+  },
+  {
+   "id": "entrepreneur",
+   "name": "Aspiring entrepreneurs",
+   "desc": "People with a business idea who want the skills to launch it."
+  },
+  {
+   "id": "business-owner",
+   "name": "Business owners",
+   "desc": "Owners who want finance, management and growth skills."
+  },
+  {
+   "id": "career-changer",
+   "name": "Career changers",
+   "desc": "Workers aged 18-40 moving into a new field."
+  },
+  {
+   "id": "progression",
+   "name": "Career progressers",
+   "desc": "Employees aiming for management or a better role."
+  },
+  {
+   "id": "practical",
+   "name": "Practical learners",
+   "desc": "People who want hands-on, employable skills."
+  },
+  {
+   "id": "parents-couples",
+   "name": "Parents & couples",
+   "desc": "Households applying together for the higher funding ceiling."
+  }
+ ]
+}
