@@ -74,7 +74,7 @@ for(let i=0;i<7;i++){const d=new Date(Date.UTC(2026,11,22+i+base*7));const key=d
 const dayPosts=POSTS.filter(p=>p.date===key);const today=new Date().toISOString().slice(0,10);
 const col=document.createElement("div");col.className="day"+(key===today?" today":"");
 col.innerHTML='<div class="dayhead"><span class="d">'+d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",timeZone:"UTC"})+'</span><span class="pcount">'+dayPosts.length+' posts</span></div><div class="angle"></div><div class="cards"></div>';
-const angle=(WEEK[j]||{}).angle;if(angle)col.querySelector(".angle").textContent=angle;
+const angle=(WEEK[i]||{}).angle;if(angle)col.querySelector(".angle").textContent=angle;
 const cw=col.querySelector(".cards");
 dayPosts.forEach(p=>{const o=ov(p.id)||{};const past=o.status?p.status==="Posted":key<today;const st=o.status||((key<today)?"Posted":"Scheduled");
 const el=document.createElement("div");el.className="post";el.style.setProperty("--plat",PCOL[p.platform]||"#888");
