@@ -87,4 +87,6 @@ function openM(p,o,key){cur=p;curO=o;document.getElementById("mmeta").textConten
 function closeM(){document.getElementById("modal").classList.remove("open")}
 function saveM(){const s=JSON.parse(localStorage.getItem("sh_cal_overrides")||"{}");s[cur.id]={time:document.getElementById("mtime").value,status:document.getElementById("mstat").value,body:document.getElementById("mbody").value,hashtags:document.getElementById("mtags").value};localStorage.setItem("sh_cal_overrides",JSON.stringify(s));closeM();render()}
 render();
-</script></body></html>
+</script>
+<script src="studio.js?v=1"></script>
+</body></html>
