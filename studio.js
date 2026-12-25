@@ -71,7 +71,7 @@ el.querySelector(".actb").onclick=function(){curCmdPost=id;cmdSel.value=id;markA
 var df=el.querySelector(".delb");if(df)df.onclick=function(){if(!confirm("Delete this post?"))return;var n=news().filter(function(x){return x.id!==id});saveNews(n);var s=ovs();delete s[id];saveOv(s);drawAll();try{render()}catch(e){}toast("Deleted.")};
 el.querySelector(".medfile").onchange=function(e){var f=e.target.files[0];if(!f)return;if(f.size>600000){requestFo("Bake this image into the live site for post "+id+" (file too large for browser storage): "+f.name);return}var r=new FileReader();r.onload=function(){persist(id,{img:r.result});drawAll();toast("Media replaced in this browser. Use Export edits to make it permanent.")};r.readAsDataURL(f)};
 el.querySelector(".reqvis").onclick=function(){requestFo("Regenerate the visual for Student Hub post '"+(p.hook||id)+"' ("+p.platform+", "+(p.date||"")+"): same day theme, cinematic photographic style, maroon/cream/gold brand. Replace assets/"+(p.img||"").split("/").pop())};
-el.querySelector(".reqvid").onclick=function(){requestFo("Produce a new short video for Student Hub post '"+(p.hook||id)+"' ("+p.platform+", "+(p.date||")+"): vertical 9:16 slideshow from the day's visual, like slideshow.mp4.")};
+el.querySelector(".reqvid").onclick=function(){requestFo("Produce a new short video for Student Hub post '"+(p.hook||id)+"' ("+p.platform+", "+(p.date||"")+"): vertical 9:16 slideshow from the day's visual, like slideshow.mp4.")};
 el.querySelector(".hookinp").addEventListener("focus",function(){curCmdPost=id;cmdSel.value=id;markActive()});
 return el}
 function markActive(){document.querySelectorAll("#studio .scard").forEach(function(c){c.classList.toggle("active",c.id==="card-"+curCmdPost)})}
@@ -96,7 +96,7 @@ else if(/mark.*posted|it.?s gone out/.test(low)){patch.status="Posted";toast("Ma
 else if(/mark.*scheduled/.test(low)){patch.status="Scheduled";toast("Marked scheduled.")}
 else if(/duplicat|copy of/.test(low)){var src=merged(id);var cp=Object.assign({},src,{id:"new-"+Date.now(),hook:(src.hook||"Copy")+" (copy)"});var n=news();n.push(cp);saveNews(n);if(POSTS.push)POSTS.push(cp);drawAll();try{render()}catch(e){}toast("Duplicated.")}
 else if(/delete|remove this|scrap/.test(low)){if(!confirm("Delete '"+(p.hook||id)+"'?"))return;if(isBase(id)){persist(id,{status:"Posted"});persist(id,{hook:"",body:"",hashtags:""});toast("Cleared copy. Base rows can be re-added by Fo; deleted copy from library: use Delete on the card for new posts.")}else{var n2=news().filter(function(x){return x.id!==id});saveNews(n2);var s=ovs();delete s[id];saveOv(s);drawAll();try{render()}catch(e){}toast("Deleted.")}}
-else{toast("That one needs Fo. Request copied with the post reference.");requestFo("Student Hub studio request for post '"+(p.hook||id)+"' ("+p.platform+", "+(p.date||")+"): "+t)}
+else{toast("That one needs Fo. Request copied with the post reference.");requestFo("Student Hub studio request for post '"+(p.hook||id)+"' ("+p.platform+", "+(p.date||"")+"): "+t)}
 if(Object.keys(patch).length){var full=Object.assign({},o,patch);var s3=ovs();s3[id]=full;saveOv(s3);drawAll();try{render()}catch(e){}}}
 function boot(){var st=document.createElement("style");st.textContent=STYLE;document.head.appendChild(st);
 var sec=document.createElement("section");sec.id="studio";
