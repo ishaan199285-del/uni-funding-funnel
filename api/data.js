@@ -46,8 +46,8 @@ module.exports = async (req, res) => {
     }
     if (!b.data) return lib.json(res, 400, { error: 'missing_data' });
     const shapes = {
-      calendar: d => !!d && Array.isArray(d.entries),
-      content: d => !!d && Array.isArray(d.cards),
+      calendar: d => !!d && Array.isArray(d.entries) && d.entries.every(x => x && typeof x === 'object' && x.id && x.date),
+      content: d => !!d && Array.isArray(d.cards) && d.cards.every(x => x && typeof x === 'object' && x.id && x.title),
       campaigns: d => !!d && Array.isArray(d.campaigns),
       'landing-pages': d => !!d && Array.isArray(d.pages),
       media: d => !!d && Array.isArray(d.items),
