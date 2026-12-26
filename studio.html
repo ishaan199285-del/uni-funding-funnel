@@ -86,6 +86,7 @@ label{font-size:.7rem;font-weight:700;letter-spacing:.07em;text-transform:upperc
   <div class="foot" id="sfoot"></div>
 </aside>
 <main id="view"><div class="sub">Loading…</div></main>
+<script src="/sh-api.js?v=1"></script>
 <script>
 var MODS=[['dashboard','Dashboard'],['content','Content Production'],['calendar','Calendar'],['composer','Composer'],['campaigns','Campaigns'],['media','Media Library'],['brand','Brand Studio'],['ai','AI Assistant'],['approvals','Approvals'],['analytics','Analytics'],['lps','Landing Pages']];
 var STAGES=['ideas','planning','drafting','design','review','approved','scheduled','published'];
@@ -153,8 +154,8 @@ function render(){
 }
 
 /* ---------- shared loaders ---------- */
-function loadFile(f){return api('/api/data?file='+f).then(function(r){if(r.ok){state.cache[f]=r.j.data;}return r;});}
-function saveFile(f,data){return api('/api/data',{method:'POST',body:JSON.stringify({file:f,data:data})});}
+function loadFile(f){return SHData.get(f).then(function(r){if(r.ok){state.cache[f]=r.j&&r.j.data;}return r;});}
+function saveFile(f,data){return SHData.save(f,data);}
 function loadEnquiries(){return api('/api/enquiry').then(function(r){state.cache.enquiries=r.ok?(r.j.enquiries||[]):null;return r;});}
 
 /* ---------- dashboard ---------- */
@@ -469,7 +470,7 @@ function mApprovals(){
     $('view').innerHTML=h;
     Array.prototype.forEach.call(document.querySelectorAll('[data-ap]'),function(el){el.onclick=function(){
       var id=el.getAttribute('data-id');
-      api('/api/data',{method:'POST',body:JSON.stringify({file:'content',action:el.getAttribute('data-ap'),id:id,note:$('n_'+id)?$('n_'+id).value:''})}).then(function(r){toast(r.ok?'Done':'Failed: '+((r.j&&r.j.message)||r.code));if(r.ok)mApprovals();});
+      SHData.action('content',{action:el.getAttribute('data-ap'),id:id,note:$('n_'+id)?$('n_'+id).value:''}).then(function(r){toast(r.ok?'Done':'Failed: '+((r.j&&r.j.message)||r.code));if(r.ok)mApprovals();});
     };});
   });
 }

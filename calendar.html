@@ -67,6 +67,7 @@ body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink
 <div class="actions"><button class="btn" onclick="closeM()">Close</button><button class="btn primary" onclick="saveM()">Save change</button></div>
 </div></div>
 <div class="foot">Posts are stored centrally and shared across devices and editors. Editing requires a Studio account. Funding figures shown in copy are ceilings, confirmed at enrolment.</div>
+<script src="/sh-api.js?v=1"></script>
 <script>
 const PCOL={TikTok:"#000",Instagram:"#c13584",YouTube:"#c00",Facebook:"#1877f2",X:"#111",LinkedIn:"#0a66c2",WhatsApp:"#25d366"};
 let ENTRIES=[],base=0,cur=null,central=false;
@@ -130,10 +131,9 @@ async function saveM(){
   cur.body=document.getElementById('mbody').value;
   cur.hashtags=document.getElementById('mtags').value.split(/\s+/).filter(Boolean);
   cur.updated=new Date().toISOString();
-  const r=await fetch('/api/data',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({file:'calendar',data:{entries:ENTRIES}})});
-  if(r.status===401||r.status===403){showNotice('Saved centrally requires a Studio account. Open the Studio and sign in, then edit here or there.');window.open('/studio','_blank');return;}
-  const j=await r.json().catch(()=>({}));
-  if(r.ok&&j.ok){closeM();render();}else{showNotice('Save failed: '+((j&&j.message)||r.status));}
+  const r=await SHData.save('calendar',{entries:ENTRIES});
+  if(r.code===401||r.code===403){showNotice('Saved centrally requires a Studio account. Open the Studio and sign in, then edit here or there.');window.open('/studio','_blank');return;}
+  if(r.ok&&r.j&&r.j.ok){closeM();render();}else{showNotice('Save failed: '+((r.j&&r.j.message)||r.code));}
 }
 load();
 </script>

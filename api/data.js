@@ -1,4 +1,5 @@
 const lib = require('./_lib');
+const crypto = require('crypto');
 const seeds = require('./seeds');
 function fname(f){ return 'sh/' + String(f) + '.json'; }
 async function load(f){
@@ -43,9 +44,24 @@ module.exports = async (req, res) => {
       return lib.json(res, 200, { ok: true, data: cur });
     }
     if (!b.data) return lib.json(res, 400, { error: 'missing_data' });
+    const shapes = {
+      calendar: d => !!d && Array.isArray(d.entries),
+      content: d => !!d && Array.isArray(d.cards),
+      campaigns: d => !!d && Array.isArray(d.campaigns),
+      'landing-pages': d => !!d && Array.isArray(d.pages),
+      media: d => !!d && Array.isArray(d.items),
+      brand: d => !!d && typeof d === 'object' && !Array.isArray(d)
+    };
+    if (!shapes[f] || !shapes[f](b.data)) return lib.json(res, 400, { error: 'bad_payload', message: 'Data for "' + f + '" does not match the expected structure.' });
     const prev = await load(f);
-    const stamp = new Date().toISOString().slice(0, 16).replace(/[:T]/g, '-');
-    if (prev) { try { await lib.writePriv('sh/bk/' + f + '-' + stamp + '.json', prev); } catch (e) {} }
+    const stamp = new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-') + '-' + crypto.randomBytes(3).toString('hex');
+    if (prev) {
+      let backed = false;
+      for (let a = 0; a < 2 && !backed; a++) {
+        try { await lib.writePriv('sh/bk/' + f + '-' + stamp + '.json', prev); backed = true; } catch (e) {}
+      }
+      if (!backed) return lib.json(res, 503, { error: 'backup_failed', message: 'The previous version could not be backed up, so this save was aborted and nothing was changed. Try again shortly.' });
+    }
     await lib.writePriv(fname(f), b.data);
     return lib.json(res, 200, { ok: true, saved: f });
   } catch (e) {

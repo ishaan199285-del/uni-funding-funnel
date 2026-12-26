@@ -47,6 +47,12 @@ function token(user, role){
   const p = b64u(JSON.stringify({ u: user, r: role, e: Date.now() + 7 * 864e5 }));
   return p + '.' + crypto.createHmac('sha256', SECRET).update(p).digest('base64url');
 }
+function safeEq(a, b){
+  const ba = Buffer.from(String(a == null ? '' : a));
+  const bb = Buffer.from(String(b == null ? '' : b));
+  if (ba.length === 0 || ba.length !== bb.length) return false;
+  return crypto.timingSafeEqual(ba, bb);
+}
 function auth(req){
   if (!SECRET) return null;
   const m = /(?:^|;\s*)sh_auth=([^;]+)/.exec(req.headers.cookie || '');
@@ -55,7 +61,7 @@ function auth(req){
   if (i < 0) return null;
   const p = t.slice(0, i);
   let sig; try { sig = crypto.createHmac('sha256', SECRET).update(p).digest('base64url'); } catch (e) { return null; }
-  if (sig !== t.slice(i + 1)) return null;
+  if (!safeEq(sig, t.slice(i + 1))) return null;
   try { const d = JSON.parse(unb64u(p).toString('utf8')); return d.e > Date.now() ? d : null; } catch (e) { return null; }
 }
 const CAN = { admin: 5, editor: 4, reviewer: 3, viewer: 1 };
@@ -72,4 +78,4 @@ function body(req){
   });
 }
 const FILES = ['calendar','content','campaigns','media','brand','landing-pages'];
-module.exports = { CONFIGURED, HAS_BLOB, SECRET, readPriv, writePriv, hashPw, makeUser, getUsers, saveUsers, token, auth, can, json, setCookie, clearCookie, body, FILES };
+module.exports = { safeEq, CONFIGURED, HAS_BLOB, SECRET, readPriv, writePriv, hashPw, makeUser, getUsers, saveUsers, token, auth, can, json, setCookie, clearCookie, body, FILES };
