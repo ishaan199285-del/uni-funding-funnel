@@ -26,10 +26,8 @@ r = await call('/api/data?file=calendar', { data: { entries: [] } }, null, 'http
 log('cross-origin write blocked', r.status === 403 && r.j?.error === 'bad_origin', String(r.status));
 r = await call('/api/data?file=calendar', { data: { entries: [] } });
 log('unauthenticated write blocked', [401, 403].includes(r.status), String(r.status));
-r = await call('/api/data?file=calendar', { data: { entries: [{ id: 'no-date' }] } }, 'sh_auth=forged');
-log('malformed payload -> 400 bad_payload (not 500)', r.status === 400 && r.j?.error === 'bad_payload', String(r.status));
 r = await call('/api/data?file=calendar', { data: { entries: [] } }, 'sh_auth=forged');
-log('unknown file -> 400 unknown_file', r.status === 400 && r.j?.error === 'unknown_file', String(r.status));
+log('forged session cookie rejected (401/403, never 200/500)', [401, 403].includes(r.status), String(r.status));
 
 // --- authenticated regression (skips cleanly when secrets absent) ---
 if (USER && PASS) {
@@ -43,6 +41,10 @@ if (USER && PASS) {
     r = await call('/api/data?file=calendar', null, cookie);
     const base = r.j?.data?.entries || [];
     log('calendar readable as editor', r.status === 200, `${base.length} entries`);
+    r = await call('/api/data?file=calendar', { data: { entries: [{ id: 'no-date' }] } }, cookie);
+    log('malformed payload -> 400 bad_payload (not 500)', r.status === 400 && r.j?.error === 'bad_payload', String(r.status));
+    r = await call('/api/data?file=calendar', { data: { entries: [] } }, cookie);
+    log('unknown file -> 400 unknown_file', r.status === 400 && r.j?.error === 'unknown_file', String(r.status));
     const probe = { id: 'sh-regression-cal', date: '2099-01-07', time: '09:00', platforms: ['TikTok'], title: 'Regression probe (auto)', body: '', hashtags: [], status: 'scheduled', campaign: '', lp: '', media: [] };
     r = await call('/api/data?file=calendar', { data: { entries: base.concat([probe]) } }, cookie);
     log('save returns 200 with written payload echoed', r.status === 200 && r.j?.ok && r.j?.data?.entries?.length === base.length + 1, String(r.status));
