@@ -11,12 +11,12 @@ var SITE_CONFIG = {
   hero: {
     secondsPerSlide: 7,
     slides: [
-      { src: "assets/city_manchester.jpg", city: "Manchester", sub: "University campus" },
-      { src: "assets/city_birmingham.jpg", city: "Birmingham", sub: "University quarter" },
-      { src: "assets/city_leeds.jpg",      city: "Leeds",      sub: "University city" },
-      { src: "assets/city_nottingham.jpg", city: "Nottingham", sub: "City centre" },
-      { src: "assets/city_bristol.jpg",    city: "Bristol",    sub: "Harbourside" },
-      { src: "assets/city_newcastle.jpg",  city: "Newcastle",  sub: "Quayside" }
+      { src: "assets/campus_manchester.jpg",  city: "Manchester",  sub: "Manchester Metropolitan University, Business School" },
+      { src: "assets/campus_birmingham.jpg",  city: "Birmingham",  sub: "University of Birmingham, Library" },
+      { src: "assets/campus_leeds.jpg",       city: "Leeds",       sub: "University of Leeds, Esther Simpson Building" },
+      { src: "assets/campus_nottingham.jpg",  city: "Nottingham",  sub: "University of Nottingham, Geospatial Building" },
+      { src: "assets/campus_bristol.jpg",     city: "Bristol",     sub: "University of Bristol, Temple Quarter Enterprise Campus" },
+      { src: "assets/campus_newcastle.jpg",   city: "Newcastle",   sub: "Newcastle University, Frederick Douglass Centre" }
     ]
   },
   funding: { single: 11000, family: 15000 }
