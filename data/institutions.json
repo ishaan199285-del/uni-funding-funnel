@@ -1,36 +1,44 @@
 {
- "institutions": [
-  {
-   "id": "cccu",
-   "name": "Canterbury Christ Church University",
-   "routes": "BA & BSc (Hons) — Accounting, Computing, Construction, Psychology & more",
-   "logo": "",
-   "note": "Awarding university for the 4-year honours degree routes.",
-   "flyer": "assets/flyer_cccu.jpg"
-  },
-  {
-   "id": "bathspa",
-   "name": "Bath Spa University",
-   "routes": "MSc Global Business · MSc Project Management",
-   "logo": "",
-   "note": "Awarding university for the MSc routes.",
-   "flyer": "assets/flyer_bathspa.jpg"
-  },
-  {
-   "id": "pearson",
-   "name": "Pearson (BTEC)",
-   "routes": "BTEC HND — Business, Digital, Health & Social Care, Construction",
-   "logo": "",
-   "note": "Awarding body for the 2-year HND routes.",
-   "flyer": "assets/flyer_pearson.jpg"
-  },
-  {
-   "id": "suffolk",
-   "name": "University of Suffolk",
-   "routes": "BA (Hons) Global Business — incl. Level 4 direct entry",
-   "logo": "",
-   "note": "Awarding university for the Global Business route.",
-   "flyer": "assets/flyer_suffolk.jpg"
-  }
- ]
+  "institutions": [
+    {
+      "id": "cccu",
+      "name": "Canterbury Christ Church University",
+      "routes": "BA & BSc (Hons) — Accounting, Computing, Construction, Psychology & more",
+      "logo": "",
+      "note": "Awarding university for BSc (Hons) Accounting & Financial Management, BSc (Hons) Business & Tourism Management and BSc (Hons) Business & Digital Transformation (delivered by GBS). Verified against GBS course pages 2026-12-26.",
+      "flyer": "assets/flyer_cccu.jpg"
+    },
+    {
+      "id": "bathspa",
+      "name": "Bath Spa University",
+      "routes": "MSc Global Business · MSc Project Management",
+      "logo": "",
+      "note": "Awarding university for the MSc routes and for BSc (Hons) Construction Management, BSc (Hons) Computing, BSc (Hons) Project Management and BSc (Hons) Psychology with Counselling (delivered by GBS). Verified against GBS course pages and Bath Spa partnership page 2026-12-26.",
+      "flyer": "assets/flyer_bathspa.jpg"
+    },
+    {
+      "id": "pearson",
+      "name": "Pearson (BTEC)",
+      "routes": "BTEC HND — Business, Digital, Health & Social Care, Construction",
+      "logo": "",
+      "note": "Awarding body for the 2-year HND routes.",
+      "flyer": "assets/flyer_pearson.jpg"
+    },
+    {
+      "id": "suffolk",
+      "name": "University of Suffolk",
+      "routes": "BA (Hons) Global Business — incl. Level 4 direct entry",
+      "logo": "",
+      "note": "Awarding university for the Global Business route.",
+      "flyer": "assets/flyer_suffolk.jpg"
+    },
+    {
+      "id": "oxford-brookes",
+      "name": "Oxford Brookes University",
+      "routes": "BA (Hons) Global Business and Entrepreneurship with Foundation Year",
+      "logo": "",
+      "note": "Awarding university for the Global Business and Entrepreneurship honours route, delivered by GBS. Verified against GBS course page 2026-12-26.",
+      "flyer": ""
+    }
+  ]
 }
