@@ -1,4 +1,4 @@
-/* Student Hub site app: central config, announcement banner, hero photo slideshow,
+/* Student Hub site app: central config, announcement banner, hero video slideshow,
    Student Opportunity Finder, event capture. Edit SITE_CONFIG to change messaging. */
 var SITE_CONFIG = {
   announce: {
@@ -9,14 +9,14 @@ var SITE_CONFIG = {
     speedSeconds: 26
   },
   hero: {
-    secondsPerSlide: 7,
+    secondsPerSlide: 8,
     slides: [
-      { src: "assets/campus_manchester.jpg",  city: "Manchester",  sub: "Manchester Metropolitan University, Business School" },
-      { src: "assets/campus_birmingham.jpg",  city: "Birmingham",  sub: "University of Birmingham, Library" },
-      { src: "assets/campus_leeds.jpg",       city: "Leeds",       sub: "University of Leeds, Esther Simpson Building" },
-      { src: "assets/campus_nottingham.jpg",  city: "Nottingham",  sub: "University of Nottingham, Geospatial Building" },
-      { src: "assets/campus_bristol.jpg",     city: "Bristol",     sub: "University of Bristol, Temple Quarter Enterprise Campus" },
-      { src: "assets/campus_newcastle.jpg",   city: "Newcastle",   sub: "Newcastle University, Frederick Douglass Centre" }
+      { src: "assets/hero.mp4",  poster: "assets/hero_poster.jpg", label: "Student developing their future" },
+      { src: "assets/life1.mp4", poster: "assets/life1.jpg", label: "Aspiring entrepreneur on campus" },
+      { src: "assets/life2.mp4", poster: "assets/life2.jpg", label: "Mature student returning to study" },
+      { src: "assets/life3.mp4", poster: "assets/life3.jpg", label: "Professional progressing their career" },
+      { src: "assets/life4.mp4", poster: "assets/life4.jpg", label: "Practical career skills" },
+      { src: "assets/life5.mp4", poster: "assets/life5.jpg", label: "Business owner expanding" }
     ]
   },
   funding: { single: 11000, family: 15000 }
@@ -61,40 +61,35 @@ var COURSE_MAP = {}; COURSES.forEach(function(c,i){ COURSE_MAP[c.name]=i; });
   if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){ host.classList.add('nomove'); }
 })();
 
-/* ---------- hero photo slideshow (UK university cities) ---------- */
+/* ---------- hero video slideshow ---------- */
 (function(){
   var stack=document.getElementById('herostack'); if(!stack) return;
   var cfg=SITE_CONFIG.hero, reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var slides=[], cur=0, timer=null, running=!reduced;
   cfg.slides.forEach(function(s,idx){
     var d=document.createElement('div'); d.className='hslide'+(idx===0?' on':'');
-    var im=document.createElement('img');
-    im.alt=''; im.setAttribute('aria-hidden','true'); im.decoding='async';
-    if(idx===0){ im.src=s.src; if('fetchPriority' in im) im.fetchPriority='high'; }
-    else { im.loading='lazy'; im.setAttribute('data-src',s.src); }
-    var lab=document.createElement('div'); lab.className='citylabel';
-    var b=document.createElement('b'); b.textContent=s.city;
-    lab.appendChild(b);
-    if(s.sub){ var sp=document.createElement('span'); sp.textContent=s.sub; lab.appendChild(sp); }
-    d.appendChild(im); d.appendChild(lab); stack.appendChild(d);
-    slides.push({el:d,img:im,label:s.city,bad:false,loaded:idx===0});
-    im.addEventListener('error',function(){ slides[idx].bad=true; d.classList.remove('on'); d.style.display='none'; if(idx===cur)advance(); });
+    var v=document.createElement('video');
+    v.muted=true; v.playsInline=true; v.loop=true; v.setAttribute('muted',''); v.setAttribute('playsinline','');
+    v.preload=idx===0?'auto':'metadata'; v.poster=s.poster; v.setAttribute('aria-hidden','true');
+    var src=document.createElement('source'); src.src=s.src; src.type='video/mp4'; v.appendChild(src);
+    d.appendChild(v); stack.appendChild(d); slides.push({el:d,video:v,label:s.label,bad:false});
+    v.addEventListener('error',function(){ slides[idx].bad=true; d.classList.remove('on'); d.style.display='none'; if(idx===cur)advance(); });
   });
-  function prime(i){ var s=slides[i]; if(s&&!s.loaded&&s.img.hasAttribute('data-src')){ s.img.src=s.img.getAttribute('data-src'); s.img.removeAttribute('data-src'); s.loaded=true; } }
+  function play(i){ var s=slides[i]; if(!s||s.bad) return; var v=s.video; v.currentTime=0; var p=v.play(); if(p&&p.catch)p.catch(function(){}); }
   function show(i,user){
     var n=slides.length;
-    slides.forEach(function(s,k){ s.el.classList.toggle('on',k===i); });
-    cur=(i+n)%n; prime(cur); dots(cur);
+    slides.forEach(function(s,k){ s.el.classList.toggle('on',k===i); if(k!==i){ try{s.video.pause();}catch(e){} } });
+    cur=(i+n)%n; play(cur); dots(cur);
     if(user)restart();
   }
   function advance(){ var n=slides.length; for(var k=1;k<=n;k++){ var j=(cur+k)%n; if(!slides[j].bad){ show(j); return; } } }
   function restart(){ if(timer)clearTimeout(timer); if(!running) return; timer=setTimeout(advance, cfg.secondsPerSlide*1000); }
   /* dots */
-  var dotsEl=document.getElementById('hdots');
+  var ctl=document.getElementById('heroctl'); var dotsEl=document.getElementById('hdots');
   slides.forEach(function(s,idx){ if(s.bad) return; var b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label','Show scene '+(idx+1)+': '+s.label); b.addEventListener('click',function(){ show(idx,true); }); dotsEl.appendChild(b); });
   function dots(i){ var bs=dotsEl.querySelectorAll('button'); bs.forEach(function(b,k){ b.classList.toggle('on',k===i); b.setAttribute('aria-current',k===i?'true':'false'); }); }
   var pp=document.getElementById('hpause');
-  function setRunning(r){ running=r; pp.textContent=r?'\u23F8':'\u25B6'; pp.setAttribute('aria-label',r?'Pause slideshow':'Play slideshow'); if(r){restart();}else{ if(timer)clearTimeout(timer); } }
+  function setRunning(r){ running=r; pp.textContent=r?'\u23F8':'\u25B6'; pp.setAttribute('aria-label',r?'Pause slideshow':'Play slideshow'); if(r){play(cur);restart();}else{ if(timer)clearTimeout(timer); try{slides[cur].video.pause();}catch(e){} } }
   if(pp){ pp.addEventListener('click',function(){ setRunning(!running); }); if(reduced){ setRunning(false); } }
   /* swipe */
   var tx=0; stack.addEventListener('touchstart',function(e){ tx=e.changedTouches[0].clientX; },{passive:true});
@@ -102,9 +97,9 @@ var COURSE_MAP = {}; COURSES.forEach(function(c,i){ COURSE_MAP[c.name]=i; });
   stack.setAttribute('tabindex','0');
   stack.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'){advance();} else if(e.key==='ArrowLeft'){show(cur-1,true);} });
   /* only run when visible + tab active */
-  if('IntersectionObserver' in window){ new IntersectionObserver(function(en){ en.forEach(function(x){ if(x.isIntersecting){ if(running){restart();} } else { if(timer)clearTimeout(timer); } }); },{threshold:.25}).observe(stack); }
-  document.addEventListener('visibilitychange',function(){ if(document.hidden){ if(timer)clearTimeout(timer); } else if(running){ restart(); } });
-  prime(0); dots(0); if(running) restart();
+  if('IntersectionObserver' in window){ new IntersectionObserver(function(en){ en.forEach(function(x){ if(x.isIntersecting){ if(running){play(cur);restart();} } else { if(timer)clearTimeout(timer); try{slides[cur].video.pause();}catch(e){} } }); },{threshold:.25}).observe(stack); }
+  document.addEventListener('visibilitychange',function(){ if(document.hidden){ if(timer)clearTimeout(timer); try{slides[cur].video.pause();}catch(e){} } else if(running){ play(cur); restart(); } });
+  play(0); dots(0); if(running) restart();
 })();
 
 /* ---------- Student Opportunity Finder ---------- */

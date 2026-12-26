@@ -139,16 +139,7 @@ nav#navlinks a.navcta:hover{background:#e0b53a;}
 .aband.nomove .atrack{animation:none;}
 @media(prefers-reduced-motion:reduce){.aband .atrack{animation:none;}}
 /* hero slideshow */
-.hslide{position:absolute;inset:0;opacity:0;transition:opacity 1s ease;}
-.hslide.on{opacity:1;}
-.hslide img{width:100%;height:100%;object-fit:cover;filter:brightness(1.12) contrast(1.04) saturate(1.05);}
-.hslide.on img{animation:heroken 9s ease-out forwards;}
-@keyframes heroken{from{transform:scale(1.03);}to{transform:scale(1.11);}}
-@media(prefers-reduced-motion:reduce){.hslide.on img{animation:none;}}
-.citylabel{position:absolute;left:28px;bottom:46px;z-index:2;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.7);text-align:left;}
-.citylabel b{font-family:Georgia,'Times New Roman',serif;font-size:1.02rem;letter-spacing:3px;text-transform:uppercase;display:block;}
-.citylabel span{display:block;font-size:.72rem;letter-spacing:1.5px;color:#f3e9da;margin-top:3px;text-transform:uppercase;}
-.hero-credit{position:absolute;right:16px;bottom:8px;z-index:3;font-size:.62rem;letter-spacing:.4px;color:rgba(255,255,255,.62);margin:0;max-width:440px;text-align:right;}
+.hslide video{width:100%;height:100%;object-fit:cover;filter:brightness(1.22) contrast(1.04) saturate(1.06);}
 .heroshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,16,20,.16) 0%,rgba(42,16,20,.22) 45%,rgba(42,16,20,.74) 100%);z-index:1;pointer-events:none;}
 .hero .wrap{z-index:2;}
 .hero-big{font-family:Georgia,'Times New Roman',serif;font-weight:bold;color:#fff;letter-spacing:.5px;text-shadow:0 2px 14px rgba(20,8,10,.55);}
@@ -269,7 +260,6 @@ footer{background:var(--maroon);color:#f3e9da;padding:26px 0;text-align:center;}
       <div class="pill">✅ No Qualifications Needed*</div>
     </div>
   </div>
-  <p class="hero-credit">Imagery shows UK university campuses · Student Hub is an independent admissions service · degrees awarded by the institutions in our prospectus</p>
   <div class="heroctl">
     <button id="hpause" type="button" aria-label="Pause slideshow">⏸</button>
     <div id="hdots" class="hdots" role="group" aria-label="Slideshow controls"></div>
@@ -300,12 +290,14 @@ footer{background:var(--maroon);color:#f3e9da;padding:26px 0;text-align:center;}
 <section id="showcase" style="background:var(--cream);padding:44px 0;border-bottom:1px solid #e8ddca;">
     <div class="wrap">
       <h2>One Prospectus, Four Established Institutions</h2>
-      <p class="sub">Your degree is awarded by a recognised UK university — here's who stands behind each route.</p>
+      <p class="sub">Your degree is awarded by a recognised UK university — the campuses here show the modern learning environments our routes lead to.</p>
       <div class="slideshow" id="showsl" style="position:relative;max-width:520px;margin:22px auto 0;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(35,26,20,.18);">
-        <div class="slide active"><img src="assets/flyer_cccu.jpg" alt="Funded degree programmes flyer - Canterbury Christ Church University" style="width:100%;display:block;"><div class="sband"><span class="uni">Canterbury Christ Church University</span><span class="route">BA &amp; BSc (Hons) · Accounting, Computing, Construction, Psychology &amp; more · 4-year routes</span></div></div>
-        <div class="slide"><img src="assets/flyer_bathspa.jpg" alt="Funded degree programmes flyer - Bath Spa University" style="width:100%;display:block;"><div class="sband"><span class="uni">Bath Spa University</span><span class="route">MSc Global Business · MSc Project Management</span></div></div>
-        <div class="slide"><img src="assets/flyer_pearson.jpg" alt="Funded HND routes flyer - Pearson BTEC" style="width:100%;display:block;"><div class="sband"><span class="uni">Pearson</span><span class="route">BTEC HND · Business, Cyber Security, Health &amp; Social Care, Construction · 2 years</span></div></div>
-        <div class="slide"><img src="assets/flyer_suffolk.jpg" alt="Global Business flyer - University of Suffolk" style="width:100%;display:block;"><div class="sband"><span class="uni">University of Suffolk</span><span class="route">BA (Hons) Global Business · incl. Level 4 direct entry</span></div></div>
+        <div class="slide active"><img src="assets/campus_manchester.jpg" alt="Manchester Metropolitan University Business School" style="width:100%;display:block;"><div class="sband"><span class="uni">Manchester Metropolitan University</span><span class="route">Business School</span></div></div>
+        <div class="slide"><img src="assets/campus_birmingham.jpg" alt="University of Birmingham Library" loading="lazy" style="width:100%;display:block;"><div class="sband"><span class="uni">University of Birmingham</span><span class="route">Library</span></div></div>
+        <div class="slide"><img src="assets/campus_leeds.jpg" alt="University of Leeds Esther Simpson Building" loading="lazy" style="width:100%;display:block;"><div class="sband"><span class="uni">University of Leeds</span><span class="route">Esther Simpson Building</span></div></div>
+        <div class="slide"><img src="assets/campus_nottingham.jpg" alt="University of Nottingham Geospatial Building, Jubilee Campus" loading="lazy" style="width:100%;display:block;"><div class="sband"><span class="uni">University of Nottingham</span><span class="route">Geospatial Building, Jubilee Campus</span></div></div>
+        <div class="slide"><img src="assets/campus_bristol.jpg" alt="University of Bristol Temple Quarter Enterprise Campus" loading="lazy" style="width:100%;display:block;"><div class="sband"><span class="uni">University of Bristol</span><span class="route">Temple Quarter Enterprise Campus</span></div></div>
+        <div class="slide"><img src="assets/campus_newcastle.jpg" alt="Newcastle University Frederick Douglass Centre" loading="lazy" style="width:100%;display:block;"><div class="sband"><span class="uni">Newcastle University</span><span class="route">Frederick Douglass Centre</span></div></div>
         <button class="sprev" aria-label="Previous slide">&lsaquo;</button>
         <button class="snext" aria-label="Next slide">&rsaquo;</button>
         <div class="sdots"></div>
@@ -316,9 +308,13 @@ footer{background:var(--maroon);color:#f3e9da;padding:26px 0;text-align:center;}
   <style>
   .slideshow .slide{position:absolute;inset:0;opacity:0;transition:opacity .8s ease;pointer-events:none;}
   .slideshow .slide.active{position:relative;opacity:1;pointer-events:auto;}
-  .sband{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(90deg,rgba(107,18,32,.96),rgba(138,28,45,.96));padding:12px 16px 14px;display:flex;flex-direction:column;gap:2px;}
-  .sband .uni{font-family:Georgia,'Times New Roman',serif;font-size:17px;letter-spacing:.5px;color:#f7e8b0;}
-  .sband .route{font-size:12px;color:rgba(255,255,255,.85);letter-spacing:1px;text-transform:uppercase;}
+  .slideshow .slide img{filter:brightness(1.1) contrast(1.04) saturate(1.05);}
+  .slideshow .slide.active img{animation:showken 9s ease-out forwards;}
+  @keyframes showken{from{transform:scale(1.03);}to{transform:scale(1.11);}}
+  @media(prefers-reduced-motion:reduce){.slideshow .slide.active img{animation:none;}}
+  .sband{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(180deg,rgba(20,8,10,0),rgba(20,8,10,.78));padding:34px 18px 14px;display:flex;flex-direction:column;gap:2px;}
+  .sband .uni{font-family:Georgia,'Times New Roman',serif;font-size:15px;letter-spacing:2.5px;color:#fff;text-transform:uppercase;text-shadow:0 2px 12px rgba(0,0,0,.7);}
+  .sband .route{font-size:11.5px;color:#f3e9da;letter-spacing:1.5px;text-transform:uppercase;text-shadow:0 2px 10px rgba(0,0,0,.7);}
   .slideshow .sprev,.slideshow .snext{position:absolute;top:42%;background:rgba(107,18,32,.85);color:#fff;border:none;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:15px;z-index:3;opacity:.9;}
   .slideshow .sprev{left:8px;}.slideshow .snext{right:8px;}
   .sdots{position:absolute;bottom:74px;left:0;right:0;display:flex;gap:6px;justify-content:center;z-index:3;}
@@ -578,7 +574,7 @@ footer{background:var(--maroon);color:#f3e9da;padding:26px 0;text-align:center;}
     <p class="footinfo">Undergraduate degree &amp; funding enquiries · February &amp; Summer 2027 intakes · Classes Mon–Sat · <a href="https://wa.me/447933858186" rel="noopener">WhatsApp us</a></p>
     <p class="footlinks"><a href="funded-degrees-manchester.html">Funded degrees in Manchester — guide</a> · <a href="hnd-without-gcses.html">HND without GCSEs</a> · <a href="courses-and-fees.html">Courses &amp; funding</a></p>
   </div>
-<p style="margin:8px 0 0;font-size:.72rem;color:#7c6a55">Hero photography: Wikimedia Commons contributors (CC BY-SA), matched to each university shown.</p>
+<p style="margin:8px 0 0;font-size:.72rem;color:#7c6a55">Campus photography: Wikimedia Commons contributors (CC BY-SA), matched to each university shown.</p>
   </footer>
 <script>
 (function(){
@@ -731,7 +727,7 @@ document.getElementById('fox').addEventListener('click',function(){panel.classLi
   slides.forEach(function(s,n){ var d=document.createElement('i'); if(n===0)d.className='on'; d.addEventListener('click',function(){go(n);restart();}); dots.appendChild(d); });
   var ds=dots.querySelectorAll('i');
   function go(n){ slides[i].classList.remove('active'); ds[i].classList.remove('on'); i=(n+slides.length)%slides.length; slides[i].classList.add('active'); ds[i].classList.add('on'); }
-  function restart(){ if(timer)clearInterval(timer); timer=setInterval(function(){go(i+1);},4000); }
+  function restart(){ if(timer)clearInterval(timer); timer=setInterval(function(){go(i+1);},7000); }
   sh.querySelector('.snext').addEventListener('click',function(){go(i+1);restart();});
   sh.querySelector('.sprev').addEventListener('click',function(){go(i-1);restart();});
   if(window.matchMedia&&window.matchMedia('(hover:hover) and (pointer:fine)').matches){
