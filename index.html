@@ -141,7 +141,14 @@ nav#navlinks a.navcta:hover{background:#e0b53a;}
 /* hero slideshow */
 .hslide{position:absolute;inset:0;opacity:0;transition:opacity 1s ease;}
 .hslide.on{opacity:1;}
-.hslide video{width:100%;height:100%;object-fit:cover;filter:brightness(1.22) contrast(1.04) saturate(1.06);}
+.hslide img{width:100%;height:100%;object-fit:cover;filter:brightness(1.12) contrast(1.04) saturate(1.05);}
+.hslide.on img{animation:heroken 9s ease-out forwards;}
+@keyframes heroken{from{transform:scale(1.03);}to{transform:scale(1.11);}}
+@media(prefers-reduced-motion:reduce){.hslide.on img{animation:none;}}
+.citylabel{position:absolute;left:28px;bottom:46px;z-index:2;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.7);text-align:left;}
+.citylabel b{font-family:Georgia,'Times New Roman',serif;font-size:1.02rem;letter-spacing:3px;text-transform:uppercase;display:block;}
+.citylabel span{display:block;font-size:.72rem;letter-spacing:1.5px;color:#f3e9da;margin-top:3px;text-transform:uppercase;}
+.hero-credit{position:absolute;right:16px;bottom:20px;z-index:3;font-size:.62rem;letter-spacing:.4px;color:rgba(255,255,255,.62);margin:0;}
 .heroshade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,16,20,.16) 0%,rgba(42,16,20,.22) 45%,rgba(42,16,20,.74) 100%);z-index:1;pointer-events:none;}
 .hero .wrap{z-index:2;}
 .hero-big{font-family:Georgia,'Times New Roman',serif;font-weight:bold;color:#fff;letter-spacing:.5px;text-shadow:0 2px 14px rgba(20,8,10,.55);}
@@ -262,6 +269,7 @@ footer{background:var(--maroon);color:#f3e9da;padding:26px 0;text-align:center;}
       <div class="pill">✅ No Qualifications Needed*</div>
     </div>
   </div>
+  <p class="hero-credit">Imagery shows UK university cities \u00b7 Student Hub is an independent admissions service \u00b7 degrees awarded by the institutions in our prospectus</p>
   <div class="heroctl">
     <button id="hpause" type="button" aria-label="Pause slideshow">⏸</button>
     <div id="hdots" class="hdots" role="group" aria-label="Slideshow controls"></div>
@@ -570,7 +578,8 @@ footer{background:var(--maroon);color:#f3e9da;padding:26px 0;text-align:center;}
     <p class="footinfo">Undergraduate degree &amp; funding enquiries · February &amp; Summer 2027 intakes · Classes Mon–Sat · <a href="https://wa.me/447933858186" rel="noopener">WhatsApp us</a></p>
     <p class="footlinks"><a href="funded-degrees-manchester.html">Funded degrees in Manchester — guide</a> · <a href="hnd-without-gcses.html">HND without GCSEs</a> · <a href="courses-and-fees.html">Courses &amp; funding</a></p>
   </div>
-</footer>
+<p style="margin:8px 0 0;font-size:.72rem;color:#7c6a55">Hero photography: Wikimedia Commons contributors (CC BY-SA \u2014 Pete Alderson, Tom Axford, Andreamanx, Bryn Holmes) and licensed stock imagery.</p>
+  </footer>
 <script>
 (function(){
 var L={A:[["Mon",585,915,"day"],["Tue",585,915,"day"]],B:[["Wed",585,915,"day"],["Thu",585,915,"day"]],C:[["Mon",1080,1260,"eve"],["Tue",1080,1260,"eve"],["Wed",1080,1260,"eve"]],E:[["Fri",585,855,"day"],["Sat",585,855,"day"]],G:[["Fri",960,1260,"eve"],["Sat",585,915,"day"]],K:[["Thu",990,1260,"eve"],["Fri",990,1260,"eve"]],N:[["Mon",900,1080,"day"],["Sun",600,960,"day"]]};
