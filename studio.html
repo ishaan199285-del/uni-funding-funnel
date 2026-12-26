@@ -470,7 +470,7 @@ function mApprovals(){
     $('view').innerHTML=h;
     Array.prototype.forEach.call(document.querySelectorAll('[data-ap]'),function(el){el.onclick=function(){
       var id=el.getAttribute('data-id');
-      SHData.action('content',{action:el.getAttribute('data-ap'),id:id,note:$('n_'+id)?$('n_'+id).value:''}).then(function(r){toast(r.ok?'Done':'Failed: '+((r.j&&r.j.message)||r.code));if(r.ok)mApprovals();});
+      SHData.action('content',{action:el.getAttribute('data-ap'),id:id,note:$('n_'+id)?$('n_'+id).value:''}).then(function(r){toast(r.ok?'Done':'Failed: '+((r.j&&r.j.message)||r.code));if(r.ok&&r.j&&r.j.data)state.cache.content=r.j.data;if(r.ok)mApprovals();});
     };});
   });
 }

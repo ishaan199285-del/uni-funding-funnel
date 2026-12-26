@@ -134,6 +134,7 @@ async function saveM(){
   const r=await SHData.save('calendar',{entries:ENTRIES});
   if(r.code===401||r.code===403){showNotice('Saved centrally requires a Studio account. Open the Studio and sign in, then edit here or there.');window.open('/studio','_blank');return;}
   if(r.ok&&r.j&&r.j.ok){closeM();render();}else{showNotice('Save failed: '+((r.j&&r.j.message)||r.code));}
+  /* NOTE: central storage reads are eventually consistent (a GET right after a POST can serve the previous version for tens of seconds). Clients must trust the POST response (r.j.data), never an immediate GET. */
 }
 load();
 </script>

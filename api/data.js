@@ -63,7 +63,7 @@ module.exports = async (req, res) => {
       if (!backed) return lib.json(res, 503, { error: 'backup_failed', message: 'The previous version could not be backed up, so this save was aborted and nothing was changed. Try again shortly.' });
     }
     await lib.writePriv(fname(f), b.data);
-    return lib.json(res, 200, { ok: true, saved: f });
+    return lib.json(res, 200, { ok: true, saved: f, data: b.data });
   } catch (e) {
     const m = String((e && e.message) || e);
     if (m.indexOf('storage_not_configured') >= 0) return lib.json(res, 503, { error: 'not_configured', message: 'Central storage is not connected yet.' });
