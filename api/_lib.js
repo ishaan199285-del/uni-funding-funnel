@@ -39,8 +39,10 @@ async function writePriv(path, obj){
   await blobmod.put(path, seal(obj), { access: 'public', addRandomSuffix: false, allowOverwrite: true });
   return true;
 }
-function hashPw(pw, salt){ return crypto.pbkdf2Sync(String(pw), String(salt), 60000, 32, 'sha256').toString('hex'); }
-function makeUser(u, p, role){ const salt = crypto.randomBytes(16).toString('hex'); return { u: String(u).slice(0,40), salt, hash: hashPw(p, salt), role, created: new Date().toISOString() }; }
+const PW_ITERATIONS = 600000;      // current standard (OWASP 2024: >=600k for PBKDF2-SHA256)
+const PW_ITERATIONS_LEGACY = 60000; // original build; verified then transparently upgraded on next login
+function hashPw(pw, salt, iters){ return crypto.pbkdf2Sync(String(pw), String(salt), iters || PW_ITERATIONS_LEGACY, 32, 'sha256').toString('hex'); }
+function makeUser(u, p, role){ const salt = crypto.randomBytes(16).toString('hex'); return { u: String(u).slice(0,40), salt, hash: hashPw(p, salt, PW_ITERATIONS), role, created: new Date().toISOString(), iters: PW_ITERATIONS }; }
 function getUsers(){ return readPriv('sh/users.json', { users: [] }); }
 function saveUsers(u){ return writePriv('sh/users.json', u); }
 function token(user, role){
@@ -78,4 +80,9 @@ function body(req){
   });
 }
 const FILES = ['calendar','content','campaigns','media','brand','landing-pages'];
-module.exports = { safeEq, CONFIGURED, HAS_BLOB, SECRET, readPriv, writePriv, hashPw, makeUser, getUsers, saveUsers, token, auth, can, json, setCookie, clearCookie, body, FILES };
+function sameOrigin(req){
+  const o = req.headers.origin;
+  if (!o) return true; // same-origin navigations and tools may omit Origin; only reject a present mismatch
+  try { return new URL(o).host === (req.headers.host || ''); } catch (e) { return false; }
+}
+module.exports = { safeEq, sameOrigin, PW_ITERATIONS, PW_ITERATIONS_LEGACY, CONFIGURED, HAS_BLOB, SECRET, readPriv, writePriv, hashPw, makeUser, getUsers, saveUsers, token, auth, can, json, setCookie, clearCookie, body, FILES };

@@ -1,5 +1,9 @@
 const lib = require('./_lib');
-const WEB3FORMS_KEY = 'f89e032a-2799-4616-a9dd-41bf5c662c25';
+// Web3Forms access key: environment variable first; the founding key remains as fallback so live forms never break.
+const WEB3FORMS_KEY = process.env.WEB3FORMS_KEY || 'f89e032a-2799-4616-a9dd-41bf5c662c25';
+// Public endpoint: coarse per-instance throttle against form spam (per-IP, sliding 10-minute window).
+const hits = new Map();
+function throttled(ip){ const now = Date.now(); const win = 10 * 60 * 1000; const arr = (hits.get(ip) || []).filter(t => now - t < win); arr.push(now); hits.set(ip, arr); return arr.length > 20; }
 module.exports = async (req, res) => {
   try {
     const url = new URL(req.url, 'http://x');
@@ -10,6 +14,9 @@ module.exports = async (req, res) => {
       return lib.json(res, 200, d);
     }
     if (req.method !== 'POST') return lib.json(res, 405, { error: 'method' });
+    if (!lib.sameOrigin(req)) return lib.json(res, 403, { error: 'bad_origin' });
+    const ip = String(req.headers['x-real-ip'] || req.headers['x-forwarded-for'] || 'unknown').split(',')[0].trim();
+    if (throttled(ip)) return lib.json(res, 429, { error: 'slow_down', message: 'Too many enquiries from this connection. Please try again later or WhatsApp us.' });
     const b = await lib.body(req);
     if (!b || !b.name || !b.phone || !b.email) return lib.json(res, 400, { error: 'missing_fields', message: 'Name, phone and email are required.' });
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(String(b.email))) return lib.json(res, 400, { error: 'bad_email' });
@@ -36,6 +43,6 @@ module.exports = async (req, res) => {
   } catch (e) {
     const m = String((e && e.message) || e);
     if (m.indexOf('storage_not_configured') >= 0) return lib.json(res, 503, { error: 'not_configured' });
-    return lib.json(res, 500, { error: 'server', message: m });
+    return lib.json(res, 500, { error: 'server' });
   }
 };

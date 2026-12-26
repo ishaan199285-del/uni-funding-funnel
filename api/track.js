@@ -45,5 +45,5 @@ module.exports = async (req, res) => {
     }
     await lib.writePriv(path, cur);
     return lib.json(res, 200, { ok: true, saved: evs.length });
-  } catch (e) { return lib.json(res, 500, { error: 'server', message: String((e && e.message) || e) }); }
+  } catch (e) { return lib.json(res, 500, { error: 'server' }); }
 };

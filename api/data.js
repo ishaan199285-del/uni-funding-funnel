@@ -24,6 +24,7 @@ module.exports = async (req, res) => {
       return lib.json(res, 200, { file: f, data: await load(f) });
     }
     if (req.method !== 'POST') return lib.json(res, 405, { error: 'method' });
+    if (!lib.sameOrigin(req)) return lib.json(res, 403, { error: 'bad_origin' });
     if (!lib.can(u, 4)) return lib.json(res, 403, { error: 'forbidden', message: 'Editor role or higher required.' });
     const b = await lib.body(req);
     if (!b) return lib.json(res, 400, { error: 'bad_json' });
@@ -67,6 +68,6 @@ module.exports = async (req, res) => {
   } catch (e) {
     const m = String((e && e.message) || e);
     if (m.indexOf('storage_not_configured') >= 0) return lib.json(res, 503, { error: 'not_configured', message: 'Central storage is not connected yet.' });
-    return lib.json(res, 500, { error: 'server', message: m });
+    return lib.json(res, 500, { error: 'server' });
   }
 };

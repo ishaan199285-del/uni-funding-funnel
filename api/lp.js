@@ -1,7 +1,8 @@
 const lib = require('./_lib');
 const seeds = require('./seeds');
 const COURSES = require('../data/courses.json').courses;
-const WEB3FORMS_KEY = 'f89e032a-2799-4616-a9dd-41bf5c662c25';
+const WEB3FORMS_KEY = process.env.WEB3FORMS_KEY || 'f89e032a-2799-4616-a9dd-41bf5c662c25';
+// Web3Forms access key: environment variable first (the key is also embedded client-side by design for the browser fallback form; Web3Forms access keys are public-by-design).
 function esc(s){ return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 async function loadPages(){
   const d = await lib.readPriv('sh/landing-pages.json', null);
@@ -118,5 +119,5 @@ module.exports = async (req, res) => {
     }
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     res.end(lpHTML(lp));
-  } catch (e) { return lib.json(res, 500, { error: 'server', message: String((e && e.message) || e) }); }
+  } catch (e) { return lib.json(res, 500, { error: 'server' }); }
 };
