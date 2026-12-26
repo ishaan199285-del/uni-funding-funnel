@@ -1,0 +1,29 @@
+name: Student Hub regression
+on:
+  push:
+    branches: [student-hub-2.0]
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: 'Deployment to test (defaults to the student-hub-2.0 preview)'
+        required: false
+env:
+  BASE_URL: ${{ github.event.inputs.base_url || 'https://funded-degrees-manchester-git-student-hub-20-zillion-breeze.vercel.app' }}
+jobs:
+  api-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - run: BASE_URL="$BASE_URL" TEST_USER="${{ secrets.TEST_USER }}" TEST_PASS="${{ secrets.TEST_PASS }}" node tests/regression.mjs
+  browser-smoke:
+    runs-on: ubuntu-latest
+    continue-on-error: true   # smoke suite; harden before it gates promotion
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '20' }
+      - run: npm install playwright@latest --no-save
+      - run: npx playwright install --with-deps chromium
+      - run: BASE_URL="$BASE_URL" node tests/browser-smoke.mjs
