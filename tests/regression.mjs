@@ -43,7 +43,7 @@ if (USER && PASS) {
     log('calendar readable as editor', r.status === 200, `${base.length} entries`);
     r = await call('/api/data?file=calendar', { data: { entries: [{ id: 'no-date' }] } }, cookie);
     log('malformed payload -> 400 bad_payload (not 500)', r.status === 400 && r.j?.error === 'bad_payload', String(r.status));
-    r = await call('/api/data?file=calendar', { data: { entries: [] } }, cookie);
+    r = await call('/api/data?file=sh-nope', { data: {} }, cookie);
     log('unknown file -> 400 unknown_file', r.status === 400 && r.j?.error === 'unknown_file', String(r.status));
     const probe = { id: 'sh-regression-cal', date: '2099-01-07', time: '09:00', platforms: ['TikTok'], title: 'Regression probe (auto)', body: '', hashtags: [], status: 'scheduled', campaign: '', lp: '', media: [] };
     r = await call('/api/data?file=calendar', { data: { entries: base.concat([probe]) } }, cookie);
